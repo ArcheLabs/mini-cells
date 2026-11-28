@@ -94,16 +94,18 @@ class RecurrentExecution:
         self.shared_memory = shared_memory
 
     @contextmanager
-    def scope(self):
+    def scope(self, *, routed_observer=None):
         conv = self.convolution
         short_conv = self.short_conv
         original_forward = convolution_history(short_conv.forward)
         original_delta = self.ops.fused_recurrent_gated_delta_rule
         pending = deque()
         valid = None
+        layer = -1
 
         def transform(x, routing_mask, num_memories, selected_memories, capacity):
-            nonlocal valid
+            nonlocal valid, layer
+            layer += 1
             packed, _, _, _, mask = result = self.transform(
                 x, routing_mask, num_memories, selected_memories, capacity)
             valid = F.pad(mask, (packed.shape[2] - mask.shape[1], 0), value=False)
@@ -133,6 +135,8 @@ class RecurrentExecution:
             mask = pending.popleft()
             if mask is not None:
                 arguments = no_padding_transitions(arguments, mask)
+                if routed_observer is not None:
+                    routed_observer(layer, mask, arguments)
             return original_delta(**arguments)
 
         with ExitStack() as stack:

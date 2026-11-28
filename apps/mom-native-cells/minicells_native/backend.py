@@ -42,7 +42,7 @@ def validate_loaded_checkpoint(model, info, audit, dtype, device, *, cpu_staging
 
 
 @contextmanager
-def fused_attention(blocks, caches, weights):
+def fused_attention(blocks, caches, weights, measure=None):
     """Mix full native attention contributions before the decoder residual."""
     installed = []
     try:
@@ -55,11 +55,13 @@ def fused_attention(blocks, caches, weights):
                 def forward(*args, **kwargs):
                     shared = kwargs["past_key_values"]
                     mixed = None
-                    for cache, weight in zip(caches, weights, strict=True):
-                        values, _, _, _ = original(*args, **{**kwargs, "past_key_values": cache})
-                        term = values.float() * weight
-                        mixed = term if mixed is None else mixed + term
-                    return mixed.to(values.dtype), None, shared, None
+                    mix_scope = measure() if measure is not None else nullcontext()
+                    with mix_scope:
+                        for cache, weight in zip(caches, weights, strict=True):
+                            values, _, _, _ = original(*args, **{**kwargs, "past_key_values": cache})
+                            term = values.float() * weight
+                            mixed = term if mixed is None else mixed + term
+                        return mixed.to(values.dtype), None, shared, None
                 return forward
 
             installed.append((attn, "forward" in attn.__dict__, original))
@@ -125,6 +127,14 @@ class Backbone:
                 raise ValueError(f"Unexpected config: {key}")
         if len(self.tokenizer) != config.vocab_size:
             raise ValueError("Tokenizer vocabulary mismatch")
+        self.runtime_dtype = runtime_dtype
+        # The native convolution packs routed experts along dimension zero.
+        projections = self.model.model.layers[0].attn
+        self.portable_conv_shapes = tuple(
+            ((config.num_memories, conv.weight.shape[0], config.conv_size),
+             (1, conv.weight.shape[0], config.conv_size))
+            for conv in (projections.q_conv1d, projections.k_conv1d, projections.v_conv1d)
+        )
         self.layer_count = config.num_hidden_layers
         self.bank_count = config.num_memories + int(config.shared_mem)
         self.recurrent_shape = (1, config.num_heads, config.head_dim,
@@ -189,7 +199,8 @@ class Backbone:
         return tensors
 
     @torch.inference_mode()
-    def step(self, tokens, caches, weights, *, shared_observer=None):
+    def step(self, tokens, caches, weights, *, shared_observer=None, routed_observer=None,
+             fusion_measure=None):
         profile = self._recurrent_execution
         if profile is not None and not 1 <= len(tokens) <= MAX_RECURRENT_TOKENS:
             raise ValueError("Developer Preview requires 1–64 tokens per recurrent call")
@@ -197,7 +208,11 @@ class Backbone:
             raise ValueError("The upstream Chunk kernel uses BF16. Use a BF16-capable GPU for inputs over 64 tokens.")
         ids = torch.tensor([tokens], device=self.device)
         backbone = self.model.model
-        policy = profile.scope() if profile is not None else nullcontext()
+        if routed_observer is not None and (profile is None or len(caches) != 1):
+            raise ValueError("Routed diagnostics require one independent native recurrent stream")
+        policy = (profile.scope(routed_observer=routed_observer)
+                  if profile is not None and routed_observer is not None
+                  else profile.scope() if profile is not None else nullcontext())
         with EXECUTION_LOCK, policy:
             if shared_observer is not None:
                 from contextlib import ExitStack
@@ -218,6 +233,6 @@ class Backbone:
                 result = backbone(input_ids=ids, past_key_values=caches[0] if caches else None,
                                   use_cache=True, return_dict=True)
             else:
-                with fused_attention(backbone.layers, caches, weights):
+                with fused_attention(backbone.layers, caches, weights, fusion_measure):
                     result = backbone(input_ids=ids, past_key_values=caches[0], use_cache=True, return_dict=True)
             return result.last_hidden_state

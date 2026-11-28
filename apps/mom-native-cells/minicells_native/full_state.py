@@ -52,7 +52,7 @@ class FullState:
         result.validate(backbone)
         return result
 
-    def validate(self, backbone):
+    def validate(self, backbone, *, portable=False):
         info = self.structure
         if set(info) != {"sequence_length", "per_layer_seen_tokens", "window_size",
                          "layer_count", "memory_bank_count", "layers"}:
@@ -103,6 +103,8 @@ class FullState:
         for i, layer in enumerate(info["layers"]):
             if set(layer) != FIELDS:
                 raise ValueError(f"Unexpected Cache fields at layer {i}: {sorted(layer)}")
+            if portable and (layer["attn_state"] is not None or layer["ffn_state"] is not None):
+                raise ValueError(f"Nonportable attention or FFN cache at layer {i}")
             recurrent = layer["recurrent_state"]["items"]
             if len(recurrent) != backbone.bank_count or recurrent[-1] is None:
                 raise ValueError(f"Missing recurrent bank coverage at layer {i}")
@@ -111,6 +113,13 @@ class FullState:
                 raise ValueError(f"Missing Q/K/V routed or shared Conv branch at layer {i}")
             for key, node in layer.items():
                 visit(node, f"{i}.{key}")
+            expected_conv = getattr(backbone, "portable_conv_shapes", None)
+            if portable and expected_conv is not None:
+                for branch, shapes in enumerate(expected_conv):
+                    for bank, shape in enumerate(shapes):
+                        tensor = self.tensors.get(f"{i}.conv_state.{branch}.{bank}")
+                        if tensor is None or tensor.shape != shape or tensor.dtype != backbone.runtime_dtype:
+                            raise ValueError(f"Invalid native Conv tensor at layer {i}, branch {branch}, bank {bank}")
             for bank, node in enumerate(recurrent):
                 if node is not None:
                     tensor = self.tensors[f"{i}.recurrent_state.{bank}"]

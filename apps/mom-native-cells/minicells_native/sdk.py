@@ -1,6 +1,8 @@
 """Python-first runtime with a single shared native MoM backbone."""
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from hashlib import sha256
+from time import perf_counter
 import math
 from pathlib import Path
 from threading import RLock
@@ -10,7 +12,10 @@ from .errors import (
     ModelLoadError, StorageBusyError, UnsupportedChunkSizeError,
 )
 from .storage import Cell, CellManager, RevisionStore
+from .model_assets import MODEL_13B
 from .recurrent import EXECUTION_LOCK, MAX_RECURRENT_TOKENS, PREVIEW_PROFILE
+
+_UNSET = object()
 
 DEFAULT_MODEL = "linear-moe-hub/MoM-Gated-Deltanet-340M"
 
@@ -26,6 +31,31 @@ class QueryResult:
     latency: float
     generation_tokens: int
     diagnostics: dict
+
+
+    @property
+    def response(self):
+        return self.text
+
+    @property
+    def selected_cells(self):
+        return self.selected_cell_ids
+
+    @property
+    def selection_mode(self):
+        return "automatic" if self.mode == "auto" else ("no_memory" if self.fallback_reason == "explicit_no_cells" else "explicit")
+
+    @property
+    def no_match(self):
+        return self.fallback_reason in ("no_match", "no_registered_cells")
+
+    @property
+    def fusion_mode(self):
+        return self.diagnostics.get("fusion_mode")
+
+    @property
+    def cell_revisions(self):
+        return self.diagnostics.get("cell_revisions", {})
 
 
 class MiniCells:
@@ -44,8 +74,21 @@ class MiniCells:
             return cls(backbone, root, lock, **config)
 
     @classmethod
+    def load(cls, model=MODEL_13B, device="cuda", *, storage="./minicells_data",
+             cache_dir=None, max_cells=8, selection_top_k=2, calibration=None):
+        """Open the pinned Multi-Cell Developer MVP on one visible Tesla T4."""
+        if model != MODEL_13B or device not in ("cuda", "cuda:0"):
+            raise ModelLoadError("The MVP requires the pinned MoM 1.3B model on one visible T4")
+        return cls._open_t4(storage, cache_dir, max_cells, developer_mvp=True,
+                            selection_top_k=selection_top_k, calibration=calibration)
+
+    @classmethod
     def open_preview(cls, storage="./minicells_data", *, cache_dir=None, max_cells=8):
         """Open the pinned FP16 MoM 1.3B Developer Preview on one visible T4."""
+        return cls._open_t4(storage, cache_dir, max_cells, selection_top_k=1)
+
+    @classmethod
+    def _open_t4(cls, storage, cache_dir, max_cells, **options):
         import torch
 
         from .loader import load_backbone
@@ -60,7 +103,7 @@ class MiniCells:
                 raise ModelLoadError("Unexpected Developer Preview checkpoint")
             backbone.enable_preview()
             return cls(backbone, root, lock, max_cells=max_cells, write_chunk_size=MAX_RECURRENT_TOKENS,
-                       selection_top_k=1)
+                       **options)
 
     @staticmethod
     @contextmanager
@@ -87,7 +130,7 @@ class MiniCells:
             return cls(backbone, root, lock, **options)
 
     def __init__(self, backbone, storage, lock, *, max_cells=8, write_chunk_size="auto",
-                 selection_threshold=None, selection_top_k=2):
+                 selection_threshold=None, selection_top_k=2, developer_mvp=False, calibration=None):
         if type(max_cells) is not int or max_cells < 1:
             raise ValueError("max_cells must be a positive integer")
         if type(selection_top_k) is not int or selection_top_k < 1:
@@ -99,12 +142,21 @@ class MiniCells:
         self._backbone = backbone
         self._max_cells, self._top_k = max_cells, selection_top_k
         self._threshold = selection_threshold
+        self._mvp = developer_mvp
+        self._selector_status = None
         self._preview = backbone.identity.get("execution_profile") == PREVIEW_PROFILE
         self._native_limit = (2048 if getattr(backbone, "native_bf16", False) and not self._preview
                               else MAX_RECURRENT_TOKENS)
         self._write_chunk = 64
         self._write_chunk = self._chunk_size(write_chunk_size)
-        self.cells = CellManager(self, RevisionStore(storage, backbone))
+        if self._mvp:
+            if not self._preview or selection_threshold is not None:
+                raise ValueError("MVP selection requires the native T4 profile and an identity-scoped calibration")
+            from .selection import calibrated_threshold
+
+            self._threshold, self._selector_status = calibrated_threshold(
+                calibration, backbone.identity, selection_top_k)
+        self.cells = CellManager(self, RevisionStore(storage, backbone, full_state_only=self._mvp))
         self.model_info = {**backbone.identity, "parameters": getattr(backbone, "parameters", None)}
 
     @contextmanager
@@ -143,12 +195,78 @@ class MiniCells:
     def __exit__(self, *exc):
         self.close()
 
-    def query(self, prompt, cells=(), *, max_new_tokens=128, temperature=0):
-        """Generate from an empty or explicit working cache. Auto is experimental."""
+    def query(self, prompt, cells=_UNSET, *, cell_ids=_UNSET, weights=None, max_new_tokens=128,
+              temperature=0, diagnostic_residual=False):
+        """Generate with default Read All on the MVP, or with an explicit Cell list."""
         from .query import run_query
 
+        if cells is not _UNSET and cell_ids is not _UNSET:
+            raise InvalidCellSelectionError("Specify either cells or cell_ids")
+        selection = cell_ids if cell_ids is not _UNSET else cells
+        if selection is _UNSET or selection is None:
+            selection = "auto" if self._mvp else ()
+        if weights is not None and (not isinstance(selection, (list, tuple))
+                                    or not isinstance(weights, (list, tuple))
+                                    or len(weights) != len(selection)):
+            raise InvalidCellSelectionError("Provide one explicit weight per explicit Cell ID")
         with self._operation():
-            return run_query(self, prompt, cells, max_new_tokens, temperature)
+            return run_query(self, prompt, selection, max_new_tokens, temperature, weights,
+                             diagnostic_residual=diagnostic_residual)
+
+    def configure_selector(self, calibration):
+        """Install a development-fitted threshold for subsequent queries."""
+        from .selection import calibrated_threshold
+
+        with self._operation():
+            if not self._mvp:
+                raise RuntimeError("Open the Multi-Cell MVP with MiniCells.load")
+            self._threshold, self._selector_status = calibrated_threshold(
+                calibration, self._backbone.identity, self._top_k)
+            return self._selector_status
+
+    def create_cell(self, name):
+        return self.cells.create(name, full_state=True)
+
+    def list_cells(self):
+        return self.cells.list()
+
+    def get_cell(self, cell_id):
+        return self.cells.get(cell_id)
+
+    def delete_cell(self, cell_id):
+        return self.cells.delete(cell_id)
+
+    def fork_cell(self, source, name=None):
+        return self.cells.fork(source, name)
+
+    clone_cell = fork_cell
+
+    def write(self, cell_id, document, *, expected_revision=None, **options):
+        """Append a document and return the committed revision with write diagnostics."""
+        if not self._mvp:
+            raise RuntimeError("Open the Multi-Cell MVP with MiniCells.load")
+        started = perf_counter()
+        prior, committed = self.cells._write_with_prior(cell_id, document,
+                                                          expected_revision=expected_revision, **options)
+        if committed is None:
+            return None
+        return replace(committed, write_diagnostics=dict(
+            cell_id=cell_id, old_revision=prior.revision, new_revision=committed.revision,
+            document_hash=sha256(document.encode()).hexdigest(),
+            token_count=committed.tokens_written - prior.tokens_written,
+            write_latency=perf_counter() - started, state_hash=committed.state_hash, commit_status="committed"))
+
+    def export_cell(self, cell_id, path):
+        return self.cells.export(cell_id, path)
+
+    def import_cell(self, path):
+        return self.cells.import_cell(path)
+
+    def export_bundle(self, path, *, cell_ids=None):
+        return self.cells.export_collection(path, cell_ids=cell_ids)
+
+    def import_bundle(self, path):
+        return self.cells.import_collection(path)
 
     def _weighted_query(self, prompt, ids, weights, max_new_tokens, temperature):
         from .query import run_query
@@ -165,7 +283,9 @@ class MiniCells:
         if (not isinstance(cells, (list, tuple)) or any(not isinstance(c, str) for c in cells)
                 or len(set(cells)) != len(cells)):
             raise InvalidCellSelectionError("Use 'auto' or a list of distinct Cell IDs")
-        if self._preview and len(cells) > 1:
+        if self._mvp and len(cells) > self._max_cells:
+            raise CellLimitError(f"Explicit Cell count exceeds max_cells={self._max_cells}")
+        if self._preview and not self._mvp and len(cells) > 1:
             raise InvalidCellSelectionError("Developer Preview supports one explicit Cell per query")
         for cell_id in cells:
             self.cells._get(cell_id)

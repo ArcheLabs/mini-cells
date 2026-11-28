@@ -1,53 +1,52 @@
-# MiniCells Native MoM SDK 0.1.0 Developer Preview candidate
+# MiniCells Native MoM Python SDK
 
-Python SDK for managing independent neural states on a frozen MoM 1.3B
-backbone. The supported preview profile uses one visible NVIDIA Tesla T4,
-FP16, and Fused Recurrent calls of at most 64 tokens. All Cells in a
-runtime share one set of weights. Python 3.11 or newer and CUDA PyTorch
-are required.
-
-Build the wheel from the candidate checkout.
+The Multi-Cell Developer MVP uses the pinned MoM 1.3B backbone on one visible Tesla T4. Each Cell owns its own Full-State snapshot. The model parameters remain frozen and shared. Python 3.11+ and CUDA PyTorch are required.
 
 ```bash
 python -m pip wheel --no-deps ./apps/mom-native-cells -w dist
 python -m pip install dist/minicells_native_sdk-0.1.0-py3-none-any.whl
+python apps/mom-native-cells/examples/multicell.py ./demo-state
 ```
 
-Run [the minimal example](examples/preview.py) with a single visible T4.
+The example writes three Cells, queries their states independently and together, exports a collection, and launches a fresh Python process to import and query it again. It prints the model output and which Cells were used so you can inspect generation directly.
 
 ```python
 from minicells_native import MiniCells
 
-with MiniCells.open_preview("./minicells_data") as mc:
-    cell = mc.cells.create("research")
-    mc.cells.write(cell.id, "The internal code for Project Ardent is LIME-173.")
-    mc.cells.append(cell.id, "The project is active.")
-    result = mc.query("What is the project code?", cells=[cell.id])
-    print(result.text)
-    mc.cells.export(cell.id, "research.cell")
+with MiniCells.load(storage="./minicells_data", selection_top_k=2) as runtime:
+    people = runtime.create_cell("people")
+    project = runtime.create_cell("project")
+    people = runtime.write(people.id, "Alice is a software engineer. Alice uses Python.")
+    project = runtime.write(project.id, "The Alder project is implemented in Rust.")
+    runtime.write(project.id, "Alder provides distributed computation.",
+                  expected_revision=project.revision)
+
+    result = runtime.query("What does Alice do and what language does Alder use?",
+                           cell_ids=[people.id, project.id], max_new_tokens=32)
+    print(result.response, result.selected_cells, result.diagnostics["fusion_weights"])
+
+    auto = runtime.query("What language is Alder implemented in?", max_new_tokens=32)
+    print(auto.cell_scores, auto.fallback_reason)
+
+    baseline = runtime.query("What is the capital of France?", cell_ids=[], max_new_tokens=32)
+    runtime.export_bundle("example.bundle")
 ```
 
-Omitting `cells` or passing `[]` uses an empty working cache. Pass one Cell
-ID to read its working copy. `cells="auto"` explicitly enables the
-experimental selector. The preview can maintain several independent
-Cells and selects at most one for generation. The existing
-`MiniCells.open(...)` remains a research interface.
+## Selection and fusion
 
-Append continues from persisted recurrence and starts a fresh short
-convolution stream. To correct existing knowledge, append an explicit
-correction, or create a replacement Cell and rebuild it from the desired
-source records. Deleting a Cell deletes the entire bundle. A recurrent
-state does not expose editable individual records.
+- Omit `cell_ids` to score every registered Cell on the same query, using the existing Shared Read Output Norm. Cells with no writes are reported and remain ineligible for automatic selection.
+- Provide a development-fitted calibration artifact with `MiniCells.load(calibration=...)` or `configure_selector(...)`. The artifact binds to the model, query profile and `selection_top_k`. The T4 acceptance run produces this artifact before evaluating its frozen holdout.
+- Without compatible calibration, automatic queries still report all scores and generate with the backbone only. A calibrated query can separately return `no_match`. `cell_ids=[]` always requests backbone-only generation.
+- Pass explicit IDs to bypass selection. By default selected Cells contribute equally. Optional `weights=[...]` supplies one nonnegative weight per explicit ID. The runtime normalizes weights and uses a canonical execution order. Each contributing Cell computes its complete native attention output in every MoM layer.
+- The scoring pass and generation pass use separate caches restored from the same pinned revisions. Both start with fresh convolution history and cursor. The generated tokens advance only the temporary query caches.
+- `diagnostic_residual=True` on a Read All query adds the historical routed relative residual measurement. It can add substantial latency. Shared Read Output Norm remains the selector score.
 
-A Cell bundle contains its schema, identity and revisions, cumulative
-`tokens_written` offset, and checksummed recurrent states. Import
-rejects incompatible model, tokenizer, precision, execution-profile and
-schema identities, and rejects existing IDs. Use Fork to make an
-independent copy with a new ID. Query uses copied state and does not
-commit temporary writes.
+## Lifecycle and telemetry
 
-See the [M0 audit](../../docs/python-sdk/M0-001-AUDIT.md) and the
-[M0/M1 acceptance protocol](../../research/projects/continual-learning/experiments/minicells-next-stage/PROTOCOL.md).
-Memory quality, automatic retrieval quality, and fusion gains remain
-research questions. The package is a release candidate pending the
-exact-commit T4 and full-suite receipts.
+Use `list_cells`, `get_cell`, `fork_cell` (or `clone_cell`), and `delete_cell`. A fork gets a new ID and retains its parent ID. `export_cell` and `import_cell` preserve IDs, revision and validated state. `export_bundle` and `import_bundle` atomically transfer a collection into an empty or non-conflicting registry. Weights are loaded once by `MiniCells.load`.
+
+`write` continues the committed recurrent state. Every new document starts with fresh convolution history and cursor. An interrupted write can resume from a checkpoint for the same document and revision. The finished revision is atomically committed. `expected_revision` rejects stale callers. A registry is exclusive to one process. Threaded callers are supported through serialized operations because the native adapter scopes forward hooks around the shared model.
+
+`QueryResult` exposes response, selected IDs, all measured scores, revisions, fallback reason, normalized weights, scoring/selection/fusion/generation latency, and peak CUDA allocation. Fusion time covers the selected Cells' native per-layer attention reads and output mixing. The result from `write` records a document hash, token count, revisions and elapsed time. The SDK does not log raw content.
+
+The historical `open_preview` and `open` interfaces keep their original selection and state semantics. The MVP uses `load`. See the [architecture and acceptance audit](MVP-AUDIT.md) for the validation scope.

@@ -18,6 +18,16 @@ from .generation import generate
 from .full_state import FullState, MAX_STRUCTURE_BYTES, MAX_TENSOR_BYTES
 
 
+def model_fingerprint(identity):
+    return hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def state_hash(meta):
+    if "structure_sha256" not in meta:
+        return meta["tensor_sha256"]
+    return hashlib.sha256((meta["structure_sha256"] + meta["tensor_sha256"]).encode()).hexdigest()
+
+
 class Cells:
     def __init__(self, root, backbone):
         self.root = Path(root)
@@ -38,11 +48,18 @@ class Cells:
                 raise ValueError("Full-state Cell exceeds its schema size limit")
             metadata = {**metadata, "structure_sha256": hashlib.sha256(structure).hexdigest()}
         metadata = {**metadata, "tensor_sha256": hashlib.sha256(data).hexdigest()}
+        if getattr(self, "full_state_only", False):
+            metadata["model_fingerprint"] = model_fingerprint(metadata["backbone"])
+            metadata["architecture_version"] = metadata["backbone"].get("execution_profile")
+            metadata["state_hash"] = state_hash(metadata)
+        manifest = json.dumps(metadata)
+        if len(manifest.encode()) > 100_000:
+            raise ValueError("Cell manifest too large")
         with tempfile.NamedTemporaryFile(dir=self.root, delete=False) as tmp:
             path = Path(tmp.name)
         try:
             with zipfile.ZipFile(path, "w") as bundle:
-                bundle.writestr("manifest.json", json.dumps(metadata))
+                bundle.writestr("manifest.json", manifest)
                 if full:
                     bundle.writestr("cache_structure.json", structure)
                     bundle.writestr("cache_state.safetensors", data)
@@ -86,7 +103,7 @@ class Cells:
                 if hashlib.sha256(structure).hexdigest() != meta["structure_sha256"]:
                     raise ValueError("Cell structure checksum mismatch")
                 state = FullState(json.loads(structure), tensors)
-                state.validate(self.backbone)
+                state.validate(self.backbone, portable=getattr(self, "full_state_only", False))
                 # MoM advances the Cache cursor by packed routed length.
                 if bool(state.structure["layer_count"]) != bool(meta["tokens_written"]):
                     raise ValueError("Cell Cache coverage conflicts with its write count")
@@ -191,8 +208,11 @@ class Cells:
                   for layer in receipt["states"]]
         return self.backbone.cache_type.from_legacy_cache(layers, seen_tokens=receipt["position"]), receipt["offset"]
 
-    def write(self, cell_id, text, chunk_size, progress, cancelled, resume=False):
+    def write(self, cell_id, text, chunk_size, progress, cancelled, resume=False, *, new_document=False,
+              expected_revision=None):
         meta, tensors = self.read(cell_id)
+        if expected_revision is not None and expected_revision != meta["revision"]:
+            raise ValueError(f"Stale Cell revision: expected {expected_revision}, found {meta['revision']}")
         tokens = self.backbone.tokenizer.encode(text, add_special_tokens=False)
         if not tokens or not 1 <= chunk_size <= 2048:
             raise ValueError("Provide nonempty text and a chunk size between 1 and 2048")
@@ -201,8 +221,17 @@ class Cells:
                         text=hashlib.sha256(text.encode()).hexdigest(),
                         state=meta["tensor_sha256"], backbone=self.backbone.identity)
         full_state = meta["format_version"] == 2
+        if new_document:
+            identity.update(document_boundary="reset_conv_and_cursor", structure=meta["structure_sha256"])
         prior = self.load_stream(stream_path, identity) if resume and stream_path.exists() else None
-        cache, offset = prior if prior else (self.backbone.stream(tensors), 0)
+        if new_document and not isinstance(tensors, FullState):
+            raise ValueError("MVP writes require a Full-State Cell")
+        if prior:
+            cache, offset = prior
+        else:
+            cache = (tensors.restore(self.backbone, conv=False, cursor=False)
+                     if new_document else self.backbone.stream(tensors))
+            offset = 0
         if type(offset) is not int or not 0 <= offset <= len(tokens):
             raise ValueError("Invalid write checkpoint offset")
         for start in range(offset, len(tokens), chunk_size):
@@ -216,6 +245,12 @@ class Cells:
         if cancelled():
             return None
         state = FullState.capture(self.backbone, cache) if full_state else self.backbone.persistent(cache)
+        if new_document:
+            with zipfile.ZipFile(self.path(cell_id)) as bundle:
+                current = json.loads(bundle.read("manifest.json"))
+            if (current["revision"], current["tensor_sha256"], current["structure_sha256"]) != (
+                    meta["revision"], meta["tensor_sha256"], meta["structure_sha256"]):
+                raise ValueError("Stale Cell revision before commit")
         result = self.store({**meta, "parent_revision": meta["revision"], "revision": meta["revision"] + 1,
                            "updated_at": datetime.now(timezone.utc).isoformat(),
                            "tokens_written": meta["tokens_written"] + len(tokens)},
