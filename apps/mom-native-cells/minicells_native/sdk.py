@@ -58,6 +58,12 @@ class QueryResult:
         return self.diagnostics.get("cell_revisions", {})
 
 
+@dataclass(frozen=True)
+class CandidateResult(QueryResult):
+    candidate_logp: dict[str, float]
+    candidate_token_logp: dict[str, list[float]]
+
+
 class MiniCells:
     """Open one exclusive local registry and one frozen native MoM runtime."""
 
@@ -213,6 +219,20 @@ class MiniCells:
             return run_query(self, prompt, selection, max_new_tokens, temperature, weights,
                              diagnostic_residual=diagnostic_residual)
 
+    def score_candidates(self, prompt, answers, *, cell_ids=None, weights=None):
+        """Return teacher-forced total and per-token log probabilities for each answer."""
+        from .query import run_query
+
+        if answers is None:
+            raise ValueError("Provide nonempty answer candidates")
+        selection = "auto" if cell_ids is None else cell_ids
+        if weights is not None and (not isinstance(selection, (list, tuple))
+                                    or not isinstance(weights, (list, tuple))
+                                    or len(weights) != len(selection)):
+            raise InvalidCellSelectionError("Provide one explicit weight per explicit Cell ID")
+        with self._operation():
+            return run_query(self, prompt, selection, 1, 0, weights, candidate_answers=answers)
+
     def configure_selector(self, calibration):
         """Install a development-fitted threshold for subsequent queries."""
         from .selection import calibrated_threshold
@@ -292,4 +312,4 @@ class MiniCells:
         return "manual", list(cells)
 
 
-__all__ = ["Cell", "MiniCells", "QueryResult"]
+__all__ = ["CandidateResult", "Cell", "MiniCells", "QueryResult"]

@@ -93,9 +93,21 @@ class RecurrentExecution:
         self.transform = stable_transform(ops.transform)
         self.shared_memory = shared_memory
 
+    def convolution_step(self, module, x, residual, cache, cu_seqlens=None):
+        return self.convolution.causal_conv1d_update(
+            x=x, cache=cache, residual=residual, weight=module.weight.squeeze(1),
+            bias=module.bias, activation=module.activation)
+
+    @contextmanager
+    def joint_scope(self):
+        def step(module, x, residual, cache, cu_seqlens=None):
+            return self.convolution_step(module, x, residual, cache, cu_seqlens)
+
+        with patch.object(self.short_conv, "step", step):
+            yield
+
     @contextmanager
     def scope(self, *, routed_observer=None):
-        conv = self.convolution
         short_conv = self.short_conv
         original_forward = convolution_history(short_conv.forward)
         original_delta = self.ops.fused_recurrent_gated_delta_rule
@@ -127,9 +139,7 @@ class RecurrentExecution:
                                 output_final_state=output_final_state)
 
         def step(module, x, residual, cache, cu_seqlens=None):
-            return conv.causal_conv1d_update(
-                x=x, cache=cache, residual=residual, weight=module.weight.squeeze(1),
-                bias=module.bias, activation=module.activation)
+            return self.convolution_step(module, x, residual, cache, cu_seqlens)
 
         def recurrent(**arguments):
             mask = pending.popleft()

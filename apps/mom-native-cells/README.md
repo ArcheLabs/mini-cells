@@ -34,12 +34,23 @@ with MiniCells.load(storage="./minicells_data", selection_top_k=2) as runtime:
 
 ## Selection and fusion
 
-- Omit `cell_ids` to score every registered Cell on the same query, using the existing Shared Read Output Norm. Cells with no writes are reported and remain ineligible for automatic selection.
-- Provide a development-fitted calibration artifact with `MiniCells.load(calibration=...)` or `configure_selector(...)`. The artifact binds to the model, query profile and `selection_top_k`. The T4 acceptance run produces this artifact before evaluating its frozen holdout.
+- Omit `cell_ids` for joint Read All. Each Cell keeps its own temporary state while all Cells share the fused hidden stream. The default rank is the negative Routed Relative Residual over actual native Top-2 inputs. Unwritten Cells are scored but ineligible for selection.
+- Provide a development-fitted calibration artifact with `MiniCells.load(calibration=...)` or `configure_selector(...)`. The artifact binds to the model, query profile and `selection_top_k`. The policy fits abstention on the best score and separately fits how far below the best score another Cell can rank and still be included. It fits both on development queries. Older Shared Read Output Norm artifacts are incompatible and produce backbone-only fallback.
 - Without compatible calibration, automatic queries still report all scores and generate with the backbone only. A calibrated query can separately return `no_match`. `cell_ids=[]` always requests backbone-only generation.
-- Pass explicit IDs to bypass selection. By default selected Cells contribute equally. Optional `weights=[...]` supplies one nonnegative weight per explicit ID. The runtime normalizes weights and uses a canonical execution order. Each contributing Cell computes its complete native attention output in every MoM layer.
-- The scoring pass and generation pass use separate caches restored from the same pinned revisions. Both start with fresh convolution history and cursor. The generated tokens advance only the temporary query caches.
-- `diagnostic_residual=True` on a Read All query adds the historical routed relative residual measurement. It can add substantial latency. Shared Read Output Norm remains the selector score.
+- Pass explicit IDs to bypass selection. By default selected Cells contribute equally. Optional `weights=[...]` supplies one nonnegative weight per explicit ID. The runtime normalizes weights and uses a canonical execution order. The runtime mixes each Cell's routed and shared outputs before the layer's single output normalization and projection.
+- Joint scoring uses every Cell. Generation reruns the same hierarchical reader with the selected subset. Both passes use separate caches restored from the same pinned revisions. Both start with fresh convolution history and cursor. The generated tokens advance only the temporary query caches.
+- `diagnostic_residual=True` on a Read All query adds the Shared Read Output Norm comparison. Routed Relative Residual already drives the default ranking.
+
+## Candidate probability
+
+```python
+scores = runtime.score_candidates(
+    "What language is Alder implemented in?", ["Rust", "Java"], cell_ids=[project.id]
+)
+print(scores.candidate_logp, scores.candidate_token_logp)
+```
+
+Use `cell_ids=[]` for a no-memory probability baseline. Candidate scoring teacher-forces each answer into a fresh cache and returns sum and per-token log probabilities. Compare candidates of similar token length when using summed scores. Keep free-generation Exact Match as a separate metric.
 
 ## Lifecycle and telemetry
 

@@ -15,8 +15,8 @@ BRANCH = "codex/minicells-multicell-mvp"
 ROOT = "research/projects/continual-learning/experiments/minicells-next-stage"
 APP = "apps/mom-native-cells"
 OUTPUT = Path("/kaggle/working")
-NAME = "minicells-multicell-developer-mvp"
-FORMAT = "minicells.multicell.developer-mvp.v1"
+NAME = "minicells-multicell-developer-mvp-repair"
+FORMAT = "minicells.multicell.developer-mvp-repair.v2"
 REQUIRED = {"decision.json", "manifest.json", "result.json", "report.md", "writer.json",
             "reader.json", "fixture.json", "selection_calibration.json", "metrics.json",
             "holdout_queries.json", "development_scores.json", "historical_regressions.json"}

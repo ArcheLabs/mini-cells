@@ -20,7 +20,7 @@ from m1_full_state_bridge import check_environment
 from m1_reference_capacity import digest_file
 from r1_equivalence import live
 
-FORMAT = "minicells.multicell.developer-mvp.v1"
+FORMAT = "minicells.multicell.developer-mvp-repair.v2"
 SEEDS = (104729, 130363, 155921)
 # Separate facts and entities across splits. This is a frozen small development
 # benchmark, with a holdout reserved for one evaluation after fitting the threshold.
@@ -141,6 +141,11 @@ def smoke_queries(runtime, ids):
     if (rows["three"]["diagnostics"]["fusion_execution_order"]
             != rows["reversed"]["diagnostics"]["fusion_execution_order"]):
         raise AssertionError("Fusion used a noncanonical Cell order")
+    scored = runtime.score_candidates(SMOKE_QUESTION, ["Rust and Go", "Python and C"],
+                                      cell_ids=ids[:2])
+    rows["candidate_scoring"] = dict(
+        **output(scored), candidate_logp=scored.candidate_logp,
+        token_counts={key: len(values) for key, values in scored.candidate_token_logp.items()})
     rows["auto_without_calibration"] = output(runtime.query(SMOKE_QUESTION, max_new_tokens=2))
     auto = rows["auto_without_calibration"]
     if set(auto["scores"]) != set(ids) or auto["used"] or auto["fallback"] != "selector_uncalibrated":
@@ -203,6 +208,25 @@ def normalized(text):
     return " ".join(re.findall(r"\w+", text.casefold()))
 
 
+def candidate_control(runtime, case, gold):
+    answer = case["answer"]
+    if answer is None:
+        return None
+    if case["kind"] == "cross":
+        foil = "developer and Java" if "occupation" in case["prompt"] or "profession" in case["prompt"] else "Java and C"
+    else:
+        foil = "Java"
+    candidates = sorted([answer, foil])
+    lanes = {}
+    for lane, cells in (("base", []), ("oracle", gold)):
+        result = runtime.score_candidates(case["prompt"], candidates, cell_ids=cells)
+        values = result.candidate_logp
+        lanes[lane] = dict(logp=values, token_logp=result.candidate_token_logp,
+                           margin=values[answer] - values[foil],
+                           correct=values[answer] > values[foil])
+    return lanes
+
+
 def benchmark(runtime, groups, *, development):
     rows = []
     for group in groups:
@@ -220,6 +244,7 @@ def benchmark(runtime, groups, *, development):
                 if not development:
                     manual = runtime.query(case["prompt"], cell_ids=gold, max_new_tokens=GENERATION_LIMIT)
                     row.update(auto=output(auto), manual=output(manual),
+                               candidate_control=candidate_control(runtime, case, gold),
                                selection_exact=set(auto.selected_cells) == set(gold),
                                automatic_em=case["answer"] is not None and normalized(auto.response) == normalized(case["answer"]),
                                manual_em=case["answer"] is not None and normalized(manual.response) == normalized(case["answer"]))
@@ -243,13 +268,26 @@ def metrics(rows):
         subset = [row for row in answerable if row["kind"] == kind]
         by_kind[kind] = dict(n=len(subset), automatic_em=sum(r["automatic_em"] for r in subset),
                              manual_em=sum(r["manual_em"] for r in subset))
+    candidate_metrics = {}
+    for kind in ("single", "cross", "distractor"):
+        controls = [row["candidate_control"] for row in answerable if row["kind"] == kind]
+        candidate_metrics[kind] = dict(n=len(controls),
+                                       base_correct=sum(c["base"]["correct"] for c in controls),
+                                       oracle_correct=sum(c["oracle"]["correct"] for c in controls),
+                                       mean_margin_delta=mean(c["oracle"]["margin"] - c["base"]["margin"]
+                                                              for c in controls))
+    accepted = [r for r in answerable if r["auto"]["used"]]
     return dict(
+        candidate_probability=candidate_metrics,
         retrieval=dict(recall_at_1=mean(rank[0] in gold for rank, gold in ranks),
                        recall_at_2=mean(len(gold.intersection(rank[:2])) / len(gold) for rank, gold in ranks),
                        full_coverage_at_2=mean(gold.issubset(rank[:2]) for rank, gold in ranks), n=len(ranks)),
         selection=dict(exact=mean(r["selection_exact"] for r in rows),
                        no_answer_false_acceptance=mean(bool(r["auto"]["used"]) for r in negative), n=len(rows),
-                       positive_n=len(answerable), no_answer_n=len(negative)),
+                       positive_n=len(answerable), no_answer_n=len(negative),
+                       answerable_acceptance=len(accepted) / len(answerable),
+                       cardinality_exact_when_accepted=mean(len(r["auto"]["used"]) == len(r["gold"])
+                                                            for r in accepted) if accepted else None),
         composition=by_kind["cross"], generation=by_kind,
     )
 
@@ -283,11 +321,12 @@ def reader(out, runtime, env):
     write(out / "selection_calibration.json", artifact)
     if runtime.configure_selector(artifact) != "calibrated":
         raise AssertionError("Threshold artifact did not bind to the benchmark model")
-    # Freeze the calibration before opening the independent holdout for evaluation.
+    # The original holdout has already been observed. Replay it only for regression.
     holdout = benchmark(runtime, fixtures_by_split["holdout"], development=False)
     write(out / "holdout_queries.json", holdout)
     rows = [r["auto"] for r in holdout]
     metric = metrics(holdout)
+    metric["evaluation_scope"] = "HISTORICAL_DEVELOPMENT_REPLAY"
     metric["per_seed"] = {seed: metrics([r for r in holdout if r["seed"] == seed]) for seed in SEEDS}
     queries_per_second = len(rows) / sum(row["diagnostics"]["total_seconds"] for row in rows)
     metric["performance"] = dict(
@@ -339,7 +378,7 @@ def main():
         functional_status = "ALL_TEST_CASES_MET" if quality_complete else "LIMITATIONS_OBSERVED"
         result.update(status="PASS", engineering_status="PASS", functional_status=functional_status,
                       diagnosis="Three native Cells were independently written, queried and restored in a fresh process.",
-                      next_action="Review the separate holdout retrieval, selection, composition and generation metrics.",
+                      next_action="Review ranking, rejection, cardinality, candidate probability and free generation separately.",
                       holdout=score)
     except Exception as exc:
         result.update(diagnosis=f"{type(exc).__name__}: {exc}")
@@ -351,7 +390,7 @@ def main():
             "functional_status", "scientific_status", "r1_a_status", "r1_b_status", "capacity_status")}))
         if result["engineering_status"] == "PASS":
             with (out / "report.md").open("a", encoding="utf-8") as stream:
-                stream.write("\n## Holdout metrics\n\n")
+                stream.write("\n## Historical development replay metrics\n\n")
                 stream.write("\n".join(f"- {key} — {value}" for key, value in result["holdout"].items()
                                        if key != "per_seed") + "\n")
 

@@ -1,5 +1,6 @@
-"""Independent Cell scoring followed by a fresh selective generation pass."""
+"""Joint routed residual ranking followed by a fresh selective fusion pass."""
 from contextlib import contextmanager, nullcontext
+from types import SimpleNamespace
 from uuid import uuid4
 import math
 import time
@@ -8,9 +9,9 @@ import torch
 
 from .generation import generate
 from .multicell_fusion import FusionConfig, FusionReader
-from .sdk import QueryResult
-from .residual_diagnostic import RoutedResidualNorm
-from .selection import ranking as rank_cells
+from .sdk import CandidateResult, QueryResult
+from .residual_diagnostic import JointResidual
+from .selection import SCORE, ranking as rank_cells, select_ranked
 
 SELECTIVE = FusionConfig("hierarchical_equal")
 
@@ -44,38 +45,54 @@ def new_query_cache(runtime, reader, cell):
 
 
 @torch.inference_mode()
-def score_cells(runtime, reader, tokens, candidates, probe=None, *, residual_scores=None):
+def score_cells(runtime, reader, tokens, candidates, probe=None, *, shared_scores=None):
+    if runtime._mvp:
+        if not candidates:
+            return {}
+        order = sorted(candidates)
+        caches = [new_query_cache(runtime, reader, cell) for cell in order]
+        residual_totals = dict.fromkeys(order, 0.0)
+        for start in range(0, len(tokens), 64):
+            chunk = tokens[start:start + 64]
+            trace = JointResidual(len(caches))
+            diagnostics = SimpleNamespace(residual=trace, timing=True, removed_unit=None,
+                                          measure=lambda *_: nullcontext())
+            if shared_scores is not None:
+                norms = [SharedNorm() for _ in caches]
+                diagnostics.shared_norm_by_cell = lambda slot, output: norms[slot].shared_norm(output)
+            output = reader.step(chunk, caches, SELECTIVE, diagnostics=diagnostics, preview=True)
+            if not bool(torch.isfinite(output).all()):
+                raise FloatingPointError("Nonfinite joint scoring hidden state")
+            for slot, (cell, residual) in enumerate(zip(order, trace.scores(), strict=True)):
+                residual_totals[cell] += len(chunk) * residual
+                if shared_scores is not None:
+                    shared_scores[cell] = shared_scores.get(cell, 0.0) + len(chunk) * norms[slot].score() / len(tokens)
+        if probe:
+            probe.cache(caches)
+        return {cell: total / len(tokens) for cell, total in residual_totals.items()}
+
     phase = probe.phase if probe else lambda *_: nullcontext()
     scores = {}
     for cell in candidates:
-        if not runtime._mvp and not runtime.cells._get(cell)["tokens_written"]:
+        if not runtime.cells._get(cell)["tokens_written"]:
             continue
         trace = SharedNorm()
         with phase("cell_load", cell):
             caches = [new_query_cache(runtime, reader, cell)]
-        total, residual_total = 0.0, 0.0
+        total = 0.0
         for start in range(0, len(tokens), 64):
             chunk = tokens[start:start + 64]
             trace.values.clear()
             with phase("independent_read", cell):
                 if runtime._preview:
-                    if residual_scores is None:
-                        runtime._backbone.step(chunk, caches, [1.0], shared_observer=trace.shared_norm)
-                    else:
-                        sidecar = RoutedResidualNorm()
-                        runtime._backbone.step(chunk, caches, [1.0], shared_observer=trace.shared_norm,
-                                               routed_observer=sidecar.observe)
-                        residual_total += len(chunk) * sidecar.score()
+                    runtime._backbone.step(chunk, caches, [1.0], shared_observer=trace.shared_norm)
                 else:
                     reader.step(chunk, caches, SELECTIVE, diagnostics=trace)
             with phase("norm_reduce", cell):
                 total += len(chunk) * trace.score()
         scores[cell] = total / len(tokens)
-        if residual_scores is not None:
-            residual_scores[cell] = residual_total / len(tokens)
         if probe:
             probe.cache(caches)
-        del caches
     return scores
 
 
@@ -87,16 +104,16 @@ def select_cells(runtime, scores):
 
 
 def resolve_selection(runtime, reader, tokens, mode, candidates, weights=None, probe=None, *,
-                      residual_scores=None):
+                      shared_scores=None):
     phase = probe.phase if probe else lambda *_: nullcontext()
     scores, fallback, ranking = {}, None, []
     scoring_started = time.perf_counter()
     if mode == "auto":
         with phase("scoring"):
-            if residual_scores is None:
+            if shared_scores is None:
                 scores = score_cells(runtime, reader, tokens, candidates, probe)
             else:
-                scores = score_cells(runtime, reader, tokens, candidates, probe, residual_scores=residual_scores)
+                scores = score_cells(runtime, reader, tokens, candidates, probe, shared_scores=shared_scores)
     scoring = time.perf_counter() - scoring_started
 
     selection_started = time.perf_counter()
@@ -105,11 +122,12 @@ def resolve_selection(runtime, reader, tokens, mode, candidates, weights=None, p
             if runtime._mvp:
                 eligible = {key: value for key, value in scores.items()
                             if runtime.cells._get(key)["tokens_written"]}
-                ranking, selected = select_cells(runtime, eligible)
-                if runtime._selector_status != "calibrated" and candidates:
-                    selected = []
-                    fallback = runtime._selector_status
                 ranking = rank_cells(scores)
+                selected = []
+                if runtime._selector_status == "calibrated":
+                    selected = select_ranked(eligible, rank_cells(eligible), runtime._threshold, runtime._top_k)
+                elif candidates:
+                    fallback = runtime._selector_status
             else:
                 ranking, selected = select_cells(runtime, scores)
         if not selected and fallback is None:
@@ -181,10 +199,12 @@ def working_step(runtime, reader, selected, weights=None, probe=None, *, timing=
     if probe:
         probe.executed = list(selected)
     if runtime._mvp and selected:
+        config = SELECTIVE if weights is None else FusionConfig("hierarchical_equal", cell_weights=tuple(normalized))
+        diagnostics = None if timing is None or len(caches) < 2 else SimpleNamespace(
+            timing=True, removed_unit=None, measure=lambda *_: timing.measure())
+
         def step(ids):
-            if timing is not None and len(caches) > 1:
-                return backbone.step(ids, caches, normalized, fusion_measure=timing.measure)
-            return backbone.step(ids, caches, normalized)
+            return reader.step(ids, caches, config, diagnostics=diagnostics, preview=True)
     elif selected and weights is None and not runtime._preview:
         def step(ids):
             with phase("fusion_forward"):
@@ -195,9 +215,31 @@ def working_step(runtime, reader, selected, weights=None, probe=None, *, timing=
     return step, caches
 
 
+def candidate_scores(backbone, tokens, candidates, make_step):
+    token_logp = {}
+    for label, ids in candidates.items():
+        # Each candidate starts at the same committed revisions, or an empty baseline cache.
+        step, _ = make_step()
+        inputs = tokens + ids[:-1]
+        pieces = []
+        for i in range(0, len(inputs), 64):
+            hidden = step(inputs[i:i + 64])
+            offset = max(0, len(tokens) - 1 - i)
+            if offset < hidden.shape[1]:
+                logits = backbone.model.lm_head(hidden[0, offset:]).float()
+                if not bool(torch.isfinite(logits).all()):
+                    raise FloatingPointError("Nonfinite candidate logits")
+                target = torch.tensor(ids[len(pieces):len(pieces) + logits.shape[0]], device=logits.device)
+                pieces.extend(logits.log_softmax(-1).gather(-1, target[:, None]).flatten().tolist())
+        if len(pieces) != len(ids):
+            raise RuntimeError("Candidate token scoring length mismatch")
+        token_logp[label] = pieces
+    return token_logp
+
+
 @torch.inference_mode()
 def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None, *, token_ids=None,
-              probe=None, diagnostic_residual=False):
+              probe=None, diagnostic_residual=False, candidate_answers=None):
     started = time.perf_counter()
     phase = probe.phase if probe else lambda *_: nullcontext()
     if not isinstance(prompt, str) or not prompt.strip():
@@ -212,6 +254,19 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
               if token_ids is None else token_ids)
     if not tokens or len(tokens) + max_new_tokens > 2048:
         raise ValueError("Query and generation must fit within 2048 tokens")
+    encoded = None
+    if candidate_answers is not None:
+        if (not runtime._mvp or not isinstance(candidate_answers, (list, tuple))
+                or not candidate_answers or any(not isinstance(a, str) or not a.strip() for a in candidate_answers)
+                or len(set(candidate_answers)) != len(candidate_answers)):
+            raise ValueError("Candidate scoring requires distinct, nonempty answer strings on the MVP")
+        encoded = {}
+        prompt_text = f"Question: {prompt}\nAnswer:"
+        for answer in candidate_answers:
+            full = backbone.tokenizer.encode(prompt_text + " " + answer.strip(), add_special_tokens=False)
+            if full[:len(tokens)] != tokens or len(full) <= len(tokens) or len(full) > 2048:
+                raise ValueError("Candidate tokens must preserve the prompt boundary and fit the context")
+            encoded[answer] = full[len(tokens):]
     reader = FusionReader(backbone)
     cuda = torch.device(backbone.device).type == "cuda"
     if cuda:
@@ -222,8 +277,8 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
 
     mvp = runtime._mvp
     if diagnostic_residual and (not mvp or mode != "auto"):
-        raise ValueError("Routed residual diagnostics require the MVP Read All pass")
-    residual_scores = {} if diagnostic_residual else None
+        raise ValueError("Joint scoring diagnostics require the MVP Read All pass")
+    shared_scores = {} if diagnostic_residual else None
     # An exclusive registry operation pins these revisions across both passes.
     snapshots = {cell: runtime.cells._get(cell)["revision"] for cell in candidates} if mvp else {}
     if mvp:
@@ -235,35 +290,41 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
 
         before = {path: identity(path) for path in paths}
     selected, scores, ranking, fallback, weights, scoring, selection = resolve_selection(
-        runtime, reader, tokens, mode, candidates, weights, probe, residual_scores=residual_scores)
+        runtime, reader, tokens, mode, candidates, weights, probe, shared_scores=shared_scores)
     timing = FusionTiming(backbone.device) if mvp else None
 
     generation_started = time.perf_counter()
     if probe:
         probe.selected = list(selected)
-    step, caches = working_step(runtime, reader, selected, weights, probe, timing=timing)
-    # Keep the same working caches across chunks and generation. The prefill path
-    # handles queries longer than T4's recurrent limit without using Chunk kernels.
-    final_start = ((len(tokens) - 1) // 64) * 64
-    with phase("prefill"):
-        for i in range(0, final_start, 64):
-            step(tokens[i:i + 64])
-        hidden = step(tokens[final_start:]) if probe else None
-    tail = tokens[final_start:]
-    with phase("generation"):
-        if probe:
-            def decode(ids):
-                nonlocal hidden
-                if hidden is not None:
-                    result, hidden = hidden, None
-                    return result
-                return step(ids)
-            text, answer = generate(backbone, tail, decode, max_new_tokens, temperature,
-                                    stop_on_eos=probe.stop_on_eos, observe=probe.logits)
-            probe.tokens = answer
-            probe.cache(caches)
-        else:
-            text, answer = generate(backbone, tail, step, max_new_tokens, temperature, finite_check=mvp)
+    token_logp = None
+    if encoded is not None:
+        token_logp = candidate_scores(backbone, tokens, encoded,
+                                     lambda: working_step(runtime, reader, selected, weights, timing=timing))
+        text, answer = "", []
+    else:
+        step, caches = working_step(runtime, reader, selected, weights, probe, timing=timing)
+        # Keep the same working caches across chunks and generation. The prefill path
+        # handles queries longer than T4's recurrent limit without using Chunk kernels.
+        final_start = ((len(tokens) - 1) // 64) * 64
+        with phase("prefill"):
+            for i in range(0, final_start, 64):
+                step(tokens[i:i + 64])
+            hidden = step(tokens[final_start:]) if probe else None
+        tail = tokens[final_start:]
+        with phase("generation"):
+            if probe:
+                def decode(ids):
+                    nonlocal hidden
+                    if hidden is not None:
+                        result, hidden = hidden, None
+                        return result
+                    return step(ids)
+                text, answer = generate(backbone, tail, decode, max_new_tokens, temperature,
+                                        stop_on_eos=probe.stop_on_eos, observe=probe.logits)
+                probe.tokens = answer
+                probe.cache(caches)
+            else:
+                text, answer = generate(backbone, tail, step, max_new_tokens, temperature, finite_check=mvp)
     generation = time.perf_counter() - generation_started
     peak = torch.cuda.max_memory_allocated(backbone.device) if cuda else None
     diagnostics = dict(scoring_seconds=scoring, selection_seconds=selection,
@@ -283,17 +344,23 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
             query_id=str(uuid4()), query_token_count=len(tokens), active_cell_count=len(runtime.cells._registry),
             read_cell_count=len(set(scores) | set(selected)), selected_cell_count=len(selected),
             cell_revisions=snapshots, selection_status=runtime._selector_status if mode == "auto" else "explicit",
-            selection_reason=fallback or ("threshold_passed" if mode == "auto" else "explicit_selection"),
-            scoring_method="shared_read_output_norm", fusion_weights=normalized,
+            selection_reason=fallback or ("ranked_after_abstention" if mode == "auto" else "explicit_selection"),
+            scoring_method=SCORE, fusion_weights=normalized,
+            selection_threshold=(runtime._threshold or {}).get("abstain_threshold"),
+            cardinality_gap=(runtime._threshold or {}).get("cardinality_gap"),
             no_match=fallback in ("no_match", "no_registered_cells"), fallback_reason=fallback,
-            fusion_mode=("normalized_weighted" if weights is not None else "normalized_equal")
-            if len(selected) > 1 else "native" if selected else "backbone_only",
+            fusion_mode=("hierarchical_weighted" if weights is not None else "hierarchical_equal")
+            if selected else "backbone_only",
             fusion_execution_order=sorted(selected),
             working_peak_gpu_bytes=peak - baseline_gpu if cuda else None,
-            fusion_seconds=timing.seconds(), generation_seconds=generation,
+            fusion_seconds=timing.seconds(), generation_seconds=generation if token_logp is None else 0.0,
             total_seconds=time.perf_counter() - started, state_mutation_detected=False, numerical_warnings=[],
         )
         if diagnostic_residual:
-            diagnostics["routed_relative_residual_norm"] = residual_scores
+            diagnostics.update(routed_relative_residual_norm=scores, shared_read_output_norm=shared_scores)
+    if token_logp is not None:
+        diagnostics["candidate_scoring_seconds"] = generation
+        return CandidateResult(text, mode, candidates, selected, scores, fallback, time.perf_counter() - started,
+                               0, diagnostics, {label: sum(values) for label, values in token_logp.items()}, token_logp)
     return QueryResult(text, mode, candidates, selected, scores, fallback,
                        time.perf_counter() - started, len(answer), diagnostics)
