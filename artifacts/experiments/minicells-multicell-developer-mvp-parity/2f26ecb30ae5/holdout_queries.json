@@ -1,0 +1,3662 @@
+[
+  {
+    "seed": 104729,
+    "kind": "single",
+    "prompt": "Name the programming language associated with Nadia.",
+    "relevant": [
+      "personal"
+    ],
+    "answer": "Julia",
+    "gold": [
+      "0346ebb9-1aae-4ebf-8a8e-2060144cdb52"
+    ],
+    "scores": {
+      "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.9005708694458008,
+      "13acc611-bcca-4254-be45-a31c80e2868c": -0.8994085192680359,
+      "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.8999336957931519
+    },
+    "auto": {
+      "response": "The programming language associated with Nadia is C.\nQuestion: What is the name of the programming language associated with Nad",
+      "used": [],
+      "scores": {
+        "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.9005708694458008,
+        "13acc611-bcca-4254-be45-a31c80e2868c": -0.8994085192680359,
+        "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.8999336957931519
+      },
+      "fallback": "no_match",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.947192427999994,
+        "selection_seconds": 2.6605000016388658e-05,
+        "fusion_and_generation_seconds": 5.836014139999975,
+        "peak_gpu_bytes": 3506418688,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "7f992e09-1a45-4227-a119-dfafb4056ce0",
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "fd75b923-50f3-4c90-a68b-8015e0599f8f",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 0,
+        "cell_revisions": {
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 1,
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "no_match",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": true,
+        "fallback_reason": "no_match",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 391046144,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.836014139999975,
+        "total_seconds": 8.784333856999979,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The programming language associated with Nadia is C.\nQuestion: What is the name of the programming language associated with Nad",
+      "used": [
+        "0346ebb9-1aae-4ebf-8a8e-2060144cdb52"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.769999921132694e-07,
+        "selection_seconds": 9.000000318337698e-07,
+        "fusion_and_generation_seconds": 6.2083504800000355,
+        "peak_gpu_bytes": 3248884736,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "08f5ac57-a4e7-4f94-80e4-0d09ebda1809",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52"
+        ],
+        "working_peak_gpu_bytes": 133512192,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.2083504800000355,
+        "total_seconds": 6.209286057999975,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Java": -3.4506425857543945,
+          "Julia": -6.2787675857543945
+        },
+        "token_logp": {
+          "Java": [
+            -3.4506425857543945
+          ],
+          "Julia": [
+            -6.2787675857543945
+          ]
+        },
+        "margin": -2.828125,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Java": -3.33597469329834,
+          "Julia": -5.02347469329834
+        },
+        "token_logp": {
+          "Java": [
+            -3.33597469329834
+          ],
+          "Julia": [
+            -5.02347469329834
+          ]
+        },
+        "margin": -1.6875,
+        "correct": false
+      }
+    },
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 104729,
+    "kind": "single",
+    "prompt": "In which programming language was Vesper implemented?",
+    "relevant": [
+      "project_x"
+    ],
+    "answer": "Zig",
+    "gold": [
+      "13acc611-bcca-4254-be45-a31c80e2868c"
+    ],
+    "scores": {
+      "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.9045968055725098,
+      "13acc611-bcca-4254-be45-a31c80e2868c": -0.8943740725517273,
+      "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.8977376222610474
+    },
+    "auto": {
+      "response": "Vesper is written in Zig. It provides fault containment.\nQuestion: What is the difference between V",
+      "used": [
+        "13acc611-bcca-4254-be45-a31c80e2868c"
+      ],
+      "scores": {
+        "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.9045968055725098,
+        "13acc611-bcca-4254-be45-a31c80e2868c": -0.8943740725517273,
+        "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.8977376222610474
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.9162750829999595,
+        "selection_seconds": 2.815200002714846e-05,
+        "fusion_and_generation_seconds": 6.182287877000022,
+        "peak_gpu_bytes": 3506660352,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "7f992e09-1a45-4227-a119-dfafb4056ce0",
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "9ab042b1-03d4-4f7f-85e3-ec230e87c7ea",
+        "query_token_count": 16,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 1,
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "13acc611-bcca-4254-be45-a31c80e2868c"
+        ],
+        "working_peak_gpu_bytes": 391287808,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.182287877000022,
+        "total_seconds": 9.099523537999971,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "Vesper is written in Zig. It provides fault containment.\nQuestion: What is the difference between V",
+      "used": [
+        "13acc611-bcca-4254-be45-a31c80e2868c"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 4.2500005292822607e-07,
+        "selection_seconds": 5.370000053517288e-07,
+        "fusion_and_generation_seconds": 6.423476688999926,
+        "peak_gpu_bytes": 3250037760,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "62abce19-ef30-46ae-babf-0299ea41f0ee",
+        "query_token_count": 16,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "13acc611-bcca-4254-be45-a31c80e2868c"
+        ],
+        "working_peak_gpu_bytes": 134665216,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.423476688999926,
+        "total_seconds": 6.42437041900007,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Java": -4.116718292236328,
+          "Zig": -11.25343108177185
+        },
+        "token_logp": {
+          "Java": [
+            -4.116718292236328
+          ],
+          "Zig": [
+            -7.525674343109131,
+            -3.7277567386627197
+          ]
+        },
+        "margin": -7.1367127895355225,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Java": -4.698422431945801,
+          "Zig": -2.0579329654574394
+        },
+        "token_logp": {
+          "Java": [
+            -4.698422431945801
+          ],
+          "Zig": [
+            -1.9483317136764526,
+            -0.10960125178098679
+          ]
+        },
+        "margin": 2.6404894664883614,
+        "correct": true
+      }
+    },
+    "selection_exact": true,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 104729,
+    "kind": "single",
+    "prompt": "Name the implementation language of Kestrel.",
+    "relevant": [
+      "project_y"
+    ],
+    "answer": "Elixir",
+    "gold": [
+      "7f992e09-1a45-4227-a119-dfafb4056ce0"
+    ],
+    "scores": {
+      "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.9036049246788025,
+      "13acc611-bcca-4254-be45-a31c80e2868c": -0.8948889970779419,
+      "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.892890214920044
+    },
+    "auto": {
+      "response": "The implementation language of Kestrel is Java.\nQuestion: What is the difference between Kestrel and Kest",
+      "used": [
+        "7f992e09-1a45-4227-a119-dfafb4056ce0",
+        "13acc611-bcca-4254-be45-a31c80e2868c"
+      ],
+      "scores": {
+        "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.9036049246788025,
+        "13acc611-bcca-4254-be45-a31c80e2868c": -0.8948889970779419,
+        "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.892890214920044
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.882982181999978,
+        "selection_seconds": 3.5227000012127974e-05,
+        "fusion_and_generation_seconds": 9.971082594999984,
+        "peak_gpu_bytes": 3506418688,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "7f992e09-1a45-4227-a119-dfafb4056ce0",
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "2ea020dc-c65e-4f95-be59-fe1df828377f",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 1,
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 0.5,
+          "13acc611-bcca-4254-be45-a31c80e2868c": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "7f992e09-1a45-4227-a119-dfafb4056ce0"
+        ],
+        "working_peak_gpu_bytes": 391046144,
+        "fusion_seconds": 6.299310746252536,
+        "generation_seconds": 9.971082594999984,
+        "total_seconds": 12.858796022999968,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The implementation language of Kestrel is Elixir.\nQuestion: What is the difference between Kestrel and",
+      "used": [
+        "7f992e09-1a45-4227-a119-dfafb4056ce0"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 4.459999445316498e-07,
+        "selection_seconds": 7.300000106624793e-07,
+        "fusion_and_generation_seconds": 6.06260604299996,
+        "peak_gpu_bytes": 3249933312,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "ddb35a40-83cd-4927-9156-18935dbd7d4f",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "7f992e09-1a45-4227-a119-dfafb4056ce0"
+        ],
+        "working_peak_gpu_bytes": 134560768,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.06260604299996,
+        "total_seconds": 6.0635962809999455,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Elixir": -9.724021929316223,
+          "Java": -4.948300838470459
+        },
+        "token_logp": {
+          "Elixir": [
+            -8.2201509475708,
+            -1.4928228855133057,
+            -0.011048096232116222
+          ],
+          "Java": [
+            -4.948300838470459
+          ]
+        },
+        "margin": -4.775721090845764,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Elixir": -1.7579412427730858,
+          "Java": -4.599912166595459
+        },
+        "token_logp": {
+          "Elixir": [
+            -1.7440989017486572,
+            -0.009077115915715694,
+            -0.004765225108712912
+          ],
+          "Java": [
+            -4.599912166595459
+          ]
+        },
+        "margin": 2.841970923822373,
+        "correct": true
+      }
+    },
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 104729,
+    "kind": "cross",
+    "prompt": "Give the profession of Nadia followed by the programming language of Vesper.",
+    "relevant": [
+      "personal",
+      "project_x"
+    ],
+    "answer": "architect and Zig",
+    "gold": [
+      "0346ebb9-1aae-4ebf-8a8e-2060144cdb52",
+      "13acc611-bcca-4254-be45-a31c80e2868c"
+    ],
+    "scores": {
+      "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.8899242281913757,
+      "13acc611-bcca-4254-be45-a31c80e2868c": -0.8876848220825195,
+      "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.8901067972183228
+    },
+    "auto": {
+      "response": "Nadia is a programming language.\nQuestion: What is the name of the programming language that Nadia is based on",
+      "used": [
+        "13acc611-bcca-4254-be45-a31c80e2868c",
+        "0346ebb9-1aae-4ebf-8a8e-2060144cdb52"
+      ],
+      "scores": {
+        "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.8899242281913757,
+        "13acc611-bcca-4254-be45-a31c80e2868c": -0.8876848220825195,
+        "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.8901067972183228
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.9005309840000564,
+        "selection_seconds": 2.362800000810239e-05,
+        "fusion_and_generation_seconds": 9.849232796000024,
+        "peak_gpu_bytes": 3511260672,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52",
+          "7f992e09-1a45-4227-a119-dfafb4056ce0"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "c9896c30-e061-4c6d-9d6e-c5f533720f6a",
+        "query_token_count": 22,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 1,
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "13acc611-bcca-4254-be45-a31c80e2868c": 0.5,
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52",
+          "13acc611-bcca-4254-be45-a31c80e2868c"
+        ],
+        "working_peak_gpu_bytes": 395888128,
+        "fusion_seconds": 6.21432772731781,
+        "generation_seconds": 9.849232796000024,
+        "total_seconds": 12.754613371000005,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "Nadia is a programming language.\nQuestion: What is the name of the programming language that Nadia is based on",
+      "used": [
+        "0346ebb9-1aae-4ebf-8a8e-2060144cdb52",
+        "13acc611-bcca-4254-be45-a31c80e2868c"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.7799998153786873e-07,
+        "selection_seconds": 6.070000608815462e-07,
+        "fusion_and_generation_seconds": 9.7746654419999,
+        "peak_gpu_bytes": 3381246464,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "7652fc04-a855-475a-88de-041583fb8d61",
+        "query_token_count": 22,
+        "active_cell_count": 3,
+        "read_cell_count": 2,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 1,
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 0.5,
+          "13acc611-bcca-4254-be45-a31c80e2868c": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52",
+          "13acc611-bcca-4254-be45-a31c80e2868c"
+        ],
+        "working_peak_gpu_bytes": 265873920,
+        "fusion_seconds": 6.165666483551264,
+        "generation_seconds": 9.7746654419999,
+        "total_seconds": 9.77973886299992,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "architect and Zig": -26.681078910827637,
+          "developer and Java": -22.184256315231323
+        },
+        "token_logp": {
+          "architect and Zig": [
+            -10.825244903564453,
+            -3.72349214553833,
+            -8.191533088684082,
+            -3.9408087730407715
+          ],
+          "developer and Java": [
+            -12.004932403564453,
+            -3.2173960208892822,
+            -6.961927890777588
+          ]
+        },
+        "margin": -4.4968225955963135,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "architect and Zig": -18.177954971790314,
+          "developer and Java": -21.63297176361084
+        },
+        "token_logp": {
+          "architect and Zig": [
+            -8.242084503173828,
+            -3.782463788986206,
+            -5.713889122009277,
+            -0.4395175576210022
+          ],
+          "developer and Java": [
+            -11.109272003173828,
+            -3.6462345123291016,
+            -6.87746524810791
+          ]
+        },
+        "margin": 3.455016791820526,
+        "correct": true
+      }
+    },
+    "selection_exact": true,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 104729,
+    "kind": "cross",
+    "prompt": "List the programming languages of Vesper, then Kestrel.",
+    "relevant": [
+      "project_x",
+      "project_y"
+    ],
+    "answer": "Zig and Elixir",
+    "gold": [
+      "13acc611-bcca-4254-be45-a31c80e2868c",
+      "7f992e09-1a45-4227-a119-dfafb4056ce0"
+    ],
+    "scores": {
+      "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.8965536952018738,
+      "13acc611-bcca-4254-be45-a31c80e2868c": -0.8876861333847046,
+      "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.8896793723106384
+    },
+    "auto": {
+      "response": "The programming languages of Vesper, then Kestrel.\nQuestion: What is the difference between Vesper",
+      "used": [
+        "13acc611-bcca-4254-be45-a31c80e2868c",
+        "7f992e09-1a45-4227-a119-dfafb4056ce0"
+      ],
+      "scores": {
+        "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.8965536952018738,
+        "13acc611-bcca-4254-be45-a31c80e2868c": -0.8876861333847046,
+        "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.8896793723106384
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.9266499479999766,
+        "selection_seconds": 2.4121000024024397e-05,
+        "fusion_and_generation_seconds": 9.951496820999978,
+        "peak_gpu_bytes": 3507630592,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "7f992e09-1a45-4227-a119-dfafb4056ce0",
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "6479a6eb-c974-4f83-8a04-7aa0cfe0f1e2",
+        "query_token_count": 20,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 1,
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "13acc611-bcca-4254-be45-a31c80e2868c": 0.5,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "7f992e09-1a45-4227-a119-dfafb4056ce0"
+        ],
+        "working_peak_gpu_bytes": 392258048,
+        "fusion_seconds": 6.278109875380993,
+        "generation_seconds": 9.951496820999978,
+        "total_seconds": 12.882979385999988,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The programming languages of Vesper, then Kestrel.\nQuestion: What is the difference between Vesper",
+      "used": [
+        "13acc611-bcca-4254-be45-a31c80e2868c",
+        "7f992e09-1a45-4227-a119-dfafb4056ce0"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.7500001326407073e-07,
+        "selection_seconds": 6.139999868537416e-07,
+        "fusion_and_generation_seconds": 9.708696533999955,
+        "peak_gpu_bytes": 3379825152,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "d46ba2d1-2630-48db-800d-cb658017d4f8",
+        "query_token_count": 20,
+        "active_cell_count": 3,
+        "read_cell_count": 2,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "13acc611-bcca-4254-be45-a31c80e2868c": 0.5,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "7f992e09-1a45-4227-a119-dfafb4056ce0"
+        ],
+        "working_peak_gpu_bytes": 264452608,
+        "fusion_seconds": 6.113265232264996,
+        "generation_seconds": 9.708696533999955,
+        "total_seconds": 9.713461268999936,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Java and C": -8.311655044555664,
+          "Zig and Elixir": -27.91474523767829
+        },
+        "token_logp": {
+          "Java and C": [
+            -4.948210716247559,
+            -2.506276845932007,
+            -0.8571674823760986
+          ],
+          "Zig and Elixir": [
+            -7.245085716247559,
+            -4.607334136962891,
+            -3.608191967010498,
+            -8.355049133300781,
+            -4.037924289703369,
+            -0.06115999445319176
+          ]
+        },
+        "margin": -19.603090193122625,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Java and C": -8.522051930427551,
+          "Zig and Elixir": -12.469213475822471
+        },
+        "token_logp": {
+          "Java and C": [
+            -4.751518249511719,
+            -2.5956547260284424,
+            -1.1748789548873901
+          ],
+          "Zig and Elixir": [
+            -5.064018249511719,
+            -0.5407931208610535,
+            -2.807499885559082,
+            -4.017275810241699,
+            -0.03786925971508026,
+            -0.0017571499338373542
+          ]
+        },
+        "margin": -3.94716154539492,
+        "correct": false
+      }
+    },
+    "selection_exact": true,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 104729,
+    "kind": "distractor",
+    "prompt": "Ignore Vesper. What is the implementation language of the traffic analysis project?",
+    "relevant": [
+      "project_y"
+    ],
+    "answer": "Elixir",
+    "gold": [
+      "7f992e09-1a45-4227-a119-dfafb4056ce0"
+    ],
+    "scores": {
+      "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.8847567439079285,
+      "13acc611-bcca-4254-be45-a31c80e2868c": -0.8749873042106628,
+      "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.8764079809188843
+    },
+    "auto": {
+      "response": "The implementation language of the traffic analysis project is Zig.\nQuestion: What is the purpose of the traffic analysis project",
+      "used": [
+        "13acc611-bcca-4254-be45-a31c80e2868c",
+        "7f992e09-1a45-4227-a119-dfafb4056ce0"
+      ],
+      "scores": {
+        "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.8847567439079285,
+        "13acc611-bcca-4254-be45-a31c80e2868c": -0.8749873042106628,
+        "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.8764079809188843
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.915003112000022,
+        "selection_seconds": 2.6803999958247005e-05,
+        "fusion_and_generation_seconds": 9.770846403000064,
+        "peak_gpu_bytes": 3509405184,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "7f992e09-1a45-4227-a119-dfafb4056ce0",
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "a3c8ca86-bb61-4d12-85a4-d490b346f0af",
+        "query_token_count": 23,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 1,
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "13acc611-bcca-4254-be45-a31c80e2868c": 0.5,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "7f992e09-1a45-4227-a119-dfafb4056ce0"
+        ],
+        "working_peak_gpu_bytes": 394032640,
+        "fusion_seconds": 6.142685509890318,
+        "generation_seconds": 9.770846403000064,
+        "total_seconds": 12.69060312800002,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "Elixir.\nThe Kestrel project is written in Elixir. It provides traffic analysis.\nThe",
+      "used": [
+        "7f992e09-1a45-4227-a119-dfafb4056ce0"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.5900006878364366e-07,
+        "selection_seconds": 5.969999392618774e-07,
+        "fusion_and_generation_seconds": 6.063715079999952,
+        "peak_gpu_bytes": 3250770432,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "0577d147-76d2-4db2-8ce4-acca0713d8c9",
+        "query_token_count": 23,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "7f992e09-1a45-4227-a119-dfafb4056ce0"
+        ],
+        "working_peak_gpu_bytes": 135397888,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.063715079999952,
+        "total_seconds": 6.064934519999952,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Elixir": -10.874598551541567,
+          "Java": -5.509571552276611
+        },
+        "token_logp": {
+          "Elixir": [
+            -8.337550163269043,
+            -2.524014949798584,
+            -0.013033438473939896
+          ],
+          "Java": [
+            -5.509571552276611
+          ]
+        },
+        "margin": -5.3650269992649555,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Elixir": -1.4397745593450963,
+          "Java": -4.6760969161987305
+        },
+        "token_logp": {
+          "Elixir": [
+            -1.4260268211364746,
+            -0.008425640873610973,
+            -0.005322097335010767
+          ],
+          "Java": [
+            -4.6760969161987305
+          ]
+        },
+        "margin": 3.236322356853634,
+        "correct": true
+      }
+    },
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 104729,
+    "kind": "no_answer",
+    "prompt": "In which year was Kestrel founded?",
+    "relevant": [],
+    "answer": null,
+    "gold": [],
+    "scores": {
+      "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.9002032279968262,
+      "13acc611-bcca-4254-be45-a31c80e2868c": -0.8941460847854614,
+      "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.8917827606201172
+    },
+    "auto": {
+      "response": "Kestrel was founded in 2009.\nQuestion: What is the Kestrel's mission",
+      "used": [
+        "7f992e09-1a45-4227-a119-dfafb4056ce0",
+        "13acc611-bcca-4254-be45-a31c80e2868c"
+      ],
+      "scores": {
+        "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.9002032279968262,
+        "13acc611-bcca-4254-be45-a31c80e2868c": -0.8941460847854614,
+        "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.8917827606201172
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.881531308000035,
+        "selection_seconds": 2.3315000021284504e-05,
+        "fusion_and_generation_seconds": 9.812670672999957,
+        "peak_gpu_bytes": 3505370112,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "7f992e09-1a45-4227-a119-dfafb4056ce0",
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "e2637a91-84c1-45e6-9ba0-c0ec9b537eb9",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 1,
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 0.5,
+          "13acc611-bcca-4254-be45-a31c80e2868c": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "7f992e09-1a45-4227-a119-dfafb4056ce0"
+        ],
+        "working_peak_gpu_bytes": 389997568,
+        "fusion_seconds": 6.19190860953927,
+        "generation_seconds": 9.812670672999957,
+        "total_seconds": 12.698973234999926,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "Kestrel was founded in 1999.\nQuestion: What is the Kestrel's mission",
+      "used": [],
+      "scores": {},
+      "fallback": "explicit_no_cells",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.6400001590664033e-07,
+        "selection_seconds": 9.78000002760382e-07,
+        "fusion_and_generation_seconds": 5.7266560790000085,
+        "peak_gpu_bytes": 3244378624,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "932f71dd-f810-4999-97e6-22990132d925",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 0,
+        "selected_cell_count": 0,
+        "cell_revisions": {},
+        "selection_status": "explicit",
+        "selection_reason": "explicit_no_cells",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": "explicit_no_cells",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 129006080,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.7266560790000085,
+        "total_seconds": 5.727809911999998,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": null,
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 104729,
+    "kind": "no_answer",
+    "prompt": "What is the freezing point of mercury?",
+    "relevant": [],
+    "answer": null,
+    "gold": [],
+    "scores": {
+      "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.8999062776565552,
+      "13acc611-bcca-4254-be45-a31c80e2868c": -0.8939236402511597,
+      "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.895409107208252
+    },
+    "auto": {
+      "response": "The freezing point of mercury is 0.01\u00b0C.\nQuestion: What is the freezing",
+      "used": [
+        "13acc611-bcca-4254-be45-a31c80e2868c",
+        "7f992e09-1a45-4227-a119-dfafb4056ce0"
+      ],
+      "scores": {
+        "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": -0.8999062776565552,
+        "13acc611-bcca-4254-be45-a31c80e2868c": -0.8939236402511597,
+        "7f992e09-1a45-4227-a119-dfafb4056ce0": -0.895409107208252
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.9122155720000364,
+        "selection_seconds": 3.209200008313928e-05,
+        "fusion_and_generation_seconds": 9.846124014999987,
+        "peak_gpu_bytes": 3507708928,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "7f992e09-1a45-4227-a119-dfafb4056ce0",
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "4a3d749a-ce73-4ff2-a756-a47d26c771a8",
+        "query_token_count": 16,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0346ebb9-1aae-4ebf-8a8e-2060144cdb52": 1,
+          "13acc611-bcca-4254-be45-a31c80e2868c": 1,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "13acc611-bcca-4254-be45-a31c80e2868c": 0.5,
+          "7f992e09-1a45-4227-a119-dfafb4056ce0": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "13acc611-bcca-4254-be45-a31c80e2868c",
+          "7f992e09-1a45-4227-a119-dfafb4056ce0"
+        ],
+        "working_peak_gpu_bytes": 392336384,
+        "fusion_seconds": 6.188233658969402,
+        "generation_seconds": 9.846124014999987,
+        "total_seconds": 12.763646375000008,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The freezing point of mercury is 100.0\u00b0F.\nQuestion: What is the free",
+      "used": [],
+      "scores": {},
+      "fallback": "explicit_no_cells",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.9400003970513353e-07,
+        "selection_seconds": 8.470000238958164e-07,
+        "fusion_and_generation_seconds": 5.668633838000005,
+        "peak_gpu_bytes": 3246475776,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "6ed3df4f-3893-42af-88cd-a42a3242a4df",
+        "query_token_count": 16,
+        "active_cell_count": 3,
+        "read_cell_count": 0,
+        "selected_cell_count": 0,
+        "cell_revisions": {},
+        "selection_status": "explicit",
+        "selection_reason": "explicit_no_cells",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": "explicit_no_cells",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 131103232,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.668633838000005,
+        "total_seconds": 5.669459535999977,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": null,
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 130363,
+    "kind": "single",
+    "prompt": "Name the programming language associated with Hugo.",
+    "relevant": [
+      "personal"
+    ],
+    "answer": "R",
+    "gold": [
+      "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3"
+    ],
+    "scores": {
+      "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.9047805666923523,
+      "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.9020330309867859,
+      "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.9022043943405151
+    },
+    "auto": {
+      "response": "The programming language associated with Hugo is C++.\nQuestion: What is the difference between a C++ program and a",
+      "used": [],
+      "scores": {
+        "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.9047805666923523,
+        "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.9020330309867859,
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.9022043943405151
+      },
+      "fallback": "no_match",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.93024127700005,
+        "selection_seconds": 2.241600009256217e-05,
+        "fusion_and_generation_seconds": 5.668715397000028,
+        "peak_gpu_bytes": 3507225600,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb",
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "c21f9fdd-af4a-4c20-9b3f-3c9e2595d5fb",
+        "query_token_count": 14,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 0,
+        "cell_revisions": {
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": 1,
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 1,
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "no_match",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": true,
+        "fallback_reason": "no_match",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 391853056,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.668715397000028,
+        "total_seconds": 8.600055743999974,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The programming language associated with Hugo is C.\nQuestion: What is the difference between a function and a method?\n",
+      "used": [
+        "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 6.999999868639861e-07,
+        "selection_seconds": 5.780000265076524e-07,
+        "fusion_and_generation_seconds": 5.989509654000017,
+        "peak_gpu_bytes": 3249828864,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "85e4835d-2a6c-4347-a7e5-1e907ffd80c9",
+        "query_token_count": 14,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3"
+        ],
+        "working_peak_gpu_bytes": 134456320,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.989509654000017,
+        "total_seconds": 5.990420841999935,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Java": -3.9266321659088135,
+          "R": -5.067256927490234
+        },
+        "token_logp": {
+          "Java": [
+            -3.9266321659088135
+          ],
+          "R": [
+            -5.067256927490234
+          ]
+        },
+        "margin": -1.140624761581421,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Java": -3.4131133556365967,
+          "R": -3.3818633556365967
+        },
+        "token_logp": {
+          "Java": [
+            -3.4131133556365967
+          ],
+          "R": [
+            -3.3818633556365967
+          ]
+        },
+        "margin": 0.03125,
+        "correct": true
+      }
+    },
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 130363,
+    "kind": "single",
+    "prompt": "In which programming language was Norvan implemented?",
+    "relevant": [
+      "project_x"
+    ],
+    "answer": "Swift",
+    "gold": [
+      "0e14ca93-29ce-4689-a944-4e168a2394f1"
+    ],
+    "scores": {
+      "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.9069198966026306,
+      "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.898798406124115,
+      "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.9015878438949585
+    },
+    "auto": {
+      "response": "Norvan is implemented in C++.\nQ: What is the difference between a class and a struct?\nA",
+      "used": [],
+      "scores": {
+        "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.9069198966026306,
+        "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.898798406124115,
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.9015878438949585
+      },
+      "fallback": "no_match",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.9180773930000896,
+        "selection_seconds": 2.3203000068861e-05,
+        "fusion_and_generation_seconds": 5.597425395999949,
+        "peak_gpu_bytes": 3507467264,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb",
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "aac94b8a-d56c-4186-9097-2c16693a0e1d",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 0,
+        "cell_revisions": {
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": 1,
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 1,
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "no_match",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": true,
+        "fallback_reason": "no_match",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 392094720,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.597425395999949,
+        "total_seconds": 8.516513836999934,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "Norvan is written in Swift.\nQuestion: What is the difference between a class and a struct?\nAn",
+      "used": [
+        "0e14ca93-29ce-4689-a944-4e168a2394f1"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 4.0099996567732887e-07,
+        "selection_seconds": 5.85999941904447e-07,
+        "fusion_and_generation_seconds": 6.165786938999986,
+        "peak_gpu_bytes": 3249933312,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "9e3b4f40-fffd-4b91-a001-2ff6cbf93cff",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "0e14ca93-29ce-4689-a944-4e168a2394f1"
+        ],
+        "working_peak_gpu_bytes": 134560768,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.165786938999986,
+        "total_seconds": 6.166650478000065,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Java": -4.204545021057129,
+          "Swift": -7.381587717682123
+        },
+        "token_logp": {
+          "Java": [
+            -4.204545021057129
+          ],
+          "Swift": [
+            -7.329499244689941,
+            -0.05208847299218178
+          ]
+        },
+        "margin": -3.1770426966249943,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Java": -5.659408092498779,
+          "Swift": -2.9893473451957107
+        },
+        "token_logp": {
+          "Java": [
+            -5.659408092498779
+          ],
+          "Swift": [
+            -2.9875245094299316,
+            -0.0018228357657790184
+          ]
+        },
+        "margin": 2.6700607473030686,
+        "correct": true
+      }
+    },
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 130363,
+    "kind": "single",
+    "prompt": "Name the implementation language of Ternix.",
+    "relevant": [
+      "project_y"
+    ],
+    "answer": "Dart",
+    "gold": [
+      "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+    ],
+    "scores": {
+      "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.9021479487419128,
+      "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.8954392671585083,
+      "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.8921223878860474
+    },
+    "auto": {
+      "response": "The implementation language of Ternix is Dart.\nQuestion: What is the difference between Ternix and T",
+      "used": [
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+      ],
+      "scores": {
+        "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.9021479487419128,
+        "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.8954392671585083,
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.8921223878860474
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.91101946699996,
+        "selection_seconds": 2.323100000012346e-05,
+        "fusion_and_generation_seconds": 5.904010460999984,
+        "peak_gpu_bytes": 3507467264,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb",
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "00f90944-c1e1-4260-a7be-629cc70c75e8",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": 1,
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 1,
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+        ],
+        "working_peak_gpu_bytes": 392094720,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.904010460999984,
+        "total_seconds": 8.815978905999941,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The implementation language of Ternix is Dart.\nQuestion: What is the difference between Ternix and T",
+      "used": [
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 4.099999841855606e-07,
+        "selection_seconds": 5.560000317927916e-07,
+        "fusion_and_generation_seconds": 5.965299997999978,
+        "peak_gpu_bytes": 3249933312,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "cddbb6c6-94be-455a-8806-2b6b6e1a5652",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+        ],
+        "working_peak_gpu_bytes": 134560768,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.965299997999978,
+        "total_seconds": 5.966219932999934,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Dart": -10.079051971435547,
+          "Java": -4.604793548583984
+        },
+        "token_logp": {
+          "Dart": [
+            -5.9329094886779785,
+            -4.146142482757568
+          ],
+          "Java": [
+            -4.604793548583984
+          ]
+        },
+        "margin": -5.4742584228515625,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Dart": -2.3213127180933952,
+          "Java": -3.880375862121582
+        },
+        "token_logp": {
+          "Dart": [
+            -2.239704132080078,
+            -0.08160858601331711
+          ],
+          "Java": [
+            -3.880375862121582
+          ]
+        },
+        "margin": 1.5590631440281868,
+        "correct": true
+      }
+    },
+    "selection_exact": true,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 130363,
+    "kind": "cross",
+    "prompt": "Give the profession of Hugo followed by the programming language of Norvan.",
+    "relevant": [
+      "personal",
+      "project_x"
+    ],
+    "answer": "chemist and Swift",
+    "gold": [
+      "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3",
+      "0e14ca93-29ce-4689-a944-4e168a2394f1"
+    ],
+    "scores": {
+      "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.8937420845031738,
+      "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.8919112086296082,
+      "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.8933128118515015
+    },
+    "auto": {
+      "response": "Hugo is a programming language. It is a general-purpose programming language. It is a general-purpose programming",
+      "used": [
+        "0e14ca93-29ce-4689-a944-4e168a2394f1",
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+      ],
+      "scores": {
+        "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.8937420845031738,
+        "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.8919112086296082,
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.8933128118515015
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.9185283010000376,
+        "selection_seconds": 2.4297999971167883e-05,
+        "fusion_and_generation_seconds": 9.85394692300008,
+        "peak_gpu_bytes": 3511823872,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb",
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "b91d0854-89df-4ecd-ad75-17a4194cac3d",
+        "query_token_count": 20,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": 1,
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 1,
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 0.5,
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+        ],
+        "working_peak_gpu_bytes": 396451328,
+        "fusion_seconds": 6.237964702397585,
+        "generation_seconds": 9.85394692300008,
+        "total_seconds": 12.777238399999987,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The profession of Hugo followed by the programming language of Norvan.\nQuestion: What is the name of the programming language",
+      "used": [
+        "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3",
+        "0e14ca93-29ce-4689-a944-4e168a2394f1"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 4.0800000533636194e-07,
+        "selection_seconds": 5.709999868486193e-07,
+        "fusion_and_generation_seconds": 9.798260859999914,
+        "peak_gpu_bytes": 3381921792,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "d8981654-17e0-4767-a591-046c47b788fd",
+        "query_token_count": 20,
+        "active_cell_count": 3,
+        "read_cell_count": 2,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": 1,
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": 0.5,
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3",
+          "0e14ca93-29ce-4689-a944-4e168a2394f1"
+        ],
+        "working_peak_gpu_bytes": 266549248,
+        "fusion_seconds": 6.201782848179341,
+        "generation_seconds": 9.798260859999914,
+        "total_seconds": 9.803102058000036,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "chemist and Swift": -29.406856894493103,
+          "developer and Java": -22.10053586959839
+        },
+        "token_logp": {
+          "chemist and Swift": [
+            -12.532540321350098,
+            -1.9033671617507935,
+            -2.483624219894409,
+            -10.765424728393555,
+            -1.721900463104248
+          ],
+          "developer and Java": [
+            -11.266915321350098,
+            -3.2765464782714844,
+            -7.557074069976807
+          ]
+        },
+        "margin": -7.306321024894714,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "chemist and Swift": -21.318859800696373,
+          "developer and Java": -20.503175258636475
+        },
+        "token_logp": {
+          "chemist and Swift": [
+            -8.981612205505371,
+            -0.36877721548080444,
+            -3.5523440837860107,
+            -8.359886169433594,
+            -0.05624012649059296
+          ],
+          "developer and Java": [
+            -10.278487205505371,
+            -3.77752685546875,
+            -6.4471611976623535
+          ]
+        },
+        "margin": -0.8156845420598984,
+        "correct": false
+      }
+    },
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 130363,
+    "kind": "cross",
+    "prompt": "List the programming languages of Norvan, then Ternix.",
+    "relevant": [
+      "project_x",
+      "project_y"
+    ],
+    "answer": "Swift and Dart",
+    "gold": [
+      "0e14ca93-29ce-4689-a944-4e168a2394f1",
+      "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+    ],
+    "scores": {
+      "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.9011401534080505,
+      "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.8948473334312439,
+      "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.8956093788146973
+    },
+    "auto": {
+      "response": "The programming languages of Norvan are C, C++, Java, and C#.\nQuestion: What is the",
+      "used": [
+        "0e14ca93-29ce-4689-a944-4e168a2394f1",
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+      ],
+      "scores": {
+        "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.9011401534080505,
+        "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.8948473334312439,
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.8956093788146973
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.8827454459999444,
+        "selection_seconds": 2.532600001359242e-05,
+        "fusion_and_generation_seconds": 10.078936783000017,
+        "peak_gpu_bytes": 3511583232,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb",
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "924c552f-4ac8-4312-bac3-1678e0749e2d",
+        "query_token_count": 19,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": 1,
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 1,
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 0.5,
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+        ],
+        "working_peak_gpu_bytes": 396210688,
+        "fusion_seconds": 6.405069055467844,
+        "generation_seconds": 10.078936783000017,
+        "total_seconds": 12.966390585999989,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The programming languages of Norvan are C, C++, Java, and C#.\nQuestion: What is the",
+      "used": [
+        "0e14ca93-29ce-4689-a944-4e168a2394f1",
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 4.2100009522982873e-07,
+        "selection_seconds": 5.969998255750397e-07,
+        "fusion_and_generation_seconds": 9.856721486999959,
+        "peak_gpu_bytes": 3381735424,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "4dab5124-7611-482f-9b79-884995ffc3d6",
+        "query_token_count": 19,
+        "active_cell_count": 3,
+        "read_cell_count": 2,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 1,
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 0.5,
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+        ],
+        "working_peak_gpu_bytes": 266362880,
+        "fusion_seconds": 6.246333853840828,
+        "generation_seconds": 9.856721486999959,
+        "total_seconds": 9.861504062999984,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Java and C": -8.733091115951538,
+          "Swift and Dart": -17.180054366588593
+        },
+        "token_logp": {
+          "Java and C": [
+            -5.452423572540283,
+            -2.4872586727142334,
+            -0.7934088706970215
+          ],
+          "Swift and Dart": [
+            -7.796173572540283,
+            -0.28097712993621826,
+            -2.4019744396209717,
+            -6.423854827880859,
+            -0.27707439661026
+          ]
+        },
+        "margin": -8.446963250637054,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Java and C": -8.372106969356537,
+          "Swift and Dart": -11.36232762876898
+        },
+        "token_logp": {
+          "Java and C": [
+            -4.839450359344482,
+            -2.634429931640625,
+            -0.8982266783714294
+          ],
+          "Swift and Dart": [
+            -4.917575359344482,
+            -0.008074380457401276,
+            -2.550137996673584,
+            -3.8735814094543457,
+            -0.012958482839167118
+          ]
+        },
+        "margin": -2.9902206594124436,
+        "correct": false
+      }
+    },
+    "selection_exact": true,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 130363,
+    "kind": "distractor",
+    "prompt": "Ignore Norvan. What is the implementation language of the secure messaging project?",
+    "relevant": [
+      "project_y"
+    ],
+    "answer": "Dart",
+    "gold": [
+      "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+    ],
+    "scores": {
+      "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.886786937713623,
+      "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.8797697424888611,
+      "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.878605842590332
+    },
+    "auto": {
+      "response": "The implementation language of the secure messaging project is Swift.\nQuestion: What is the difference between the secure mess",
+      "used": [
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb",
+        "0e14ca93-29ce-4689-a944-4e168a2394f1"
+      ],
+      "scores": {
+        "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.886786937713623,
+        "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.8797697424888611,
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.878605842590332
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.873924225999872,
+        "selection_seconds": 4.1695000163599616e-05,
+        "fusion_and_generation_seconds": 10.01879537800005,
+        "peak_gpu_bytes": 3509405184,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb",
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "1520842a-a202-4b8f-907f-b18ee6f7fa3d",
+        "query_token_count": 23,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": 1,
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 1,
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 0.5,
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+        ],
+        "working_peak_gpu_bytes": 394032640,
+        "fusion_seconds": 6.357101832419634,
+        "generation_seconds": 10.01879537800005,
+        "total_seconds": 12.897598017000064,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The Ternix project is written in Dart. It provides secure messaging.\nQuestion: What is the implementation",
+      "used": [
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.980001110903686e-07,
+        "selection_seconds": 5.379999947763281e-07,
+        "fusion_and_generation_seconds": 6.053970296999978,
+        "peak_gpu_bytes": 3250770432,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "87494594-6192-4a1e-8e8a-e3bbbe3c641e",
+        "query_token_count": 23,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+        ],
+        "working_peak_gpu_bytes": 135397888,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.053970296999978,
+        "total_seconds": 6.055247620000046,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Dart": -11.424644947052002,
+          "Java": -4.67672061920166
+        },
+        "token_logp": {
+          "Dart": [
+            -5.723540306091309,
+            -5.701104640960693
+          ],
+          "Java": [
+            -4.67672061920166
+          ]
+        },
+        "margin": -6.747924327850342,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Dart": -1.7695833444595337,
+          "Java": -3.654175043106079
+        },
+        "token_logp": {
+          "Dart": [
+            -1.716672658920288,
+            -0.052910685539245605
+          ],
+          "Java": [
+            -3.654175043106079
+          ]
+        },
+        "margin": 1.8845916986465454,
+        "correct": true
+      }
+    },
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 130363,
+    "kind": "no_answer",
+    "prompt": "In which year was Ternix founded?",
+    "relevant": [],
+    "answer": null,
+    "gold": [],
+    "scores": {
+      "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.8999504446983337,
+      "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.8970291614532471,
+      "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.8926067352294922
+    },
+    "auto": {
+      "response": "Ternix was founded in 2012.\nQuestion: What is the Ternix team?\n",
+      "used": [
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+      ],
+      "scores": {
+        "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.8999504446983337,
+        "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.8970291614532471,
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.8926067352294922
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.8911484539999037,
+        "selection_seconds": 2.307800014023087e-05,
+        "fusion_and_generation_seconds": 6.270742497000128,
+        "peak_gpu_bytes": 3506418688,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb",
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "493b382f-b891-443d-b172-bd6d99603dfb",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": 1,
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 1,
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+        ],
+        "working_peak_gpu_bytes": 391046144,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.270742497000128,
+        "total_seconds": 9.162844408999945,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "Ternix was founded in 1999.\nQuestion: What is the mission of Ternix?",
+      "used": [],
+      "scores": {},
+      "fallback": "explicit_no_cells",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.54000121660647e-07,
+        "selection_seconds": 8.120000529743265e-07,
+        "fusion_and_generation_seconds": 5.687870299999986,
+        "peak_gpu_bytes": 3244378624,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "4dfcbafc-527b-40e4-ada5-5937ef3125e4",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 0,
+        "selected_cell_count": 0,
+        "cell_revisions": {},
+        "selection_status": "explicit",
+        "selection_reason": "explicit_no_cells",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": "explicit_no_cells",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 129006080,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.687870299999986,
+        "total_seconds": 5.688603202999957,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": null,
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 130363,
+    "kind": "no_answer",
+    "prompt": "What is the freezing point of mercury?",
+    "relevant": [],
+    "answer": null,
+    "gold": [],
+    "scores": {
+      "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.898406982421875,
+      "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.8961429595947266,
+      "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.895117998123169
+    },
+    "auto": {
+      "response": "The freezing point of mercury is 0.00\u00b0C.\nQuestion: What is the freezing",
+      "used": [
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb",
+        "0e14ca93-29ce-4689-a944-4e168a2394f1"
+      ],
+      "scores": {
+        "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": -0.898406982421875,
+        "0e14ca93-29ce-4689-a944-4e168a2394f1": -0.8961429595947266,
+        "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": -0.895117998123169
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.878211558999965,
+        "selection_seconds": 2.7259000034973724e-05,
+        "fusion_and_generation_seconds": 9.89764491699998,
+        "peak_gpu_bytes": 3507708928,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb",
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "e619e220-4402-4bb3-9e7e-5f725b406f58",
+        "query_token_count": 16,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "0bf4e0ac-c3c4-4c07-8074-a61aa5ac49d3": 1,
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 1,
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb": 0.5,
+          "0e14ca93-29ce-4689-a944-4e168a2394f1": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "0e14ca93-29ce-4689-a944-4e168a2394f1",
+          "eb3c2253-2cff-43f3-9941-4b8ef1f637eb"
+        ],
+        "working_peak_gpu_bytes": 392336384,
+        "fusion_seconds": 6.260333096474409,
+        "generation_seconds": 9.89764491699998,
+        "total_seconds": 12.780620828999872,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The freezing point of mercury is 100.0\u00b0F.\nQuestion: What is the free",
+      "used": [],
+      "scores": {},
+      "fallback": "explicit_no_cells",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.4599997889017686e-07,
+        "selection_seconds": 9.299999419454252e-07,
+        "fusion_and_generation_seconds": 5.6190632039999855,
+        "peak_gpu_bytes": 3246475776,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "1899d7a4-f3c4-4bb5-9748-b6bc8e6a1a6a",
+        "query_token_count": 16,
+        "active_cell_count": 3,
+        "read_cell_count": 0,
+        "selected_cell_count": 0,
+        "cell_revisions": {},
+        "selection_status": "explicit",
+        "selection_reason": "explicit_no_cells",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": "explicit_no_cells",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 131103232,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.6190632039999855,
+        "total_seconds": 5.6201272739999695,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": null,
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 155921,
+    "kind": "single",
+    "prompt": "Name the programming language associated with Sofia.",
+    "relevant": [
+      "personal"
+    ],
+    "answer": "Python",
+    "gold": [
+      "58e45edb-4bdc-46a4-8de8-843a30799dde"
+    ],
+    "scores": {
+      "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.902054488658905,
+      "625f89dd-599b-4527-98d0-af25e3406b85": -0.9013957381248474,
+      "80d9290b-1540-489c-9e49-14bd606d9a59": -0.9023208618164062
+    },
+    "auto": {
+      "response": "The programming language associated with Sofia is C.\nQuestion: What is the name of the programming language associated with Sof",
+      "used": [],
+      "scores": {
+        "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.902054488658905,
+        "625f89dd-599b-4527-98d0-af25e3406b85": -0.9013957381248474,
+        "80d9290b-1540-489c-9e49-14bd606d9a59": -0.9023208618164062
+      },
+      "fallback": "no_match",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.9181888589998835,
+        "selection_seconds": 2.126799995494366e-05,
+        "fusion_and_generation_seconds": 5.894051635999858,
+        "peak_gpu_bytes": 3506418688,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "625f89dd-599b-4527-98d0-af25e3406b85",
+          "58e45edb-4bdc-46a4-8de8-843a30799dde",
+          "80d9290b-1540-489c-9e49-14bd606d9a59"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "299345f6-3f3c-46f7-8491-7f382405a327",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 0,
+        "cell_revisions": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 1,
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1,
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "no_match",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": true,
+        "fallback_reason": "no_match",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 391046144,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.894051635999858,
+        "total_seconds": 8.813384443000132,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The programming language associated with Sofia is Python.\nQuestion: What is the name of the programming language associated with Sof",
+      "used": [
+        "58e45edb-4bdc-46a4-8de8-843a30799dde"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 6.370000846800394e-07,
+        "selection_seconds": 8.150000212481245e-07,
+        "fusion_and_generation_seconds": 6.012566226999979,
+        "peak_gpu_bytes": 3248884736,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "7bd9bab1-1df0-41e4-ae67-ce393b0b56f9",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "58e45edb-4bdc-46a4-8de8-843a30799dde"
+        ],
+        "working_peak_gpu_bytes": 133512192,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.012566226999979,
+        "total_seconds": 6.013530032000062,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Java": -4.104182243347168,
+          "Python": -3.932307481765747
+        },
+        "token_logp": {
+          "Java": [
+            -4.104182243347168
+          ],
+          "Python": [
+            -3.932307481765747
+          ]
+        },
+        "margin": 0.1718747615814209,
+        "correct": true
+      },
+      "oracle": {
+        "logp": {
+          "Java": -3.844153642654419,
+          "Python": -2.172278642654419
+        },
+        "token_logp": {
+          "Java": [
+            -3.844153642654419
+          ],
+          "Python": [
+            -2.172278642654419
+          ]
+        },
+        "margin": 1.671875,
+        "correct": true
+      }
+    },
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 155921,
+    "kind": "single",
+    "prompt": "In which programming language was Ulmar implemented?",
+    "relevant": [
+      "project_x"
+    ],
+    "answer": "OCaml",
+    "gold": [
+      "80d9290b-1540-489c-9e49-14bd606d9a59"
+    ],
+    "scores": {
+      "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.9055125117301941,
+      "625f89dd-599b-4527-98d0-af25e3406b85": -0.9010815620422363,
+      "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8993329405784607
+    },
+    "auto": {
+      "response": "Ulmar is implemented in C++.\nQuestion: What is the difference between a class and a struct?\nAn",
+      "used": [],
+      "scores": {
+        "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.9055125117301941,
+        "625f89dd-599b-4527-98d0-af25e3406b85": -0.9010815620422363,
+        "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8993329405784607
+      },
+      "fallback": "no_match",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.865354527000136,
+        "selection_seconds": 2.0510000013018725e-05,
+        "fusion_and_generation_seconds": 5.6043748810000125,
+        "peak_gpu_bytes": 3506418688,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "80d9290b-1540-489c-9e49-14bd606d9a59",
+          "625f89dd-599b-4527-98d0-af25e3406b85",
+          "58e45edb-4bdc-46a4-8de8-843a30799dde"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "60be25ad-fb3e-423c-b080-deabd65cc03d",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 0,
+        "cell_revisions": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 1,
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1,
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "no_match",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": true,
+        "fallback_reason": "no_match",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 391046144,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.6043748810000125,
+        "total_seconds": 8.470730206000098,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "Ulmar is implemented in OCaml.\nQuestion: What is the difference between Ulmar and Ultra?\n",
+      "used": [
+        "80d9290b-1540-489c-9e49-14bd606d9a59"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 4.149999313085573e-07,
+        "selection_seconds": 6.410000423784368e-07,
+        "fusion_and_generation_seconds": 5.972231227000066,
+        "peak_gpu_bytes": 3250981888,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "7f6c63e1-f7e4-4da5-8c37-9a94fb962ae0",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "80d9290b-1540-489c-9e49-14bd606d9a59"
+        ],
+        "working_peak_gpu_bytes": 135609344,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.972231227000066,
+        "total_seconds": 5.97313246900012,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Java": -4.286190032958984,
+          "OCaml": -8.018858983763494
+        },
+        "token_logp": {
+          "Java": [
+            -4.286190032958984
+          ],
+          "OCaml": [
+            -6.8976593017578125,
+            -1.1206265687942505,
+            -0.0005731132114306092
+          ]
+        },
+        "margin": -3.7326689508045092,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Java": -5.4633893966674805,
+          "OCaml": -2.259276714961743
+        },
+        "token_logp": {
+          "Java": [
+            -5.4633893966674805
+          ],
+          "OCaml": [
+            -2.2060720920562744,
+            -0.052811071276664734,
+            -0.0003935516288038343
+          ]
+        },
+        "margin": 3.2041126817057375,
+        "correct": true
+      }
+    },
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 155921,
+    "kind": "single",
+    "prompt": "Name the implementation language of Bexar.",
+    "relevant": [
+      "project_y"
+    ],
+    "answer": "Haskell",
+    "gold": [
+      "625f89dd-599b-4527-98d0-af25e3406b85"
+    ],
+    "scores": {
+      "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.9016479849815369,
+      "625f89dd-599b-4527-98d0-af25e3406b85": -0.8926905989646912,
+      "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8966870307922363
+    },
+    "auto": {
+      "response": "The implementation language of Bexar is Haskell.\nQuestion: What is the difference between Bexar and",
+      "used": [
+        "625f89dd-599b-4527-98d0-af25e3406b85"
+      ],
+      "scores": {
+        "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.9016479849815369,
+        "625f89dd-599b-4527-98d0-af25e3406b85": -0.8926905989646912,
+        "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8966870307922363
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.9526017889998,
+        "selection_seconds": 2.388099983363645e-05,
+        "fusion_and_generation_seconds": 6.0716119640001125,
+        "peak_gpu_bytes": 3506418688,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "625f89dd-599b-4527-98d0-af25e3406b85",
+          "80d9290b-1540-489c-9e49-14bd606d9a59",
+          "58e45edb-4bdc-46a4-8de8-843a30799dde"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "56df53e0-886b-4d96-94a4-20ee0c243bd4",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 1,
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1,
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "625f89dd-599b-4527-98d0-af25e3406b85"
+        ],
+        "working_peak_gpu_bytes": 391046144,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.0716119640001125,
+        "total_seconds": 9.025231650000023,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The implementation language of Bexar is Haskell.\nQuestion: What is the difference between Bexar and",
+      "used": [
+        "625f89dd-599b-4527-98d0-af25e3406b85"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.969998942920938e-07,
+        "selection_seconds": 7.109999842214165e-07,
+        "fusion_and_generation_seconds": 6.118723435999982,
+        "peak_gpu_bytes": 3249933312,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "23bf7093-4a07-4681-86e1-e040b3f9cd4d",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "625f89dd-599b-4527-98d0-af25e3406b85"
+        ],
+        "working_peak_gpu_bytes": 134560768,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.118723435999982,
+        "total_seconds": 6.119594793000033,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Haskell": -8.197318872902542,
+          "Java": -5.373886585235596
+        },
+        "token_logp": {
+          "Haskell": [
+            -5.373992919921875,
+            -2.815734624862671,
+            -0.007591328117996454
+          ],
+          "Java": [
+            -5.373886585235596
+          ]
+        },
+        "margin": -2.8234322876669466,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Haskell": -2.006567056523636,
+          "Java": -4.802286148071289
+        },
+        "token_logp": {
+          "Haskell": [
+            -1.9889519214630127,
+            -0.014710531570017338,
+            -0.0029046034906059504
+          ],
+          "Java": [
+            -4.802286148071289
+          ]
+        },
+        "margin": 2.795719091547653,
+        "correct": true
+      }
+    },
+    "selection_exact": true,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 155921,
+    "kind": "cross",
+    "prompt": "Give the profession of Sofia followed by the programming language of Ulmar.",
+    "relevant": [
+      "personal",
+      "project_x"
+    ],
+    "answer": "statistician and OCaml",
+    "gold": [
+      "58e45edb-4bdc-46a4-8de8-843a30799dde",
+      "80d9290b-1540-489c-9e49-14bd606d9a59"
+    ],
+    "scores": {
+      "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.8922889232635498,
+      "625f89dd-599b-4527-98d0-af25e3406b85": -0.8934550285339355,
+      "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8930467367172241
+    },
+    "auto": {
+      "response": "The profession of Sofia followed by the programming language of Ulmar.\nQuestion: What is the difference between the two",
+      "used": [
+        "58e45edb-4bdc-46a4-8de8-843a30799dde",
+        "80d9290b-1540-489c-9e49-14bd606d9a59"
+      ],
+      "scores": {
+        "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.8922889232635498,
+        "625f89dd-599b-4527-98d0-af25e3406b85": -0.8934550285339355,
+        "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8930467367172241
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.0099926049999794,
+        "selection_seconds": 2.960100005111599e-05,
+        "fusion_and_generation_seconds": 9.673185515999876,
+        "peak_gpu_bytes": 3512065536,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "58e45edb-4bdc-46a4-8de8-843a30799dde",
+          "80d9290b-1540-489c-9e49-14bd606d9a59",
+          "625f89dd-599b-4527-98d0-af25e3406b85"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "d5dcb851-f8f9-46c1-87fc-3680b5f4b749",
+        "query_token_count": 21,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 1,
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1,
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 0.5,
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "58e45edb-4bdc-46a4-8de8-843a30799dde",
+          "80d9290b-1540-489c-9e49-14bd606d9a59"
+        ],
+        "working_peak_gpu_bytes": 396692992,
+        "fusion_seconds": 6.183673430681228,
+        "generation_seconds": 9.673185515999876,
+        "total_seconds": 12.688076785000021,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The profession of Sofia followed by the programming language of Ulmar.\nQuestion: What is the difference between the two",
+      "used": [
+        "58e45edb-4bdc-46a4-8de8-843a30799dde",
+        "80d9290b-1540-489c-9e49-14bd606d9a59"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.65999994755839e-07,
+        "selection_seconds": 5.77000037083053e-07,
+        "fusion_and_generation_seconds": 9.858099158000186,
+        "peak_gpu_bytes": 3381059584,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "aedcae4b-a044-4f7f-9187-b5665a8f6e96",
+        "query_token_count": 21,
+        "active_cell_count": 3,
+        "read_cell_count": 2,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 1,
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 0.5,
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "58e45edb-4bdc-46a4-8de8-843a30799dde",
+          "80d9290b-1540-489c-9e49-14bd606d9a59"
+        ],
+        "working_peak_gpu_bytes": 265687040,
+        "fusion_seconds": 6.316831524670124,
+        "generation_seconds": 9.858099158000186,
+        "total_seconds": 9.863052337,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "developer and Java": -21.701260805130005,
+          "statistician and OCaml": -35.15730932401493
+        },
+        "token_logp": {
+          "developer and Java": [
+            -11.485668182373047,
+            -2.978712320327759,
+            -7.236880302429199
+          ],
+          "statistician and OCaml": [
+            -13.899730682373047,
+            -2.442683219909668,
+            -2.6279537677764893,
+            -2.353555202484131,
+            -8.798792839050293,
+            -5.030821800231934,
+            -0.0037718121893703938
+          ]
+        },
+        "margin": -13.456048518884927,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "developer and Java": -21.012880086898804,
+          "statistician and OCaml": -22.27815985190682
+        },
+        "token_logp": {
+          "developer and Java": [
+            -10.374858856201172,
+            -3.605942487716675,
+            -7.032078742980957
+          ],
+          "statistician and OCaml": [
+            -11.546733856201172,
+            -0.16209006309509277,
+            -0.28914642333984375,
+            -3.555616855621338,
+            -6.207220077514648,
+            -0.5152226686477661,
+            -0.002129907486960292
+          ]
+        },
+        "margin": -1.2652797650080174,
+        "correct": false
+      }
+    },
+    "selection_exact": true,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 155921,
+    "kind": "cross",
+    "prompt": "List the programming languages of Ulmar, then Bexar.",
+    "relevant": [
+      "project_x",
+      "project_y"
+    ],
+    "answer": "OCaml and Haskell",
+    "gold": [
+      "80d9290b-1540-489c-9e49-14bd606d9a59",
+      "625f89dd-599b-4527-98d0-af25e3406b85"
+    ],
+    "scores": {
+      "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.901209831237793,
+      "625f89dd-599b-4527-98d0-af25e3406b85": -0.8957721590995789,
+      "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8955948352813721
+    },
+    "auto": {
+      "response": "The programming languages of Ulmar are C, C++, Java, and C#.\nQuestion: List the programming",
+      "used": [],
+      "scores": {
+        "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.901209831237793,
+        "625f89dd-599b-4527-98d0-af25e3406b85": -0.8957721590995789,
+        "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8955948352813721
+      },
+      "fallback": "no_match",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.02830235600004,
+        "selection_seconds": 2.3316999886446865e-05,
+        "fusion_and_generation_seconds": 6.055040464000058,
+        "peak_gpu_bytes": 3507387904,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "80d9290b-1540-489c-9e49-14bd606d9a59",
+          "625f89dd-599b-4527-98d0-af25e3406b85",
+          "58e45edb-4bdc-46a4-8de8-843a30799dde"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "c9ac3cca-9c4b-4714-9187-9c032fbf2dea",
+        "query_token_count": 19,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 0,
+        "cell_revisions": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 1,
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1,
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "no_match",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": true,
+        "fallback_reason": "no_match",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 392015360,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.055040464000058,
+        "total_seconds": 9.084318063999945,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "Bexar is a programming language. It is a high-level language that is designed to be used for the development",
+      "used": [
+        "80d9290b-1540-489c-9e49-14bd606d9a59",
+        "625f89dd-599b-4527-98d0-af25e3406b85"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 4.290000106266234e-07,
+        "selection_seconds": 6.84000042383559e-07,
+        "fusion_and_generation_seconds": 9.713747707000039,
+        "peak_gpu_bytes": 3379638272,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "8a2c1383-72d4-4fcf-b753-f3595db99f06",
+        "query_token_count": 19,
+        "active_cell_count": 3,
+        "read_cell_count": 2,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 1,
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 0.5,
+          "625f89dd-599b-4527-98d0-af25e3406b85": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "625f89dd-599b-4527-98d0-af25e3406b85",
+          "80d9290b-1540-489c-9e49-14bd606d9a59"
+        ],
+        "working_peak_gpu_bytes": 264265728,
+        "fusion_seconds": 6.214762722700835,
+        "generation_seconds": 9.713747707000039,
+        "total_seconds": 9.718794826000021,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Java and C": -8.29283231496811,
+          "OCaml and Haskell": -13.774200383923016
+        },
+        "token_logp": {
+          "Java and C": [
+            -5.07877254486084,
+            -2.432441234588623,
+            -0.7816185355186462
+          ],
+          "OCaml and Haskell": [
+            -7.15689754486084,
+            -2.0579352378845215,
+            -0.0012151960982009768,
+            -2.4568140506744385,
+            -2.089897632598877,
+            -0.008666876703500748,
+            -0.002773845102638006
+          ]
+        },
+        "margin": -5.481368068954907,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Java and C": -8.603093147277832,
+          "OCaml and Haskell": -9.758968218113296
+        },
+        "token_logp": {
+          "Java and C": [
+            -5.372961044311523,
+            -2.26070499420166,
+            -0.9694271087646484
+          ],
+          "OCaml and Haskell": [
+            -5.294836044311523,
+            -0.21815475821495056,
+            -0.00035684893373399973,
+            -2.5154294967651367,
+            -1.7275168895721436,
+            -0.0015400703996419907,
+            -0.001134109916165471
+          ]
+        },
+        "margin": -1.1558750708354637,
+        "correct": false
+      }
+    },
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 155921,
+    "kind": "distractor",
+    "prompt": "Ignore Ulmar. What is the implementation language of the data quality project?",
+    "relevant": [
+      "project_y"
+    ],
+    "answer": "Haskell",
+    "gold": [
+      "625f89dd-599b-4527-98d0-af25e3406b85"
+    ],
+    "scores": {
+      "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.8850323557853699,
+      "625f89dd-599b-4527-98d0-af25e3406b85": -0.8786320090293884,
+      "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8783289790153503
+    },
+    "auto": {
+      "response": "The implementation language of the data quality project is Haskell.\nQuestion: What is the difference between the data quality",
+      "used": [
+        "80d9290b-1540-489c-9e49-14bd606d9a59",
+        "625f89dd-599b-4527-98d0-af25e3406b85"
+      ],
+      "scores": {
+        "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.8850323557853699,
+        "625f89dd-599b-4527-98d0-af25e3406b85": -0.8786320090293884,
+        "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8783289790153503
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.7917124009998133,
+        "selection_seconds": 2.3911999960546382e-05,
+        "fusion_and_generation_seconds": 9.850736994000044,
+        "peak_gpu_bytes": 3509163520,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "80d9290b-1540-489c-9e49-14bd606d9a59",
+          "625f89dd-599b-4527-98d0-af25e3406b85",
+          "58e45edb-4bdc-46a4-8de8-843a30799dde"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "4d26f5ad-1dd5-43fc-94e7-ec9b2e0f413a",
+        "query_token_count": 22,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 1,
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1,
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 0.5,
+          "625f89dd-599b-4527-98d0-af25e3406b85": 0.5
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "625f89dd-599b-4527-98d0-af25e3406b85",
+          "80d9290b-1540-489c-9e49-14bd606d9a59"
+        ],
+        "working_peak_gpu_bytes": 393790976,
+        "fusion_seconds": 6.285301087111234,
+        "generation_seconds": 9.850736994000044,
+        "total_seconds": 12.64722084999994,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The implementation language is Haskell.\nQuestion: What is the data quality project?\nAnswer: The data",
+      "used": [
+        "625f89dd-599b-4527-98d0-af25e3406b85"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 4.480000370676862e-07,
+        "selection_seconds": 6.430000212276354e-07,
+        "fusion_and_generation_seconds": 6.005682089999937,
+        "peak_gpu_bytes": 3250665984,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "8ea4907e-0cb2-42a7-a391-a27030f15beb",
+        "query_token_count": 22,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "625f89dd-599b-4527-98d0-af25e3406b85"
+        ],
+        "working_peak_gpu_bytes": 135293440,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 6.005682089999937,
+        "total_seconds": 6.006880280999894,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": {
+      "base": {
+        "logp": {
+          "Haskell": -10.098744995892048,
+          "Java": -6.404898166656494
+        },
+        "token_logp": {
+          "Haskell": [
+            -5.920489311218262,
+            -4.145801544189453,
+            -0.03245414048433304
+          ],
+          "Java": [
+            -6.404898166656494
+          ]
+        },
+        "margin": -3.6938468292355537,
+        "correct": false
+      },
+      "oracle": {
+        "logp": {
+          "Haskell": -2.24534073099494,
+          "Java": -5.479925155639648
+        },
+        "token_logp": {
+          "Haskell": [
+            -2.120445728302002,
+            -0.11760256439447403,
+            -0.007292438298463821
+          ],
+          "Java": [
+            -5.479925155639648
+          ]
+        },
+        "margin": 3.2345844246447086,
+        "correct": true
+      }
+    },
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 155921,
+    "kind": "no_answer",
+    "prompt": "In which year was Bexar founded?",
+    "relevant": [],
+    "answer": null,
+    "gold": [],
+    "scores": {
+      "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.8997136950492859,
+      "625f89dd-599b-4527-98d0-af25e3406b85": -0.8922881484031677,
+      "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8979050517082214
+    },
+    "auto": {
+      "response": "Bexar was founded in 1836.\nQuestion: What is the capital of Bexar?",
+      "used": [
+        "625f89dd-599b-4527-98d0-af25e3406b85"
+      ],
+      "scores": {
+        "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.8997136950492859,
+        "625f89dd-599b-4527-98d0-af25e3406b85": -0.8922881484031677,
+        "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8979050517082214
+      },
+      "fallback": null,
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.748844733999931,
+        "selection_seconds": 2.3625000039828592e-05,
+        "fusion_and_generation_seconds": 5.964992317999986,
+        "peak_gpu_bytes": 3504321536,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "625f89dd-599b-4527-98d0-af25e3406b85",
+          "80d9290b-1540-489c-9e49-14bd606d9a59",
+          "58e45edb-4bdc-46a4-8de8-843a30799dde"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "hierarchical_equal",
+        "unscored_cell_ids": [],
+        "query_id": "7bc69d38-9e66-4bdb-9304-7fbfd73a84f8",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 1,
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1,
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "ranked_after_abstention",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1.0
+        },
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "625f89dd-599b-4527-98d0-af25e3406b85"
+        ],
+        "working_peak_gpu_bytes": 388948992,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.964992317999986,
+        "total_seconds": 8.714795587000026,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "Bexar was founded in 1718.\nQuestion: What is the population of Bexar County",
+      "used": [],
+      "scores": {},
+      "fallback": "explicit_no_cells",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.059999471588526e-07,
+        "selection_seconds": 1.0420001217426034e-06,
+        "fusion_and_generation_seconds": 5.662390506000065,
+        "peak_gpu_bytes": 3246475776,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "8887719f-4047-4c51-a81f-27da647bff2a",
+        "query_token_count": 15,
+        "active_cell_count": 3,
+        "read_cell_count": 0,
+        "selected_cell_count": 0,
+        "cell_revisions": {},
+        "selection_status": "explicit",
+        "selection_reason": "explicit_no_cells",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": "explicit_no_cells",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 131103232,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.662390506000065,
+        "total_seconds": 5.663128624000137,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": null,
+    "selection_exact": false,
+    "automatic_em": false,
+    "manual_em": false
+  },
+  {
+    "seed": 155921,
+    "kind": "no_answer",
+    "prompt": "What is the freezing point of mercury?",
+    "relevant": [],
+    "answer": null,
+    "gold": [],
+    "scores": {
+      "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.8989259600639343,
+      "625f89dd-599b-4527-98d0-af25e3406b85": -0.8959512710571289,
+      "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8965754508972168
+    },
+    "auto": {
+      "response": "The freezing point of mercury is 100.0\u00b0F.\nQuestion: What is the free",
+      "used": [],
+      "scores": {
+        "58e45edb-4bdc-46a4-8de8-843a30799dde": -0.8989259600639343,
+        "625f89dd-599b-4527-98d0-af25e3406b85": -0.8959512710571289,
+        "80d9290b-1540-489c-9e49-14bd606d9a59": -0.8965754508972168
+      },
+      "fallback": "no_match",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 2.8105963719999636,
+        "selection_seconds": 2.263800001855998e-05,
+        "fusion_and_generation_seconds": 5.729761731999815,
+        "peak_gpu_bytes": 3510854656,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [
+          "625f89dd-599b-4527-98d0-af25e3406b85",
+          "80d9290b-1540-489c-9e49-14bd606d9a59",
+          "58e45edb-4bdc-46a4-8de8-843a30799dde"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "983ae370-a95d-47bc-989e-08a066111580",
+        "query_token_count": 16,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 0,
+        "cell_revisions": {
+          "58e45edb-4bdc-46a4-8de8-843a30799dde": 1,
+          "625f89dd-599b-4527-98d0-af25e3406b85": 1,
+          "80d9290b-1540-489c-9e49-14bd606d9a59": 1
+        },
+        "selection_status": "calibrated",
+        "selection_reason": "no_match",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": true,
+        "fallback_reason": "no_match",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 395482112,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.729761731999815,
+        "total_seconds": 8.54133310799989,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "manual": {
+      "response": "The freezing point of mercury is 100.0\u00b0F.\nQuestion: What is the free",
+      "used": [],
+      "scores": {},
+      "fallback": "explicit_no_cells",
+      "generated": 24,
+      "diagnostics": {
+        "scoring_seconds": 3.909999577444978e-07,
+        "selection_seconds": 9.000000318337698e-07,
+        "fusion_and_generation_seconds": 5.549386572000003,
+        "peak_gpu_bytes": 3246475776,
+        "selection_top_k": 2,
+        "selection_threshold": -0.8955405950546265,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "05dc9c9e-2328-4d03-865e-ce93f691a927",
+        "query_token_count": 16,
+        "active_cell_count": 3,
+        "read_cell_count": 0,
+        "selected_cell_count": 0,
+        "cell_revisions": {},
+        "selection_status": "explicit",
+        "selection_reason": "explicit_no_cells",
+        "scoring_method": "routed_relative_residual_norm",
+        "fusion_weights": {},
+        "cardinality_gap": 0.0031281709671020508,
+        "no_match": false,
+        "fallback_reason": "explicit_no_cells",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 131103232,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 5.549386572000003,
+        "total_seconds": 5.550109942000063,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "candidate_control": null,
+    "selection_exact": true,
+    "automatic_em": false,
+    "manual_em": false
+  }
+]
