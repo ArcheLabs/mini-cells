@@ -67,8 +67,8 @@ class RoutedBank:
         selected = positions[valid]
         if trace.audit is not None:
             residual, output, final = residual
-            parity_output = parity(native[0], output, OUTPUT_TOLERANCE)
-            parity_state = parity(native[1], final, STATE_TOLERANCE)
+            parity_output = parity(output, native[0], OUTPUT_TOLERANCE)
+            parity_state = parity(final, native[1], STATE_TOLERANCE)
             trace.audit.append(dict(
                 layer=trace.layer, slot=self.slot, bank=trace.packed.shape[0] if self.shared else bank,
                 shared=self.shared, tokens=selected.tolist(), relative_residual=residual[valid].tolist(),

@@ -288,13 +288,15 @@ class DeveloperMVPTest(unittest.TestCase):
         for slot in range(2):
             for bank in range(3):
                 trace.for_cell(slot).after(bank, (residual, expected, expected), expected, expected)
+            sidecar_output = expected if slot == 0 else torch.tensor([1.002503])
             trace.for_cell(slot, shared=True).after(
-                0, (residual, expected, expected), expected, incorrect_state)
+                0, (residual, sidecar_output, expected), expected, incorrect_state)
         self.assertEqual(trace.scores(), [-1.0, -1.0])
         self.assertEqual(records[-1], {"layer": 7, "top2": [[0, 1], [1, 2]]})
         self.assertEqual(len(records), 9)
         shared = [row for row in records if row.get("shared")]
-        self.assertTrue(all(row["native_output"]["passed"] for row in shared))
+        # The historical relative limit is scaled by the native result.
+        self.assertEqual([row["native_output"]["passed"] for row in shared], [True, False])
         self.assertTrue(all(not row["native_final_state"]["passed"] for row in shared))
         self.assertEqual(shared[0]["relative_residual"], [[1., 1.], [1., 1.]])
 
