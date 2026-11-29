@@ -361,6 +361,9 @@ class FusionReader:
                     use_cache=True, output_attentions=False, **kwargs):
             if attention_mask is not None or not use_cache or output_attentions:
                 raise ValueError("Experimental fusion requires unpadded cached inference")
+            context = getattr(diagnostics, "layer_context", None)
+            if context is not None:
+                hidden_states = context(attn.layer_idx, hidden_states)
             val, router = read_layer(attn, ops, hidden_states, caches, config, gate, diagnostics, profile=profile)
             return val, None, past_key_values, router
 

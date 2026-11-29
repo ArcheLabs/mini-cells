@@ -202,7 +202,7 @@ class MiniCells:
         self.close()
 
     def query(self, prompt, cells=_UNSET, *, cell_ids=_UNSET, weights=None, max_new_tokens=128,
-              temperature=0, diagnostic_residual=False):
+              temperature=0, diagnostic_residual=False, retrieval=None):
         """Generate with default Read All on the MVP, or with an explicit Cell list."""
         from .query import run_query
 
@@ -217,9 +217,9 @@ class MiniCells:
             raise InvalidCellSelectionError("Provide one explicit weight per explicit Cell ID")
         with self._operation():
             return run_query(self, prompt, selection, max_new_tokens, temperature, weights,
-                             diagnostic_residual=diagnostic_residual)
+                             diagnostic_residual=diagnostic_residual, retrieval=retrieval)
 
-    def score_candidates(self, prompt, answers, *, cell_ids=None, weights=None):
+    def score_candidates(self, prompt, answers, *, cell_ids=None, weights=None, retrieval=None):
         """Return teacher-forced total and per-token log probabilities for each answer."""
         from .query import run_query
 
@@ -231,7 +231,18 @@ class MiniCells:
                                     or len(weights) != len(selection)):
             raise InvalidCellSelectionError("Provide one explicit weight per explicit Cell ID")
         with self._operation():
-            return run_query(self, prompt, selection, 1, 0, weights, candidate_answers=answers)
+            return run_query(self, prompt, selection, 1, 0, weights, candidate_answers=answers, retrieval=retrieval)
+
+    def retrieve_memory(self, prompt, *, retrieval, cell_ids=None):
+        """Rank committed Cells using the opt-in native memory reader without answering."""
+        from .multicell_fusion import FusionReader
+        from .native_memory import retrieve
+        from .query import prompt_tokens
+
+        with self._operation():
+            _, candidates = self._candidate_ids("auto" if cell_ids is None else cell_ids)
+            tokens = prompt_tokens(self._backbone, prompt)
+            return retrieve(self, FusionReader(self._backbone), tokens, candidates, retrieval)
 
     def configure_selector(self, calibration):
         """Install a development-fitted threshold for subsequent queries."""

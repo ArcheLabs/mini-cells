@@ -242,9 +242,15 @@ def candidate_scores(backbone, tokens, candidates, make_step):
     return token_logp
 
 
+def prompt_tokens(backbone, prompt):
+    if not isinstance(prompt, str) or not prompt.strip():
+        raise ValueError("Query prompt must be nonempty text")
+    return backbone.tokenizer.encode(f"Question: {prompt}\nAnswer:", add_special_tokens=False)
+
+
 @torch.inference_mode()
 def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None, *, token_ids=None,
-              probe=None, diagnostic_residual=False, candidate_answers=None):
+              probe=None, diagnostic_residual=False, candidate_answers=None, retrieval=None):
     started = time.perf_counter()
     phase = probe.phase if probe else lambda *_: nullcontext()
     if not isinstance(prompt, str) or not prompt.strip():
@@ -255,8 +261,7 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
         raise ValueError("temperature must be between 0 and 2")
     mode, candidates = runtime._candidate_ids(cells)
     backbone = runtime._backbone
-    tokens = (backbone.tokenizer.encode(f"Question: {prompt}\nAnswer:", add_special_tokens=False)
-              if token_ids is None else token_ids)
+    tokens = prompt_tokens(backbone, prompt) if token_ids is None else token_ids
     if not tokens or len(tokens) + max_new_tokens > 2048:
         raise ValueError("Query and generation must fit within 2048 tokens")
     encoded = None
@@ -294,14 +299,29 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
             return stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
 
         before = {path: identity(path) for path in paths}
-    selected, scores, ranking, fallback, weights, scoring, selection = resolve_selection(
-        runtime, reader, tokens, mode, candidates, weights, probe, shared_scores=shared_scores)
+    native_retrieval = None
+    if retrieval is None:
+        selected, scores, ranking, fallback, weights, scoring, selection = resolve_selection(
+            runtime, reader, tokens, mode, candidates, weights, probe, shared_scores=shared_scores)
+    else:
+        from .native_memory import retrieve
+
+        if mode != "auto" or diagnostic_residual or weights is not None:
+            raise ValueError("Native retrieval cannot be combined with explicit selection, weights or residual diagnostics")
+        native_retrieval = retrieve(runtime, reader, tokens, candidates, retrieval)
+        selected = native_retrieval["selected_cells"]
+        scores = native_retrieval["first_hop_scores"]
+        ranking = native_retrieval["first_hop_ranking"]
+        scoring = native_retrieval["first_hop_seconds"] + native_retrieval["second_hop_seconds"]
+        selection = 0.0
+        fallback = ("no_written_cells" if candidates else "no_registered_cells") if not selected else None
     timing = FusionTiming(backbone.device) if mvp else None
 
     generation_started = time.perf_counter()
     if probe:
         probe.selected = list(selected)
     token_logp = None
+    eos_terminated = False
     if encoded is not None:
         token_logp = candidate_scores(backbone, tokens, encoded,
                                      lambda: working_step(runtime, reader, selected, weights, timing=timing))
@@ -329,7 +349,12 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
                 probe.tokens = answer
                 probe.cache(caches)
             else:
-                text, answer = generate(backbone, tail, step, max_new_tokens, temperature, finite_check=mvp)
+                def observe_eos(_logits, token):
+                    nonlocal eos_terminated
+                    eos_terminated = token == backbone.tokenizer.eos_token_id
+
+                text, answer = generate(backbone, tail, step, max_new_tokens, temperature, finite_check=mvp,
+                                        observe=observe_eos if mvp else None)
     generation = time.perf_counter() - generation_started
     peak = torch.cuda.max_memory_allocated(backbone.device) if cuda else None
     diagnostics = dict(scoring_seconds=scoring, selection_seconds=selection,
@@ -363,6 +388,13 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
         )
         if diagnostic_residual:
             diagnostics.update(routed_relative_residual_norm=scores, shared_read_output_norm=shared_scores)
+    if native_retrieval is not None:
+        diagnostics.update(native_retrieval=native_retrieval, scoring_method="shared_read_output_norm",
+                           selection_status="native_experimental",
+                           selection_reason=fallback or "native_retrieval", selection_threshold=None,
+                           cardinality_gap=None)
+    if token_logp is None and mvp and probe is None:
+        diagnostics.update(eos_terminated=eos_terminated, generation_budget_exhausted=len(answer) == max_new_tokens)
     if token_logp is not None:
         diagnostics["candidate_scoring_seconds"] = generation
         return CandidateResult(text, mode, candidates, selected, scores, fallback, time.perf_counter() - started,
