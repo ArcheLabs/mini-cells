@@ -1,0 +1,61 @@
+{
+  "commit": "2a5ffb6821060cb5894287dedb9be45e77c3f0eb",
+  "dataset_sha256": "b213b124db800572caaf37809f615a0a39cd6c08ddbdb3ecfddce38837429592",
+  "retrieval_metrics_sha256": "1ff5b93084e22b4c52465bbba54c1af07a6a916d6de7c112ea4a3435a8cccbf3",
+  "metrics": {
+    "shared_read_output_norm": {
+      "auroc": 0.8233402777777777,
+      "auprc": 0.5241142528022888,
+      "pairwise": 0.9759963768115942,
+      "recall_at_1": 1.0,
+      "recall_at_2": 0.9401041666666666,
+      "full_coverage_at_2": 0.8802083333333334,
+      "mrr": 1.0,
+      "queries": 384,
+      "no_answer_queries": 96,
+      "no_answer_forced_selection_rate": 1.0
+    },
+    "routed_relative_residual_norm": {
+      "auroc": 0.7695694444444444,
+      "auprc": 0.4182494897557042,
+      "pairwise": 0.8514492753623188,
+      "recall_at_1": 0.5026041666666666,
+      "recall_at_2": 0.8723958333333334,
+      "full_coverage_at_2": 0.7473958333333334,
+      "mrr": 0.7508680555555555,
+      "queries": 384,
+      "no_answer_queries": 96,
+      "no_answer_forced_selection_rate": 1.0,
+      "ci95": {
+        "auroc": [
+          0.76523046875,
+          0.7737317708333333
+        ],
+        "auprc": [
+          0.4034951589327862,
+          0.43610672751430524
+        ],
+        "pairwise": [
+          0.8460144927536232,
+          0.8568840579710145
+        ],
+        "recall_at_1": [
+          0.4869791666666667,
+          0.5182291666666666
+        ],
+        "recall_at_2": [
+          0.8671875,
+          0.875
+        ],
+        "full_coverage_at_2": [
+          0.7421875,
+          0.75
+        ],
+        "mrr": [
+          0.7426215277777778,
+          0.7591145833333334
+        ]
+      }
+    }
+  }
+}
