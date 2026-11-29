@@ -45,7 +45,7 @@ def new_query_cache(runtime, reader, cell):
 
 
 @torch.inference_mode()
-def score_cells(runtime, reader, tokens, candidates, probe=None, *, shared_scores=None):
+def score_cells(runtime, reader, tokens, candidates, probe=None, *, shared_scores=None, audit=None):
     if runtime._mvp:
         if not candidates:
             return {}
@@ -54,7 +54,8 @@ def score_cells(runtime, reader, tokens, candidates, probe=None, *, shared_score
         residual_totals = dict.fromkeys(order, 0.0)
         for start in range(0, len(tokens), 64):
             chunk = tokens[start:start + 64]
-            trace = JointResidual(len(caches))
+            chunk_audit = [] if audit is not None else None
+            trace = JointResidual(len(caches), audit=chunk_audit)
             diagnostics = SimpleNamespace(residual=trace, timing=True, removed_unit=None,
                                           measure=lambda *_: nullcontext())
             if shared_scores is not None:
@@ -63,7 +64,11 @@ def score_cells(runtime, reader, tokens, candidates, probe=None, *, shared_score
             output = reader.step(chunk, caches, SELECTIVE, diagnostics=diagnostics, preview=True)
             if not bool(torch.isfinite(output).all()):
                 raise FloatingPointError("Nonfinite joint scoring hidden state")
-            for slot, (cell, residual) in enumerate(zip(order, trace.scores(), strict=True)):
+            chunk_scores = trace.scores()
+            if audit is not None:
+                audit.append(dict(token_start=start, token_count=len(chunk), cell_order=order,
+                                  layer_count=len(trace.layers), entries=chunk_audit))
+            for slot, (cell, residual) in enumerate(zip(order, chunk_scores, strict=True)):
                 residual_totals[cell] += len(chunk) * residual
                 if shared_scores is not None:
                     shared_scores[cell] = shared_scores.get(cell, 0.0) + len(chunk) * norms[slot].score() / len(tokens)

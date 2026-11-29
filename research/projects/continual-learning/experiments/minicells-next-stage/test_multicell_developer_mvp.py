@@ -20,6 +20,7 @@ from minicells_native.errors import CellArchiveCorruptedError, CellWriteError, I
 from minicells_native.selection import calibrate, select_ranked
 from minicells_native.multicell_fusion import CellReadResult, FusionConfig, FusionReader, fuse
 from minicells_native.residual_diagnostic import JointResidual, relative_residual
+from multicell_developer_mvp import retrieval_metrics
 from test_full_state import FixtureCache
 from test_next_stage import TinyBackbone
 
@@ -274,6 +275,40 @@ class DeveloperMVPTest(unittest.TestCase):
         self.assertEqual(select_ranked({"a": -.2, "b": -.5}, ["a", "b"], policy, 2), ["a"])
         self.assertEqual(select_ranked({"a": -.2, "b": -.25}, ["a", "b"], policy, 2), ["a", "b"])
         self.assertEqual(select_ranked({"a": -.98, "b": -.99}, ["a", "b"], policy, 2), [])
+
+    def test_joint_audit_records_per_head_and_reports_native_parity_failure(self):
+        records = []
+        trace = JointResidual(2, audit=records)
+        selected = torch.tensor([[[0, 1], [1, 2]]])
+        trace.begin_layer(7, torch.zeros(1, 2, 3), selected, None,
+                          torch.tensor([[-1, 0], [0, 1], [-1, 1]]))
+        residual = torch.ones(2, 2)
+        expected = torch.ones(1)
+        incorrect_state = torch.zeros(1)
+        for slot in range(2):
+            for bank in range(3):
+                trace.for_cell(slot).after(bank, (residual, expected, expected), expected, expected)
+            trace.for_cell(slot, shared=True).after(
+                0, (residual, expected, expected), expected, incorrect_state)
+        self.assertEqual(trace.scores(), [-1.0, -1.0])
+        self.assertEqual(records[-1], {"layer": 7, "top2": [[0, 1], [1, 2]]})
+        self.assertEqual(len(records), 9)
+        shared = [row for row in records if row.get("shared")]
+        self.assertTrue(all(row["native_output"]["passed"] for row in shared))
+        self.assertTrue(all(not row["native_final_state"]["passed"] for row in shared))
+        self.assertEqual(shared[0]["relative_residual"], [[1., 1.], [1., 1.]])
+
+    def test_rank_metrics_are_independent_of_acceptance_and_account_for_ties(self):
+        rows = [
+            {"gold": ["b"], "scores": {"a": 1., "b": 1., "c": 0.}},
+            {"gold": [], "scores": {"d": 2., "e": 0., "f": 0.}},
+        ]
+        metrics = retrieval_metrics(rows)
+        self.assertEqual(metrics["auroc"], .7)
+        self.assertEqual(metrics["pairwise_accuracy"], .75)
+        self.assertEqual(metrics["recall_at_1"], 0.)
+        self.assertEqual(metrics["recall_at_2"], 1.)
+        self.assertEqual(metrics["mrr"], .5)
 
     def test_hierarchical_forward_fuses_raw_routed_and_shared_outputs(self):
         def read(first, second, shared):

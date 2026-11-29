@@ -14,13 +14,15 @@ from urllib.request import urlopen
 import torch
 from minicells_native import MiniCells
 from minicells_native.selection import calibrate, ranking
+from minicells_native.query import score_cells
+from minicells_native.multicell_fusion import FusionReader
 
 from common import canonical_hash, publishable, write
 from m1_full_state_bridge import check_environment
 from m1_reference_capacity import digest_file
 from r1_equivalence import live
 
-FORMAT = "minicells.multicell.developer-mvp-repair.v2"
+FORMAT = "minicells.multicell.developer-mvp-parity.v3"
 SEEDS = (104729, 130363, 155921)
 # Separate facts and entities across splits. This is a frozen small development
 # benchmark, with a holdout reserved for one evaluation after fitting the threshold.
@@ -259,10 +261,42 @@ def benchmark(runtime, groups, *, development):
     return rows
 
 
+def retrieval_metrics(rows):
+    """Historical pooled AUROC and within-query pairwise accuracy, with tie half-credit."""
+    answerable = [row for row in rows if row["gold"]]
+    positives, negatives, pairs = [], [], []
+    ranks = []
+    for row in rows:
+        scores, gold = row["scores"], set(row["gold"])
+        pos = [score for key, score in scores.items() if key in gold]
+        neg = [score for key, score in scores.items() if key not in gold]
+        positives.extend(pos)
+        negatives.extend(neg)
+        if gold:
+            pairs.extend(compare_scores(p, n) for p in pos for n in neg)
+            ranks.append((ranking(scores), gold))
+
+    def distribution(values):
+        return dict(n=len(values), minimum=min(values), maximum=max(values), mean=mean(values))
+
+    return dict(
+        auroc=mean(compare_scores(p, n) for p in positives for n in negatives),
+        pairwise_accuracy=mean(pairs), pairwise_comparisons=len(pairs),
+        recall_at_1=mean(rank[0] in gold for rank, gold in ranks),
+        recall_at_2=mean(len(gold.intersection(rank[:2])) / len(gold) for rank, gold in ranks),
+        full_coverage_at_2=mean(gold.issubset(rank[:2]) for rank, gold in ranks),
+        mrr=mean(1 / next(i for i, cell in enumerate(rank, 1) if cell in gold) for rank, gold in ranks),
+        n=len(answerable), score_distribution=dict(relevant=distribution(positives), other=distribution(negatives)),
+    )
+
+
+def compare_scores(positive, negative):
+    return float(positive > negative) + .5 * (positive == negative)
+
+
 def metrics(rows):
     answerable = [r for r in rows if r["gold"]]
     negative = [r for r in rows if not r["gold"]]
-    ranks = [(ranking(r["scores"]), set(r["gold"])) for r in answerable]
     by_kind = {}
     for kind in ("single", "cross", "distractor"):
         subset = [row for row in answerable if row["kind"] == kind]
@@ -279,10 +313,9 @@ def metrics(rows):
     accepted = [r for r in answerable if r["auto"]["used"]]
     return dict(
         candidate_probability=candidate_metrics,
-        retrieval=dict(recall_at_1=mean(rank[0] in gold for rank, gold in ranks),
-                       recall_at_2=mean(len(gold.intersection(rank[:2])) / len(gold) for rank, gold in ranks),
-                       full_coverage_at_2=mean(gold.issubset(rank[:2]) for rank, gold in ranks), n=len(ranks)),
+        retrieval=retrieval_metrics(rows),
         selection=dict(exact=mean(r["selection_exact"] for r in rows),
+                       no_answer_rejection=mean(not r["auto"]["used"] for r in negative),
                        no_answer_false_acceptance=mean(bool(r["auto"]["used"]) for r in negative), n=len(rows),
                        positive_n=len(answerable), no_answer_n=len(negative),
                        answerable_acceptance=len(accepted) / len(answerable),
@@ -290,6 +323,38 @@ def metrics(rows):
                                                             for r in accepted) if accepted else None),
         composition=by_kind["cross"], generation=by_kind,
     )
+
+
+def residual_audit(out, runtime, ids):
+    # A bounded fixture spans a fresh query and at least one continued chunk.
+    backbone = runtime._backbone
+    tokenizer = backbone.tokenizer
+    prompt = "Question: " + " ".join([SMOKE_QUESTION] * 6) + "\nAnswer:"
+    tokens = tokenizer.encode(prompt, add_special_tokens=False)
+    if len(tokens) <= 64:
+        raise AssertionError("Residual audit did not reach a second recurrent chunk")
+    chunks = []
+    shared_scores = {}
+    with runtime._operation():
+        scores = score_cells(runtime, FusionReader(backbone), tokens, ids,
+                             shared_scores=shared_scores, audit=chunks)
+    parity_records = [row for chunk in chunks for row in chunk["entries"] if "slot" in row]
+    summary = {}
+    for field in ("native_output", "native_final_state"):
+        results = [row[field] for row in parity_records]
+        summary[field] = dict(calls=len(results), failed=sum(not row["passed"] for row in results),
+                              max_abs=max((row.get("max_abs", 0.0) for row in results), default=0.0))
+    for chunk in chunks:
+        if chunk["layer_count"] != backbone.layer_count:
+            raise AssertionError("Residual audit did not cover every backbone layer")
+        shared = {(row["layer"], row["slot"]) for row in chunk["entries"] if row.get("shared")}
+        if len(shared) != backbone.layer_count * len(ids):
+            raise AssertionError("Residual audit did not cover the shared Bank for every layer and Cell")
+    write(out / "residual_parity_trace.json", dict(
+        summary=summary, chunks=chunks, routed_residual_scores=scores, shared_read_output_norm=shared_scores))
+    if not parity_records or any(entry["failed"] for entry in summary.values()):
+        raise AssertionError("Native-to-sidecar parity gate failed. See residual_parity_trace.json")
+    print("MVP_NATIVE_RESIDUAL_PARITY_PASS", flush=True)
 
 
 def reader(out, runtime, env):
@@ -300,13 +365,17 @@ def reader(out, runtime, env):
     if {cell.id for cell in restored} != set(original["ids"]) or cell_signature(runtime) != original["states"]:
         raise AssertionError("The restored collection differs from the writer")
     smoke = smoke_queries(runtime, original["ids"])
+    residual_audit(out, runtime, original["ids"])
     if cell_signature(runtime) != original["states"]:
         raise AssertionError("Restore-process queries changed committed state")
     baseline = original["outputs"]
     score_deltas = {key: smoke["auto_without_calibration"]["scores"][key] - score
                     for key, score in baseline["auto_without_calibration"]["scores"].items()}
     write(out / "reader.json", dict(pid=os.getpid(), states=original["states"], outputs=smoke,
-          same_generation={key: value["response"] == baseline[key]["response"] for key, value in smoke.items()},
+          same_generation={key: value["response"] == baseline[key]["response"] for key, value in smoke.items()
+                           if key != "candidate_scoring"},
+          candidate_logp_deltas={key: value - baseline["candidate_scoring"]["candidate_logp"][key]
+                                 for key, value in smoke["candidate_scoring"]["candidate_logp"].items()},
           score_deltas=score_deltas,
           permutation_match=smoke["three"]["response"] == smoke["reversed"]["response"]))
     print("MVP_FRESH_READER_RESTORED", flush=True)
@@ -327,6 +396,7 @@ def reader(out, runtime, env):
     rows = [r["auto"] for r in holdout]
     metric = metrics(holdout)
     metric["evaluation_scope"] = "HISTORICAL_DEVELOPMENT_REPLAY"
+    metric["development_retrieval"] = retrieval_metrics(dev)
     metric["per_seed"] = {seed: metrics([r for r in holdout if r["seed"] == seed]) for seed in SEEDS}
     queries_per_second = len(rows) / sum(row["diagnostics"]["total_seconds"] for row in rows)
     metric["performance"] = dict(
