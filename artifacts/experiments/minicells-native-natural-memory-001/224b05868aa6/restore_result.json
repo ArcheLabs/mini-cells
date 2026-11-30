@@ -1,0 +1,116 @@
+{
+  "checks": {
+    "signature": true,
+    "retrieval": true,
+    "imported_five_cells": true,
+    "fresh_process": true
+  },
+  "after": {
+    "signature": {
+      "2c130b93-b033-45be-a944-962eff928c63": {
+        "revision": 1,
+        "state_hash": "692f6ef7df173913367a7929ae0b4367dd99ae8c9268aa7c55ee2b68faed7b17",
+        "archive_sha256": "aab8d5952b64b12a1cecb53ac3c313cf648b6c5c6235c991eb9c141ca91cb40b",
+        "checkpoint_bytes": 128843630
+      },
+      "3c22952b-1c68-4c43-8aac-56edb627b352": {
+        "revision": 1,
+        "state_hash": "9e87e4606b75048a58ee248b884cb0eed111bc85c7415f35eae100ae6d69bf51",
+        "archive_sha256": "8fb6b561918f93dbc702a76ae15cc7bf4cdce2f69f6c9b6b4fd0eb57874b994d",
+        "checkpoint_bytes": 127794828
+      },
+      "3d7bc6e8-9a16-46ec-80b7-728f22e9ab57": {
+        "revision": 1,
+        "state_hash": "36ba91c7098bd7ec998670a84b2c2661ab8d0afe771f8ea326225fa1751bcd26",
+        "archive_sha256": "0bd0a1b362d2bac511a67d59e0ece5c60dcb60c0b7ce0e827ab101593120527b",
+        "checkpoint_bytes": 126746018
+      },
+      "85f4173f-b02f-458a-bb88-fdfd11dd0ea9": {
+        "revision": 1,
+        "state_hash": "8581554acd086db1651641e9302b6ff48293c4fa0156d2b1556139d2bdf76411",
+        "archive_sha256": "18dc63f9683ca0429b09ba6bc760185dec95eeed0a53e2be33bf45dcade6c995",
+        "checkpoint_bytes": 128843630
+      },
+      "cb740295-a708-4090-aafb-ede1dc38fe30": {
+        "revision": 1,
+        "state_hash": "45c0aeba4c6978da293b717b18e4972a4008f0712c1c747332c5a4746945e595",
+        "archive_sha256": "a10fef64a96cbb331212b7cb640a0f681e95b7d42782ee9fe8514ba5a2e97204",
+        "checkpoint_bytes": 127794828
+      }
+    },
+    "retrieval": {
+      "shared_norm": {
+        "selected_cells": [
+          "2c130b93-b033-45be-a944-962eff928c63"
+        ],
+        "first_hop_ranking": [
+          "2c130b93-b033-45be-a944-962eff928c63",
+          "85f4173f-b02f-458a-bb88-fdfd11dd0ea9",
+          "3c22952b-1c68-4c43-8aac-56edb627b352",
+          "3d7bc6e8-9a16-46ec-80b7-728f22e9ab57",
+          "cb740295-a708-4090-aafb-ede1dc38fe30"
+        ],
+        "second_hop_ranking": []
+      },
+      "recurrent_continuation": {
+        "selected_cells": [
+          "2c130b93-b033-45be-a944-962eff928c63",
+          "85f4173f-b02f-458a-bb88-fdfd11dd0ea9"
+        ],
+        "first_hop_ranking": [
+          "2c130b93-b033-45be-a944-962eff928c63",
+          "85f4173f-b02f-458a-bb88-fdfd11dd0ea9",
+          "3c22952b-1c68-4c43-8aac-56edb627b352",
+          "3d7bc6e8-9a16-46ec-80b7-728f22e9ab57",
+          "cb740295-a708-4090-aafb-ede1dc38fe30"
+        ],
+        "second_hop_ranking": [
+          "85f4173f-b02f-458a-bb88-fdfd11dd0ea9",
+          "3c22952b-1c68-4c43-8aac-56edb627b352",
+          "3d7bc6e8-9a16-46ec-80b7-728f22e9ab57",
+          "cb740295-a708-4090-aafb-ede1dc38fe30"
+        ]
+      },
+      "conditioned_shared": {
+        "selected_cells": [
+          "2c130b93-b033-45be-a944-962eff928c63",
+          "85f4173f-b02f-458a-bb88-fdfd11dd0ea9"
+        ],
+        "first_hop_ranking": [
+          "2c130b93-b033-45be-a944-962eff928c63",
+          "85f4173f-b02f-458a-bb88-fdfd11dd0ea9",
+          "3c22952b-1c68-4c43-8aac-56edb627b352",
+          "3d7bc6e8-9a16-46ec-80b7-728f22e9ab57",
+          "cb740295-a708-4090-aafb-ede1dc38fe30"
+        ],
+        "second_hop_ranking": [
+          "85f4173f-b02f-458a-bb88-fdfd11dd0ea9",
+          "3c22952b-1c68-4c43-8aac-56edb627b352",
+          "3d7bc6e8-9a16-46ec-80b7-728f22e9ab57",
+          "cb740295-a708-4090-aafb-ede1dc38fe30"
+        ]
+      },
+      "joint_rerank": {
+        "selected_cells": [
+          "2c130b93-b033-45be-a944-962eff928c63",
+          "85f4173f-b02f-458a-bb88-fdfd11dd0ea9"
+        ],
+        "first_hop_ranking": [
+          "2c130b93-b033-45be-a944-962eff928c63",
+          "85f4173f-b02f-458a-bb88-fdfd11dd0ea9",
+          "3c22952b-1c68-4c43-8aac-56edb627b352",
+          "3d7bc6e8-9a16-46ec-80b7-728f22e9ab57",
+          "cb740295-a708-4090-aafb-ede1dc38fe30"
+        ],
+        "second_hop_ranking": [
+          "85f4173f-b02f-458a-bb88-fdfd11dd0ea9",
+          "3d7bc6e8-9a16-46ec-80b7-728f22e9ab57",
+          "3c22952b-1c68-4c43-8aac-56edb627b352",
+          "cb740295-a708-4090-aafb-ede1dc38fe30"
+        ]
+      }
+    }
+  },
+  "producer_pid": 471,
+  "consumer_pid": 732
+}

@@ -1,0 +1,16 @@
+{
+  "thresholds": {
+    "recurrent_continuation": 0.0009848605841398241,
+    "conditioned_shared": 0.0007551982998847963,
+    "joint_rerank": 0.0001209564507007599
+  },
+  "answer_method": "recurrent_continuation",
+  "objective": {
+    "first_hop": 0.85,
+    "dual_exact": 0.8,
+    "conditional_second": 0.9,
+    "single_extra": 0.02,
+    "dual_extra": 0.05
+  },
+  "scope": "development_only"
+}

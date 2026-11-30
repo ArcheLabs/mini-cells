@@ -1,0 +1,638 @@
+[
+  {
+    "group": "training-997013-00",
+    "family": "organizer",
+    "seed": 997013,
+    "entities": [
+      "Mira Avell Alder",
+      "Jonas Avell Alder",
+      "Alder Avell Press",
+      "Alder Avell Annex Press"
+    ],
+    "facts": {
+      "A": "Mira Avell Alder started Alder Avell Press. Her office files bear a brown stamp.",
+      "E": "Alder Avell Press distributed a gold handbook at its opening.",
+      "C": "Jonas Avell Alder started Alder Avell Annex Press. Her office files bear a gray stamp.",
+      "B": "Alder Avell Annex Press distributed a purple handbook at its opening.",
+      "D": "Mira Avell Alder kept a gray umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "C",
+      "D",
+      "A",
+      "E",
+      "B"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "What color is used on Mira Avell Alder's office stamp?",
+        "answers": [
+          "brown",
+          "gold",
+          "gray",
+          "purple"
+        ],
+        "gold": "brown",
+        "first": "A",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color was the handbook for the venture that Mira Avell Alder started?",
+        "answers": [
+          "brown",
+          "gold",
+          "gray",
+          "purple"
+        ],
+        "gold": "gold",
+        "first": "A",
+        "second": "E"
+      }
+    ]
+  },
+  {
+    "group": "training-997013-01",
+    "family": "coordinator",
+    "seed": 997013,
+    "entities": [
+      "Mira Brindle Alder",
+      "Jonas Brindle Alder",
+      "Birch Avell Press",
+      "Birch Avell Annex Press"
+    ],
+    "facts": {
+      "D": "Mira Brindle Alder handles bookings for Birch Avell Press. His badge is brown.",
+      "E": "At Birch Avell Press, the staff keeps the guest register in a gold folder.",
+      "B": "Jonas Brindle Alder handles bookings for Birch Avell Annex Press. His badge is silver.",
+      "C": "At Birch Avell Annex Press, the staff keeps the guest register in a gray folder.",
+      "A": "Mira Brindle Alder kept a silver umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "E",
+      "C",
+      "D",
+      "B",
+      "A"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "What color is Mira Brindle Alder's badge?",
+        "answers": [
+          "brown",
+          "gold",
+          "gray",
+          "silver"
+        ],
+        "gold": "brown",
+        "first": "D",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color is the guest register folder at the venue whose bookings Mira Brindle Alder handles?",
+        "answers": [
+          "brown",
+          "gold",
+          "gray",
+          "silver"
+        ],
+        "gold": "gold",
+        "first": "D",
+        "second": "E"
+      }
+    ]
+  },
+  {
+    "group": "training-997013-02",
+    "family": "organizer",
+    "seed": 997013,
+    "entities": [
+      "Mira Celwen Alder",
+      "Jonas Celwen Alder",
+      "Cedar Avell Press",
+      "Cedar Avell Annex Press"
+    ],
+    "facts": {
+      "B": "Mira Celwen Alder started Cedar Avell Press. Her office files bear a navy stamp.",
+      "A": "Cedar Avell Press distributed a gray handbook at its opening.",
+      "C": "Jonas Celwen Alder started Cedar Avell Annex Press. Her office files bear a purple stamp.",
+      "D": "Cedar Avell Annex Press distributed a brown handbook at its opening.",
+      "E": "Mira Celwen Alder kept a purple umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "A"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "What color is used on Mira Celwen Alder's office stamp?",
+        "answers": [
+          "brown",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "navy",
+        "first": "B",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color was the handbook for the venture that Mira Celwen Alder started?",
+        "answers": [
+          "brown",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "gray",
+        "first": "B",
+        "second": "A"
+      }
+    ]
+  },
+  {
+    "group": "training-997013-03",
+    "family": "coordinator",
+    "seed": 997013,
+    "entities": [
+      "Mira Darrow Alder",
+      "Jonas Darrow Alder",
+      "Dale Avell Press",
+      "Dale Avell Annex Press"
+    ],
+    "facts": {
+      "D": "Mira Darrow Alder handles bookings for Dale Avell Press. His badge is gold.",
+      "B": "At Dale Avell Press, the staff keeps the guest register in a silver folder.",
+      "C": "Jonas Darrow Alder handles bookings for Dale Avell Annex Press. His badge is purple.",
+      "A": "At Dale Avell Annex Press, the staff keeps the guest register in a brown folder.",
+      "E": "Mira Darrow Alder kept a purple umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "A",
+      "C",
+      "D",
+      "B",
+      "E"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "What color is Mira Darrow Alder's badge?",
+        "answers": [
+          "brown",
+          "gold",
+          "purple",
+          "silver"
+        ],
+        "gold": "gold",
+        "first": "D",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color is the guest register folder at the venue whose bookings Mira Darrow Alder handles?",
+        "answers": [
+          "brown",
+          "gold",
+          "purple",
+          "silver"
+        ],
+        "gold": "silver",
+        "first": "D",
+        "second": "B"
+      }
+    ]
+  },
+  {
+    "group": "training-997019-00",
+    "family": "organizer",
+    "seed": 997019,
+    "entities": [
+      "Mira Esmere Alder",
+      "Jonas Esmere Alder",
+      "Elm Avell Press",
+      "Elm Avell Annex Press"
+    ],
+    "facts": {
+      "C": "Mira Esmere Alder started Elm Avell Press. Her office files bear a purple stamp.",
+      "D": "Elm Avell Press distributed a gray handbook at its opening.",
+      "B": "Jonas Esmere Alder started Elm Avell Annex Press. Her office files bear a gold stamp.",
+      "A": "Elm Avell Annex Press distributed a navy handbook at its opening.",
+      "E": "Mira Esmere Alder kept a gold umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "B",
+      "C",
+      "A",
+      "D",
+      "E"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "What color is used on Mira Esmere Alder's office stamp?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "purple",
+        "first": "C",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color was the handbook for the venture that Mira Esmere Alder started?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "gray",
+        "first": "C",
+        "second": "D"
+      }
+    ]
+  },
+  {
+    "group": "training-997019-01",
+    "family": "coordinator",
+    "seed": 997019,
+    "entities": [
+      "Mira Fenwick Alder",
+      "Jonas Fenwick Alder",
+      "Flint Avell Press",
+      "Flint Avell Annex Press"
+    ],
+    "facts": {
+      "A": "Mira Fenwick Alder handles bookings for Flint Avell Press. His badge is navy.",
+      "C": "At Flint Avell Press, the staff keeps the guest register in a gold folder.",
+      "E": "Jonas Fenwick Alder handles bookings for Flint Avell Annex Press. His badge is brown.",
+      "D": "At Flint Avell Annex Press, the staff keeps the guest register in a gray folder.",
+      "B": "Mira Fenwick Alder kept a brown umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "A",
+      "D",
+      "E",
+      "C",
+      "B"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "What color is Mira Fenwick Alder's badge?",
+        "answers": [
+          "brown",
+          "gold",
+          "gray",
+          "navy"
+        ],
+        "gold": "navy",
+        "first": "A",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color is the guest register folder at the venue whose bookings Mira Fenwick Alder handles?",
+        "answers": [
+          "brown",
+          "gold",
+          "gray",
+          "navy"
+        ],
+        "gold": "gold",
+        "first": "A",
+        "second": "C"
+      }
+    ]
+  },
+  {
+    "group": "training-997019-02",
+    "family": "organizer",
+    "seed": 997019,
+    "entities": [
+      "Mira Glyn Alder",
+      "Jonas Glyn Alder",
+      "Grove Avell Press",
+      "Grove Avell Annex Press"
+    ],
+    "facts": {
+      "D": "Mira Glyn Alder started Grove Avell Press. Her office files bear a navy stamp.",
+      "A": "Grove Avell Press distributed a silver handbook at its opening.",
+      "B": "Jonas Glyn Alder started Grove Avell Annex Press. Her office files bear a gray stamp.",
+      "E": "Grove Avell Annex Press distributed a gold handbook at its opening.",
+      "C": "Mira Glyn Alder kept a gray umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "E",
+      "D",
+      "C",
+      "B",
+      "A"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "What color is used on Mira Glyn Alder's office stamp?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "silver"
+        ],
+        "gold": "navy",
+        "first": "D",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color was the handbook for the venture that Mira Glyn Alder started?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "silver"
+        ],
+        "gold": "silver",
+        "first": "D",
+        "second": "A"
+      }
+    ]
+  },
+  {
+    "group": "training-997019-03",
+    "family": "coordinator",
+    "seed": 997019,
+    "entities": [
+      "Mira Harlowe Alder",
+      "Jonas Harlowe Alder",
+      "Hazel Avell Press",
+      "Hazel Avell Annex Press"
+    ],
+    "facts": {
+      "E": "Mira Harlowe Alder handles bookings for Hazel Avell Press. His badge is brown.",
+      "D": "At Hazel Avell Press, the staff keeps the guest register in a gray folder.",
+      "A": "Jonas Harlowe Alder handles bookings for Hazel Avell Annex Press. His badge is silver.",
+      "C": "At Hazel Avell Annex Press, the staff keeps the guest register in a purple folder.",
+      "B": "Mira Harlowe Alder kept a silver umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "E",
+      "A",
+      "B",
+      "D",
+      "C"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "What color is Mira Harlowe Alder's badge?",
+        "answers": [
+          "brown",
+          "gray",
+          "purple",
+          "silver"
+        ],
+        "gold": "brown",
+        "first": "E",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color is the guest register folder at the venue whose bookings Mira Harlowe Alder handles?",
+        "answers": [
+          "brown",
+          "gray",
+          "purple",
+          "silver"
+        ],
+        "gold": "gray",
+        "first": "E",
+        "second": "D"
+      }
+    ]
+  },
+  {
+    "group": "training-997021-00",
+    "family": "organizer",
+    "seed": 997021,
+    "entities": [
+      "Mira Irving Alder",
+      "Jonas Irving Alder",
+      "Ivy Avell Press",
+      "Ivy Avell Annex Press"
+    ],
+    "facts": {
+      "A": "Mira Irving Alder started Ivy Avell Press. Her office files bear a gold stamp.",
+      "D": "Ivy Avell Press distributed a purple handbook at its opening.",
+      "B": "Jonas Irving Alder started Ivy Avell Annex Press. Her office files bear a gray stamp.",
+      "C": "Ivy Avell Annex Press distributed a navy handbook at its opening.",
+      "E": "Mira Irving Alder kept a gray umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "E",
+      "C",
+      "B",
+      "A",
+      "D"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "What color is used on Mira Irving Alder's office stamp?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "gold",
+        "first": "A",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color was the handbook for the venture that Mira Irving Alder started?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "purple",
+        "first": "A",
+        "second": "D"
+      }
+    ]
+  },
+  {
+    "group": "training-997021-01",
+    "family": "coordinator",
+    "seed": 997021,
+    "entities": [
+      "Mira Jorin Alder",
+      "Jonas Jorin Alder",
+      "Jade Avell Press",
+      "Jade Avell Annex Press"
+    ],
+    "facts": {
+      "C": "Mira Jorin Alder handles bookings for Jade Avell Press. His badge is purple.",
+      "E": "At Jade Avell Press, the staff keeps the guest register in a navy folder.",
+      "B": "Jonas Jorin Alder handles bookings for Jade Avell Annex Press. His badge is gray.",
+      "A": "At Jade Avell Annex Press, the staff keeps the guest register in a gold folder.",
+      "D": "Mira Jorin Alder kept a gray umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "E",
+      "C",
+      "B",
+      "D",
+      "A"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "What color is Mira Jorin Alder's badge?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "purple",
+        "first": "C",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color is the guest register folder at the venue whose bookings Mira Jorin Alder handles?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "navy",
+        "first": "C",
+        "second": "E"
+      }
+    ]
+  },
+  {
+    "group": "training-997021-02",
+    "family": "organizer",
+    "seed": 997021,
+    "entities": [
+      "Mira Kell Alder",
+      "Jonas Kell Alder",
+      "Knoll Avell Press",
+      "Knoll Avell Annex Press"
+    ],
+    "facts": {
+      "E": "Mira Kell Alder started Knoll Avell Press. Her office files bear a brown stamp.",
+      "B": "Knoll Avell Press distributed a purple handbook at its opening.",
+      "C": "Jonas Kell Alder started Knoll Avell Annex Press. Her office files bear a navy stamp.",
+      "A": "Knoll Avell Annex Press distributed a silver handbook at its opening.",
+      "D": "Mira Kell Alder kept a navy umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "C",
+      "B",
+      "A",
+      "D",
+      "E"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "What color is used on Mira Kell Alder's office stamp?",
+        "answers": [
+          "brown",
+          "navy",
+          "purple",
+          "silver"
+        ],
+        "gold": "brown",
+        "first": "E",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color was the handbook for the venture that Mira Kell Alder started?",
+        "answers": [
+          "brown",
+          "navy",
+          "purple",
+          "silver"
+        ],
+        "gold": "purple",
+        "first": "E",
+        "second": "B"
+      }
+    ]
+  },
+  {
+    "group": "training-997021-03",
+    "family": "coordinator",
+    "seed": 997021,
+    "entities": [
+      "Mira Lorne Alder",
+      "Jonas Lorne Alder",
+      "Lake Avell Press",
+      "Lake Avell Annex Press"
+    ],
+    "facts": {
+      "A": "Mira Lorne Alder handles bookings for Lake Avell Press. His badge is gray.",
+      "B": "At Lake Avell Press, the staff keeps the guest register in a navy folder.",
+      "E": "Jonas Lorne Alder handles bookings for Lake Avell Annex Press. His badge is gold.",
+      "D": "At Lake Avell Annex Press, the staff keeps the guest register in a brown folder.",
+      "C": "Mira Lorne Alder kept a gold umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "B",
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "What color is Mira Lorne Alder's badge?",
+        "answers": [
+          "brown",
+          "gold",
+          "gray",
+          "navy"
+        ],
+        "gold": "gray",
+        "first": "A",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color is the guest register folder at the venue whose bookings Mira Lorne Alder handles?",
+        "answers": [
+          "brown",
+          "gold",
+          "gray",
+          "navy"
+        ],
+        "gold": "navy",
+        "first": "A",
+        "second": "B"
+      }
+    ]
+  }
+]
