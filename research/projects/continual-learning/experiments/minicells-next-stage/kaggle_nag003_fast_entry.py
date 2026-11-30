@@ -11,7 +11,7 @@ ROOT = "research/projects/continual-learning/experiments/minicells-next-stage"
 MODE = "fast"
 LAUNCHER = "kaggle_nag003_accelerated.py"
 FILES = {
-    LAUNCHER: "1aad6523ddcf8c48ddbf9b030db61a2aa4fec3a7bb000468ea6f20cdd80080e0",
+    LAUNCHER: "1fde77a43c44b769b11b4bf66af0c0974b2836f006d24e35e932d0225c699b2e",
     "kaggle_natural_answer_generalization.py": "2afcab5cef1de4b2a8e79c6e455678db2290143925874a74d71b32e4d108dd4a",
 }
 
