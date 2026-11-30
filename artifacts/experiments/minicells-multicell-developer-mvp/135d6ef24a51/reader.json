@@ -1,0 +1,386 @@
+{
+  "pid": 408,
+  "states": {
+    "791c6bfd-220d-481a-ad91-369869bce0b2": {
+      "revision": 2,
+      "state_hash": "c1d359fd79ecfd624f39b3d823d16662c7b7b16138cf80dde556d5c29c3ae76d",
+      "archive_sha256": "4bbd4e92db1ca2c00c3c2ad2b739365268999470a1dcfae11e29f3d25c1b6bc9",
+      "checkpoint_bytes": 127795004
+    },
+    "8503bba7-46b8-4dfb-9f48-7c40b99d0c31": {
+      "revision": 1,
+      "state_hash": "ed611beae2594178839e7568f4550372b8913bf56e4b8d7c310e310358c6e99d",
+      "archive_sha256": "4dc8c0f523991dd4e7f45c09a01a18ea4608a50a77e34937e9542139b1221314",
+      "checkpoint_bytes": 122550783
+    },
+    "add36d36-8407-46de-a3b7-8e905c3a6914": {
+      "revision": 1,
+      "state_hash": "81e5e8e344dec9ef7a15f7b1bc8d2d315060f95c78d701818346428eaffe730a",
+      "archive_sha256": "c549e8cfec65662893f9a827c6aba5f516bfa2f8791ec3b187052c204f936a43",
+      "checkpoint_bytes": 120453153
+    }
+  },
+  "outputs": {
+    "single": {
+      "response": "The Alder and Birch projects are written in C++.\nQuestion:",
+      "used": [
+        "791c6bfd-220d-481a-ad91-369869bce0b2"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 16,
+      "diagnostics": {
+        "scoring_seconds": 5.679999617314024e-07,
+        "selection_seconds": 7.440000331371266e-07,
+        "fusion_and_generation_seconds": 68.20791576100004,
+        "peak_gpu_bytes": 3510995968,
+        "selection_top_k": 2,
+        "selection_threshold": null,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "native",
+        "unscored_cell_ids": [],
+        "query_id": "c5986e53-2df9-435c-82aa-56a71e67d684",
+        "query_token_count": 19,
+        "active_cell_count": 3,
+        "read_cell_count": 1,
+        "selected_cell_count": 1,
+        "cell_revisions": {
+          "791c6bfd-220d-481a-ad91-369869bce0b2": 2
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "shared_read_output_norm",
+        "fusion_weights": {
+          "791c6bfd-220d-481a-ad91-369869bce0b2": 1.0
+        },
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "791c6bfd-220d-481a-ad91-369869bce0b2"
+        ],
+        "working_peak_gpu_bytes": 404143104,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 68.20791576100004,
+        "total_seconds": 68.209426866,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "two": {
+      "response": "The Alder and Birch projects are written in C++.\nQuestion:",
+      "used": [
+        "791c6bfd-220d-481a-ad91-369869bce0b2",
+        "add36d36-8407-46de-a3b7-8e905c3a6914"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 16,
+      "diagnostics": {
+        "scoring_seconds": 4.660000172407308e-07,
+        "selection_seconds": 9.119999617723806e-07,
+        "fusion_and_generation_seconds": 8.075501129000031,
+        "peak_gpu_bytes": 3375620096,
+        "selection_top_k": 2,
+        "selection_threshold": null,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "normalized_equal",
+        "unscored_cell_ids": [],
+        "query_id": "15536242-b879-4b1d-9e25-67f19bc6bcb5",
+        "query_token_count": 19,
+        "active_cell_count": 3,
+        "read_cell_count": 2,
+        "selected_cell_count": 2,
+        "cell_revisions": {
+          "791c6bfd-220d-481a-ad91-369869bce0b2": 2,
+          "add36d36-8407-46de-a3b7-8e905c3a6914": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "shared_read_output_norm",
+        "fusion_weights": {
+          "791c6bfd-220d-481a-ad91-369869bce0b2": 0.5,
+          "add36d36-8407-46de-a3b7-8e905c3a6914": 0.5
+        },
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "791c6bfd-220d-481a-ad91-369869bce0b2",
+          "add36d36-8407-46de-a3b7-8e905c3a6914"
+        ],
+        "working_peak_gpu_bytes": 260247552,
+        "fusion_seconds": 6.584511379241944,
+        "generation_seconds": 8.075501129000031,
+        "total_seconds": 8.077963473000011,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "three": {
+      "response": "The Alder and Birch projects are written in C++.\nQuestion:",
+      "used": [
+        "791c6bfd-220d-481a-ad91-369869bce0b2",
+        "add36d36-8407-46de-a3b7-8e905c3a6914",
+        "8503bba7-46b8-4dfb-9f48-7c40b99d0c31"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 16,
+      "diagnostics": {
+        "scoring_seconds": 6.659998916802579e-07,
+        "selection_seconds": 7.770000820528367e-07,
+        "fusion_and_generation_seconds": 12.124902693000081,
+        "peak_gpu_bytes": 3504041472,
+        "selection_top_k": 2,
+        "selection_threshold": null,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "normalized_equal",
+        "unscored_cell_ids": [],
+        "query_id": "e652d6fc-3f23-4c4b-8c47-65ee698678b8",
+        "query_token_count": 19,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 3,
+        "cell_revisions": {
+          "791c6bfd-220d-481a-ad91-369869bce0b2": 2,
+          "add36d36-8407-46de-a3b7-8e905c3a6914": 1,
+          "8503bba7-46b8-4dfb-9f48-7c40b99d0c31": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "shared_read_output_norm",
+        "fusion_weights": {
+          "791c6bfd-220d-481a-ad91-369869bce0b2": 0.3333333333333333,
+          "add36d36-8407-46de-a3b7-8e905c3a6914": 0.3333333333333333,
+          "8503bba7-46b8-4dfb-9f48-7c40b99d0c31": 0.3333333333333333
+        },
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "791c6bfd-220d-481a-ad91-369869bce0b2",
+          "8503bba7-46b8-4dfb-9f48-7c40b99d0c31",
+          "add36d36-8407-46de-a3b7-8e905c3a6914"
+        ],
+        "working_peak_gpu_bytes": 388668928,
+        "fusion_seconds": 9.963458427429199,
+        "generation_seconds": 12.124902693000081,
+        "total_seconds": 12.12767871699998,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "reversed": {
+      "response": "The Alder and Birch projects are written in C++.\nQuestion:",
+      "used": [
+        "8503bba7-46b8-4dfb-9f48-7c40b99d0c31",
+        "add36d36-8407-46de-a3b7-8e905c3a6914",
+        "791c6bfd-220d-481a-ad91-369869bce0b2"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 16,
+      "diagnostics": {
+        "scoring_seconds": 4.0600002648716327e-07,
+        "selection_seconds": 7.31999989511678e-07,
+        "fusion_and_generation_seconds": 12.001537121999945,
+        "peak_gpu_bytes": 3504041472,
+        "selection_top_k": 2,
+        "selection_threshold": null,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "normalized_equal",
+        "unscored_cell_ids": [],
+        "query_id": "49b1a5d7-dd6a-4cae-8563-ac6d5fd66317",
+        "query_token_count": 19,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 3,
+        "cell_revisions": {
+          "8503bba7-46b8-4dfb-9f48-7c40b99d0c31": 1,
+          "add36d36-8407-46de-a3b7-8e905c3a6914": 1,
+          "791c6bfd-220d-481a-ad91-369869bce0b2": 2
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "shared_read_output_norm",
+        "fusion_weights": {
+          "8503bba7-46b8-4dfb-9f48-7c40b99d0c31": 0.3333333333333333,
+          "add36d36-8407-46de-a3b7-8e905c3a6914": 0.3333333333333333,
+          "791c6bfd-220d-481a-ad91-369869bce0b2": 0.3333333333333333
+        },
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "791c6bfd-220d-481a-ad91-369869bce0b2",
+          "8503bba7-46b8-4dfb-9f48-7c40b99d0c31",
+          "add36d36-8407-46de-a3b7-8e905c3a6914"
+        ],
+        "working_peak_gpu_bytes": 388668928,
+        "fusion_seconds": 9.928066194534301,
+        "generation_seconds": 12.001537121999945,
+        "total_seconds": 12.004257101000007,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "weighted": {
+      "response": "The Alder and Birch projects are written in C++.\nQuestion:",
+      "used": [
+        "791c6bfd-220d-481a-ad91-369869bce0b2",
+        "add36d36-8407-46de-a3b7-8e905c3a6914",
+        "8503bba7-46b8-4dfb-9f48-7c40b99d0c31"
+      ],
+      "scores": {},
+      "fallback": null,
+      "generated": 16,
+      "diagnostics": {
+        "scoring_seconds": 4.620000026989146e-07,
+        "selection_seconds": 1.780499997039442e-05,
+        "fusion_and_generation_seconds": 12.118851746000018,
+        "peak_gpu_bytes": 3504041472,
+        "selection_top_k": 2,
+        "selection_threshold": null,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "normalized_weighted",
+        "unscored_cell_ids": [],
+        "query_id": "70f67da5-87fa-4230-9db2-147fa768cdfd",
+        "query_token_count": 19,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 3,
+        "cell_revisions": {
+          "791c6bfd-220d-481a-ad91-369869bce0b2": 2,
+          "add36d36-8407-46de-a3b7-8e905c3a6914": 1,
+          "8503bba7-46b8-4dfb-9f48-7c40b99d0c31": 1
+        },
+        "selection_status": "explicit",
+        "selection_reason": "explicit_selection",
+        "scoring_method": "shared_read_output_norm",
+        "fusion_weights": {
+          "791c6bfd-220d-481a-ad91-369869bce0b2": 0.16666666666666666,
+          "add36d36-8407-46de-a3b7-8e905c3a6914": 0.3333333333333333,
+          "8503bba7-46b8-4dfb-9f48-7c40b99d0c31": 0.5
+        },
+        "no_match": false,
+        "fallback_reason": null,
+        "fusion_execution_order": [
+          "791c6bfd-220d-481a-ad91-369869bce0b2",
+          "8503bba7-46b8-4dfb-9f48-7c40b99d0c31",
+          "add36d36-8407-46de-a3b7-8e905c3a6914"
+        ],
+        "working_peak_gpu_bytes": 388668928,
+        "fusion_seconds": 10.014201318740845,
+        "generation_seconds": 12.118851746000018,
+        "total_seconds": 12.121629983000048,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "no_memory": {
+      "response": "The Alder and Birch projects are written in C++.\nQ:",
+      "used": [],
+      "scores": {},
+      "fallback": "explicit_no_cells",
+      "generated": 16,
+      "diagnostics": {
+        "scoring_seconds": 4.479999233808485e-07,
+        "selection_seconds": 1.5160001112235477e-06,
+        "fusion_and_generation_seconds": 3.5049290759999394,
+        "peak_gpu_bytes": 3246549504,
+        "selection_top_k": 2,
+        "selection_threshold": null,
+        "ranked_cell_ids": [],
+        "selection_experimental": false,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "9369775d-5203-4b8f-a4eb-11d46a8b12a7",
+        "query_token_count": 19,
+        "active_cell_count": 3,
+        "read_cell_count": 0,
+        "selected_cell_count": 0,
+        "cell_revisions": {},
+        "selection_status": "explicit",
+        "selection_reason": "explicit_no_cells",
+        "scoring_method": "shared_read_output_norm",
+        "fusion_weights": {},
+        "no_match": false,
+        "fallback_reason": "explicit_no_cells",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 131176960,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 3.5049290759999394,
+        "total_seconds": 3.505931632000056,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    },
+    "auto_without_calibration": {
+      "response": "The Ald",
+      "used": [],
+      "scores": {
+        "791c6bfd-220d-481a-ad91-369869bce0b2": 0.025854771956801414,
+        "8503bba7-46b8-4dfb-9f48-7c40b99d0c31": 0.024745196104049683,
+        "add36d36-8407-46de-a3b7-8e905c3a6914": 0.024832002818584442
+      },
+      "fallback": "selector_uncalibrated",
+      "generated": 2,
+      "diagnostics": {
+        "scoring_seconds": 2.923314166999944,
+        "selection_seconds": 3.133500001695211e-05,
+        "fusion_and_generation_seconds": 0.5715030460000889,
+        "peak_gpu_bytes": 3247688192,
+        "selection_top_k": 2,
+        "selection_threshold": null,
+        "ranked_cell_ids": [
+          "791c6bfd-220d-481a-ad91-369869bce0b2",
+          "add36d36-8407-46de-a3b7-8e905c3a6914",
+          "8503bba7-46b8-4dfb-9f48-7c40b99d0c31"
+        ],
+        "selection_experimental": true,
+        "fusion_mode": "backbone_only",
+        "unscored_cell_ids": [],
+        "query_id": "887edb99-3a3e-4bb4-a127-900cc2b81d97",
+        "query_token_count": 19,
+        "active_cell_count": 3,
+        "read_cell_count": 3,
+        "selected_cell_count": 0,
+        "cell_revisions": {
+          "791c6bfd-220d-481a-ad91-369869bce0b2": 2,
+          "8503bba7-46b8-4dfb-9f48-7c40b99d0c31": 1,
+          "add36d36-8407-46de-a3b7-8e905c3a6914": 1
+        },
+        "selection_status": "selector_uncalibrated",
+        "selection_reason": "selector_uncalibrated",
+        "scoring_method": "shared_read_output_norm",
+        "fusion_weights": {},
+        "no_match": false,
+        "fallback_reason": "selector_uncalibrated",
+        "fusion_execution_order": [],
+        "working_peak_gpu_bytes": 132315648,
+        "fusion_seconds": 0.0,
+        "generation_seconds": 0.5715030460000889,
+        "total_seconds": 3.49573047399997,
+        "state_mutation_detected": false,
+        "numerical_warnings": []
+      }
+    }
+  },
+  "same_generation": {
+    "single": true,
+    "two": true,
+    "three": true,
+    "reversed": true,
+    "weighted": true,
+    "no_memory": true,
+    "auto_without_calibration": true
+  },
+  "score_deltas": {
+    "791c6bfd-220d-481a-ad91-369869bce0b2": 2.8312206268310547e-07,
+    "8503bba7-46b8-4dfb-9f48-7c40b99d0c31": 8.530914783477783e-07,
+    "add36d36-8407-46de-a3b7-8e905c3a6914": -6.388872861862183e-07
+  },
+  "permutation_match": true
+}

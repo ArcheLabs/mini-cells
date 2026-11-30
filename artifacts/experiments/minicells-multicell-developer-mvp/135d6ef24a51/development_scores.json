@@ -1,0 +1,398 @@
+[
+  {
+    "seed": 104729,
+    "kind": "single",
+    "prompt": "What language does Alicia use?",
+    "relevant": [
+      "personal"
+    ],
+    "answer": "Python",
+    "gold": [
+      "6a00e6fa-03c8-47d0-895a-ad11e35acd2d"
+    ],
+    "scores": {
+      "566c14c2-7c64-4684-9eae-04caffcbb1fd": 0.024153735488653183,
+      "6a00e6fa-03c8-47d0-895a-ad11e35acd2d": 0.023249825462698936,
+      "a7eac217-1aab-4d5a-a5d4-f6b590c14e09": 0.02391771972179413
+    }
+  },
+  {
+    "seed": 104729,
+    "kind": "single",
+    "prompt": "What language is Darton written in?",
+    "relevant": [
+      "project_x"
+    ],
+    "answer": "Rust",
+    "gold": [
+      "566c14c2-7c64-4684-9eae-04caffcbb1fd"
+    ],
+    "scores": {
+      "566c14c2-7c64-4684-9eae-04caffcbb1fd": 0.02483665943145752,
+      "6a00e6fa-03c8-47d0-895a-ad11e35acd2d": 0.02373540960252285,
+      "a7eac217-1aab-4d5a-a5d4-f6b590c14e09": 0.02458498626947403
+    }
+  },
+  {
+    "seed": 104729,
+    "kind": "single",
+    "prompt": "What language is Pellis written in?",
+    "relevant": [
+      "project_y"
+    ],
+    "answer": "Go",
+    "gold": [
+      "a7eac217-1aab-4d5a-a5d4-f6b590c14e09"
+    ],
+    "scores": {
+      "566c14c2-7c64-4684-9eae-04caffcbb1fd": 0.02408742904663086,
+      "6a00e6fa-03c8-47d0-895a-ad11e35acd2d": 0.023004671558737755,
+      "a7eac217-1aab-4d5a-a5d4-f6b590c14e09": 0.024156421422958374
+    }
+  },
+  {
+    "seed": 104729,
+    "kind": "cross",
+    "prompt": "What is Alicia's occupation and what language does Darton use?",
+    "relevant": [
+      "personal",
+      "project_x"
+    ],
+    "answer": "geologist and Rust",
+    "gold": [
+      "6a00e6fa-03c8-47d0-895a-ad11e35acd2d",
+      "566c14c2-7c64-4684-9eae-04caffcbb1fd"
+    ],
+    "scores": {
+      "566c14c2-7c64-4684-9eae-04caffcbb1fd": 0.025741493329405785,
+      "6a00e6fa-03c8-47d0-895a-ad11e35acd2d": 0.02493317425251007,
+      "a7eac217-1aab-4d5a-a5d4-f6b590c14e09": 0.0256241112947464
+    }
+  },
+  {
+    "seed": 104729,
+    "kind": "cross",
+    "prompt": "Which implementation languages do Darton and Pellis use, in that order?",
+    "relevant": [
+      "project_x",
+      "project_y"
+    ],
+    "answer": "Rust and Go",
+    "gold": [
+      "566c14c2-7c64-4684-9eae-04caffcbb1fd",
+      "a7eac217-1aab-4d5a-a5d4-f6b590c14e09"
+    ],
+    "scores": {
+      "566c14c2-7c64-4684-9eae-04caffcbb1fd": 0.02696061134338379,
+      "6a00e6fa-03c8-47d0-895a-ad11e35acd2d": 0.02623368799686432,
+      "a7eac217-1aab-4d5a-a5d4-f6b590c14e09": 0.026941858232021332
+    }
+  },
+  {
+    "seed": 104729,
+    "kind": "distractor",
+    "prompt": "Among the projects, what language is used for network observability?",
+    "relevant": [
+      "project_y"
+    ],
+    "answer": "Go",
+    "gold": [
+      "a7eac217-1aab-4d5a-a5d4-f6b590c14e09"
+    ],
+    "scores": {
+      "566c14c2-7c64-4684-9eae-04caffcbb1fd": 0.025399863719940186,
+      "6a00e6fa-03c8-47d0-895a-ad11e35acd2d": 0.02456985041499138,
+      "a7eac217-1aab-4d5a-a5d4-f6b590c14e09": 0.025365781038999557
+    }
+  },
+  {
+    "seed": 104729,
+    "kind": "no_answer",
+    "prompt": "Who approved the budget for Darton?",
+    "relevant": [],
+    "answer": null,
+    "gold": [],
+    "scores": {
+      "566c14c2-7c64-4684-9eae-04caffcbb1fd": 0.024849718436598778,
+      "6a00e6fa-03c8-47d0-895a-ad11e35acd2d": 0.024055834859609604,
+      "a7eac217-1aab-4d5a-a5d4-f6b590c14e09": 0.02456407994031906
+    }
+  },
+  {
+    "seed": 104729,
+    "kind": "no_answer",
+    "prompt": "How long does a solar eclipse last?",
+    "relevant": [],
+    "answer": null,
+    "gold": [],
+    "scores": {
+      "566c14c2-7c64-4684-9eae-04caffcbb1fd": 0.02458125166594982,
+      "6a00e6fa-03c8-47d0-895a-ad11e35acd2d": 0.023597216233611107,
+      "a7eac217-1aab-4d5a-a5d4-f6b590c14e09": 0.024506699293851852
+    }
+  },
+  {
+    "seed": 130363,
+    "kind": "single",
+    "prompt": "What language does Malik use?",
+    "relevant": [
+      "personal"
+    ],
+    "answer": "Lua",
+    "gold": [
+      "23001c5a-8337-4ca1-85fa-9c71e85b3fc5"
+    ],
+    "scores": {
+      "23001c5a-8337-4ca1-85fa-9c71e85b3fc5": 0.023163549602031708,
+      "410b7978-64ac-4505-aa7a-423ae3cdbddc": 0.02397635206580162,
+      "7fc97b6a-889a-4097-83a5-3d99ea79955b": 0.023540034890174866
+    }
+  },
+  {
+    "seed": 130363,
+    "kind": "single",
+    "prompt": "What language is Sorin written in?",
+    "relevant": [
+      "project_x"
+    ],
+    "answer": "Scala",
+    "gold": [
+      "410b7978-64ac-4505-aa7a-423ae3cdbddc"
+    ],
+    "scores": {
+      "23001c5a-8337-4ca1-85fa-9c71e85b3fc5": 0.02325008623301983,
+      "410b7978-64ac-4505-aa7a-423ae3cdbddc": 0.02418331801891327,
+      "7fc97b6a-889a-4097-83a5-3d99ea79955b": 0.023524221032857895
+    }
+  },
+  {
+    "seed": 130363,
+    "kind": "single",
+    "prompt": "What language is Wexley written in?",
+    "relevant": [
+      "project_y"
+    ],
+    "answer": "Julia",
+    "gold": [
+      "7fc97b6a-889a-4097-83a5-3d99ea79955b"
+    ],
+    "scores": {
+      "23001c5a-8337-4ca1-85fa-9c71e85b3fc5": 0.02374888025224209,
+      "410b7978-64ac-4505-aa7a-423ae3cdbddc": 0.02431398257613182,
+      "7fc97b6a-889a-4097-83a5-3d99ea79955b": 0.024028360843658447
+    }
+  },
+  {
+    "seed": 130363,
+    "kind": "cross",
+    "prompt": "What is Malik's occupation and what language does Sorin use?",
+    "relevant": [
+      "personal",
+      "project_x"
+    ],
+    "answer": "surveyor and Scala",
+    "gold": [
+      "23001c5a-8337-4ca1-85fa-9c71e85b3fc5",
+      "410b7978-64ac-4505-aa7a-423ae3cdbddc"
+    ],
+    "scores": {
+      "23001c5a-8337-4ca1-85fa-9c71e85b3fc5": 0.02520935796201229,
+      "410b7978-64ac-4505-aa7a-423ae3cdbddc": 0.025837931782007217,
+      "7fc97b6a-889a-4097-83a5-3d99ea79955b": 0.025511354207992554
+    }
+  },
+  {
+    "seed": 130363,
+    "kind": "cross",
+    "prompt": "Which implementation languages do Sorin and Wexley use, in that order?",
+    "relevant": [
+      "project_x",
+      "project_y"
+    ],
+    "answer": "Scala and Julia",
+    "gold": [
+      "410b7978-64ac-4505-aa7a-423ae3cdbddc",
+      "7fc97b6a-889a-4097-83a5-3d99ea79955b"
+    ],
+    "scores": {
+      "23001c5a-8337-4ca1-85fa-9c71e85b3fc5": 0.025887534022331238,
+      "410b7978-64ac-4505-aa7a-423ae3cdbddc": 0.026733990758657455,
+      "7fc97b6a-889a-4097-83a5-3d99ea79955b": 0.026195552200078964
+    }
+  },
+  {
+    "seed": 130363,
+    "kind": "distractor",
+    "prompt": "Among the projects, what language is used for reliability modeling?",
+    "relevant": [
+      "project_y"
+    ],
+    "answer": "Julia",
+    "gold": [
+      "7fc97b6a-889a-4097-83a5-3d99ea79955b"
+    ],
+    "scores": {
+      "23001c5a-8337-4ca1-85fa-9c71e85b3fc5": 0.024463579058647156,
+      "410b7978-64ac-4505-aa7a-423ae3cdbddc": 0.02528197690844536,
+      "7fc97b6a-889a-4097-83a5-3d99ea79955b": 0.02465229481458664
+    }
+  },
+  {
+    "seed": 130363,
+    "kind": "no_answer",
+    "prompt": "Who approved the budget for Sorin?",
+    "relevant": [],
+    "answer": null,
+    "gold": [],
+    "scores": {
+      "23001c5a-8337-4ca1-85fa-9c71e85b3fc5": 0.023605413734912872,
+      "410b7978-64ac-4505-aa7a-423ae3cdbddc": 0.024358799681067467,
+      "7fc97b6a-889a-4097-83a5-3d99ea79955b": 0.023881515488028526
+    }
+  },
+  {
+    "seed": 130363,
+    "kind": "no_answer",
+    "prompt": "How long does a solar eclipse last?",
+    "relevant": [],
+    "answer": null,
+    "gold": [],
+    "scores": {
+      "23001c5a-8337-4ca1-85fa-9c71e85b3fc5": 0.023704934865236282,
+      "410b7978-64ac-4505-aa7a-423ae3cdbddc": 0.024446703493595123,
+      "7fc97b6a-889a-4097-83a5-3d99ea79955b": 0.024155061691999435
+    }
+  },
+  {
+    "seed": 155921,
+    "kind": "single",
+    "prompt": "What language does Priya use?",
+    "relevant": [
+      "personal"
+    ],
+    "answer": "Perl",
+    "gold": [
+      "1729dab7-ba50-481f-ae57-0d13a59a32a2"
+    ],
+    "scores": {
+      "1729dab7-ba50-481f-ae57-0d13a59a32a2": 0.023160431534051895,
+      "86743ac2-2c54-4c5b-8709-2be352bfa427": 0.023411709815263748,
+      "e179b5bc-0056-4c83-bffb-09f5a3abf86a": 0.02380053699016571
+    }
+  },
+  {
+    "seed": 155921,
+    "kind": "single",
+    "prompt": "What language is Fennel written in?",
+    "relevant": [
+      "project_x"
+    ],
+    "answer": "Kotlin",
+    "gold": [
+      "e179b5bc-0056-4c83-bffb-09f5a3abf86a"
+    ],
+    "scores": {
+      "1729dab7-ba50-481f-ae57-0d13a59a32a2": 0.023625075817108154,
+      "86743ac2-2c54-4c5b-8709-2be352bfa427": 0.024010520428419113,
+      "e179b5bc-0056-4c83-bffb-09f5a3abf86a": 0.02458309195935726
+    }
+  },
+  {
+    "seed": 155921,
+    "kind": "single",
+    "prompt": "What language is Clyne written in?",
+    "relevant": [
+      "project_y"
+    ],
+    "answer": "Ruby",
+    "gold": [
+      "86743ac2-2c54-4c5b-8709-2be352bfa427"
+    ],
+    "scores": {
+      "1729dab7-ba50-481f-ae57-0d13a59a32a2": 0.02381492778658867,
+      "86743ac2-2c54-4c5b-8709-2be352bfa427": 0.02410275861620903,
+      "e179b5bc-0056-4c83-bffb-09f5a3abf86a": 0.024489030241966248
+    }
+  },
+  {
+    "seed": 155921,
+    "kind": "cross",
+    "prompt": "What is Priya's occupation and what language does Fennel use?",
+    "relevant": [
+      "personal",
+      "project_x"
+    ],
+    "answer": "biologist and Kotlin",
+    "gold": [
+      "1729dab7-ba50-481f-ae57-0d13a59a32a2",
+      "e179b5bc-0056-4c83-bffb-09f5a3abf86a"
+    ],
+    "scores": {
+      "1729dab7-ba50-481f-ae57-0d13a59a32a2": 0.025004979223012924,
+      "86743ac2-2c54-4c5b-8709-2be352bfa427": 0.025514110922813416,
+      "e179b5bc-0056-4c83-bffb-09f5a3abf86a": 0.02587328851222992
+    }
+  },
+  {
+    "seed": 155921,
+    "kind": "cross",
+    "prompt": "Which implementation languages do Fennel and Clyne use, in that order?",
+    "relevant": [
+      "project_x",
+      "project_y"
+    ],
+    "answer": "Kotlin and Ruby",
+    "gold": [
+      "e179b5bc-0056-4c83-bffb-09f5a3abf86a",
+      "86743ac2-2c54-4c5b-8709-2be352bfa427"
+    ],
+    "scores": {
+      "1729dab7-ba50-481f-ae57-0d13a59a32a2": 0.026189884170889854,
+      "86743ac2-2c54-4c5b-8709-2be352bfa427": 0.026409422978758812,
+      "e179b5bc-0056-4c83-bffb-09f5a3abf86a": 0.02709818258881569
+    }
+  },
+  {
+    "seed": 155921,
+    "kind": "distractor",
+    "prompt": "Among the projects, what language is used for data cataloging?",
+    "relevant": [
+      "project_y"
+    ],
+    "answer": "Ruby",
+    "gold": [
+      "86743ac2-2c54-4c5b-8709-2be352bfa427"
+    ],
+    "scores": {
+      "1729dab7-ba50-481f-ae57-0d13a59a32a2": 0.024594727903604507,
+      "86743ac2-2c54-4c5b-8709-2be352bfa427": 0.02488704025745392,
+      "e179b5bc-0056-4c83-bffb-09f5a3abf86a": 0.02541818469762802
+    }
+  },
+  {
+    "seed": 155921,
+    "kind": "no_answer",
+    "prompt": "Who approved the budget for Fennel?",
+    "relevant": [],
+    "answer": null,
+    "gold": [],
+    "scores": {
+      "1729dab7-ba50-481f-ae57-0d13a59a32a2": 0.02410835027694702,
+      "86743ac2-2c54-4c5b-8709-2be352bfa427": 0.024263029918074608,
+      "e179b5bc-0056-4c83-bffb-09f5a3abf86a": 0.024875443428754807
+    }
+  },
+  {
+    "seed": 155921,
+    "kind": "no_answer",
+    "prompt": "How long does a solar eclipse last?",
+    "relevant": [],
+    "answer": null,
+    "gold": [],
+    "scores": {
+      "1729dab7-ba50-481f-ae57-0d13a59a32a2": 0.023771211504936218,
+      "86743ac2-2c54-4c5b-8709-2be352bfa427": 0.024165183305740356,
+      "e179b5bc-0056-4c83-bffb-09f5a3abf86a": 0.02454274520277977
+    }
+  }
+]
