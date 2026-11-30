@@ -1,4 +1,5 @@
 """Contract tests for the opt-in natural-language reader on the SDK fixture."""
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -11,6 +12,7 @@ from minicells_native.native_memory import METHODS
 from minicells_native.query import new_query_cache
 from multicell_developer_mvp import cell_signature
 import native_natural_memory as experiment
+import kaggle_native_natural_memory as launcher
 from native_natural_memory_fixture import audit, fixture, SEEDS
 from test_multicell_developer_mvp import fixture_fusion, open_fixture
 
@@ -101,6 +103,41 @@ class NativeNaturalMemoryTest(unittest.TestCase):
                   patch.object(FusionReader, "step", observed_fusion)):
                 runtime.import_bundle(root / "all.zip")
                 self.assertEqual(experiment.restore_proof(runtime, group["queries"][1]["prompt"]), proof)
+
+
+class NativeMemoryPublicationTest(unittest.TestCase):
+    def test_stage_and_recovery_exclude_checkpoint_and_undeclared_files(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / "saved"
+            out.mkdir()
+            source, version = "a" * 40, "375815375"
+            decision = dict(format=launcher.FORMAT, engineering_status="PASS", holdout_status="NOT_EVALUATED",
+                            source_commit=source, script_version_id=version,
+                            publication_branch=f"kaggle/{launcher.NAME}-001122aabbcc")
+            for name in launcher.REQUIRED - {"manifest.json"}:
+                (out / name).write_text("{}\n", encoding="utf-8")
+            for name in ("decision.json", "result.json"):
+                launcher.write(out / name, decision)
+            for split, size in (("training", 24), ("development", 36)):
+                text = "\n".join(json.dumps(dict(group=i // 2, kind=("single", "dual")[i % 2])) for i in range(size))
+                (out / f"{split}_rows.jsonl").write_text(text + "\n", encoding="utf-8")
+            for name in ("restore.bundle", "unexpected.txt"):
+                (out / name).write_bytes(b"local-only")
+            (out / "registry").mkdir()
+            original = out / "manifest.json"
+            launcher.write(original, dict(source_commit=source, script_version_id=version, artifacts_sha256={
+                path.name: launcher.digest(path) for path in out.iterdir() if path.is_file()}))
+            self.assertEqual(launcher.verify_saved_run(out, source, version), decision)
+            staged = root / "published"
+            hashes, manifest = launcher.stage_artifacts(
+                out, staged, source_commit=source, script_version=version, original_manifest=original)
+            self.assertEqual(set(hashes), launcher.REQUIRED - {"manifest.json"})
+            self.assertEqual({p.name for p in staged.iterdir()}, launcher.REQUIRED)
+            self.assertEqual(json.loads(manifest.read_bytes())["recovered_from_manifest_sha256"], launcher.digest(original))
+            (out / "metrics.json").write_text("changed", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                launcher.verify_saved_run(out, source, version)
 
 
 if __name__ == "__main__":

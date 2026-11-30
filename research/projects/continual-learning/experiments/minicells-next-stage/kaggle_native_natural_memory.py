@@ -13,6 +13,7 @@ import sys
 from tempfile import TemporaryDirectory
 import time
 from uuid import uuid4
+from zipfile import ZIP_DEFLATED, ZipFile
 
 SOURCE = "https://github.com/ArcheLabs/mini-cells.git"
 ROOT = "research/projects/continual-learning/experiments/minicells-next-stage"
@@ -116,17 +117,116 @@ def verified_publication(repo, branch, commit, artifact, expected_hashes, manife
             raise RuntimeError(f"Remote publication hash mismatch for {name}")
 
 
+def saved_artifacts(out):
+    """Use the same allowlist for copies, hashes and the publisher contract."""
+    return sorted(name for name in REQUIRED - {"manifest.json"} if (out / name).is_file())
+
+
+def stage_artifacts(out, staged, *, source_commit, script_version, original_manifest=None):
+    staged.mkdir(parents=True, exist_ok=False)
+    names = saved_artifacts(out)
+    for name in names:
+        shutil.copy2(out / name, staged / name)
+    hashes = {name: digest(staged / name) for name in names}
+    manifest = dict(artifacts_sha256=hashes, source_commit=source_commit, script_version_id=script_version)
+    if original_manifest is not None:
+        manifest["recovered_from_manifest_sha256"] = digest(original_manifest)
+    manifest_path = staged / "manifest.json"
+    write(manifest_path, manifest)
+    return hashes, manifest_path
+
+
+def verify_saved_run(out, source_commit, script_version):
+    missing = REQUIRED - set(saved_artifacts(out)) - {"manifest.json"}
+    if missing:
+        raise ValueError(f"Incomplete saved results: {', '.join(sorted(missing))}")
+    decision = json.loads((out / "decision.json").read_bytes())
+    result = json.loads((out / "result.json").read_bytes())
+    if (decision != result or decision.get("format") != FORMAT
+            or decision.get("engineering_status") != "PASS" or decision.get("holdout_status") != "NOT_EVALUATED"
+            or (decision.get("source_commit"), decision.get("script_version_id")) != (source_commit, script_version)):
+        raise ValueError("Saved decision does not match the completed run identity")
+    branch = decision.get("publication_branch", "")
+    if re.fullmatch(rf"kaggle/{NAME}-[0-9a-f]{{12}}", branch) is None:
+        raise ValueError("Saved decision has an invalid publication branch")
+    manifest = out / "manifest.json"
+    identity = json.loads(manifest.read_bytes())
+    if (identity.get("source_commit"), identity.get("script_version_id")) != (source_commit, script_version):
+        raise ValueError("Saved manifest belongs to a different run")
+    original_hashes = identity["artifacts_sha256"]
+    for name in saved_artifacts(out):
+        if original_hashes.get(name) != digest(out / name):
+            raise ValueError(f"Saved manifest hash mismatch for {name}")
+    for split, expected in (("training", 24), ("development", 36)):
+        rows = [json.loads(line) for line in (out / f"{split}_rows.jsonl").read_text(encoding="utf-8").splitlines()]
+        if len(rows) != expected or len({(row["group"], row["kind"]) for row in rows}) != expected:
+            raise ValueError(f"Saved {split} rows are incomplete or duplicated")
+    return decision
+
+
+def publish_run(repo, out, decision, *, recovery=False):
+    from scripts.research.publish_experiment_results import (
+        ExperimentSpec, prepare_artifacts, push_results, remote_branch_sha,
+    )
+
+    source_commit = decision["source_commit"]
+    script_version = decision["script_version_id"]
+    branch = decision["publication_branch"]
+    label = branch.removeprefix("kaggle/")
+    run_id = label.removeprefix(f"{NAME}-")
+    relative = f"results/{label}"
+    artifact = f"artifacts/experiments/{NAME}/{run_id}"
+    hashes, manifest = stage_artifacts(out=out, staged=repo / relative, source_commit=source_commit,
+                                      script_version=script_version,
+                                      original_manifest=out / "manifest.json" if recovery else None)
+    if not recovery:
+        shutil.copy2(manifest, out / "manifest.json")
+        with ZipFile(out / "publication-recovery.zip", "w", compression=ZIP_DEFLATED) as archive:
+            for name in sorted({*hashes, "manifest.json"}):
+                archive.write(repo / relative / name, f"{label}/{name}")
+    run("git", "sparse-checkout", "add", artifact, cwd=repo, timeout=120)
+    spec = ExperimentSpec(relative, artifact, tuple(sorted({*hashes, "manifest.json"})), branch, FORMAT)
+    bundle = prepare_artifacts(repo, label, spec, script_version)
+    try:
+        push_results(repo, bundle, label, branch, "GITHUB_TOKEN", "origin/main")
+    except (OSError, RuntimeError, subprocess.SubprocessError):
+        print("Retrying publication of the recorded run.", flush=True)
+        push_results(repo, bundle, label, branch, "GITHUB_TOKEN", "origin/main")
+    commit = git_output(repo, "rev-parse", "HEAD").strip()
+    if remote_branch_sha(repo, branch) != commit:
+        raise RuntimeError("Remote publication commit could not be verified")
+    verified_publication(repo, branch, commit, artifact, hashes, digest(manifest))
+    publication = dict(source_commit=source_commit, artifact_publication_commit=commit,
+                       manifest_sha256=digest(manifest), publication_branch=branch, verified_files=len(hashes) + 1,
+                       publication_only=recovery)
+    if not recovery:
+        write(out / "publication_receipt.json", publication)
+    print(json.dumps(publication), flush=True)
+    print(f"NATIVE_MEMORY_STATUS={decision['status']} HOLDOUT={decision.get('holdout_status', 'NOT_EVALUATED')}", flush=True)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--script-version-id")
+    parser.add_argument("--publish-only", type=Path, help="Publish a completed saved output directory using the original run identity")
     args = parser.parse_args()
     if re.fullmatch(r"[0-9a-f]{40}", args.source_commit) is None:
         parser.error("--source-commit must be the source's 40-character Git SHA")
     try:
-        script_version, version_origin = immutable_version(args.script_version_id, os.getenv("KAGGLE_SCRIPT_VERSION_ID"))
+        injected = None if args.publish_only else os.getenv("KAGGLE_SCRIPT_VERSION_ID")
+        script_version, version_origin = immutable_version(args.script_version_id, injected)
     except ValueError as exc:
         parser.error(str(exc))
+
+    if args.publish_only:
+        folder = args.publish_only.resolve()
+        decision = verify_saved_run(folder, args.source_commit, script_version)
+        with TemporaryDirectory(prefix=f"{NAME}-recovery-") as directory:
+            repo = Path(directory) / "source"
+            checked_source(repo, args.source_commit)
+            sys.path.insert(0, str(repo))
+            publish_run(repo, folder, decision, recovery=True)
+        return
 
     started = time.monotonic()
     run_id = uuid4().hex[:12]
@@ -145,9 +245,7 @@ def main():
         if digest(source_dir / Path(__file__).name) != launcher_hash:
             raise RuntimeError("Running launcher differs from the verified source commit")
         sys.path.insert(0, str(repo))
-        from scripts.research.publish_experiment_results import (
-            ExperimentSpec, load_github_token, prepare_artifacts, push_results, remote_branch_sha,
-        )
+        from scripts.research.publish_experiment_results import load_github_token
 
         load_github_token("GITHUB_TOKEN")
         identity.update(git_tree=git_tree, launcher_sha256=launcher_hash,
@@ -198,36 +296,17 @@ def main():
         if not (out / "result.json").exists() or decision["engineering_status"] == "ENGINEERING_FAIL":
             write(out / "result.json", decision)
         write(receipt, decision)
-        hashes = {path.name: digest(path) for path in out.iterdir()
-                  if path.is_file() and path.name != "manifest.json" and path.suffix != ".tmp"}
-        manifest = out / "manifest.json"
-        write(manifest, dict(artifacts_sha256=hashes, source_commit=args.source_commit, script_version_id=script_version))
-        relative = f"results/{label}"
-        artifact = f"artifacts/experiments/{NAME}/{run_id}"
-        shutil.copytree(out, repo / relative, ignore=shutil.ignore_patterns("work", "registry", "imported", "evaluation", "restore.bundle", "*.tmp"))
-        run("git", "sparse-checkout", "add", artifact, cwd=repo, timeout=120)
-        spec = ExperimentSpec(relative, artifact, tuple(sorted({*hashes, "manifest.json"})), branch, FORMAT)
-        bundle = prepare_artifacts(repo, label, spec, script_version)
         try:
-            push_results(repo, bundle, label, branch, "GITHUB_TOKEN", "origin/main")
-        except (OSError, RuntimeError, subprocess.SubprocessError):
-            print("Retrying publication of the recorded run.", flush=True)
-            push_results(repo, bundle, label, branch, "GITHUB_TOKEN", "origin/main")
-        commit = git_output(repo, "rev-parse", "HEAD").strip()
-        if remote_branch_sha(repo, branch) != commit:
-            raise RuntimeError("Remote publication commit could not be verified")
-        try:
-            verified_publication(repo, branch, commit, artifact, hashes, digest(manifest))
+            publish_run(repo, out, decision)
         except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
-            write(out / "publication_receipt.json", dict(source_commit=args.source_commit,
-                  artifact_publication_commit=commit, status="INCONCLUSIVE", engineering_status="ENGINEERING_FAIL",
-                  diagnosis=f"Remote publication verification failed: {type(exc).__name__}: {exc}"))
-            raise
-        publication = dict(source_commit=args.source_commit, artifact_publication_commit=commit,
-                           manifest_sha256=digest(manifest), publication_branch=branch, verified_files=len(hashes) + 1)
-        write(out / "publication_receipt.json", publication)
-        print(json.dumps(publication), flush=True)
-        print(f"NATIVE_MEMORY_STATUS={decision['status']} HOLDOUT={decision.get('holdout_status', 'NOT_EVALUATED')}", flush=True)
+            if decision["engineering_status"] != "PASS" or not (out / "publication-recovery.zip").is_file():
+                raise
+            write(out / "publication_receipt.json", dict(
+                source_commit=args.source_commit, script_version_id=script_version, publication_branch=branch,
+                status="RETAINED_ON_KAGGLE", diagnosis=f"{type(exc).__name__}: {exc}",
+            ))
+            print(f"NATIVE_MEMORY_PUBLICATION_FAILED recoverable_archive={out / 'publication-recovery.zip'}", flush=True)
+            return
         if decision["engineering_status"] != "PASS":
             raise SystemExit("The run stopped before completing the development slice. See the published decision.")
 
