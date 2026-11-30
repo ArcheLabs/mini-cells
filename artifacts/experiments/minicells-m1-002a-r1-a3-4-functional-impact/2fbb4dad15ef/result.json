@@ -1,0 +1,18 @@
+{
+  "experiment": "A3.4 Functional Impact",
+  "status": "PASS",
+  "engineering_status": "PASS",
+  "functional_status": "NO_FUNCTIONAL_EFFECT_OBSERVED",
+  "scientific_status": "DEVELOPMENT_ONLY",
+  "process_history_status": "ARMS_FUNCTIONALLY_MATCH",
+  "live_vs_restored_status": "MATCHED",
+  "capacity_status": "NOT_RUN_BY_SCOPE",
+  "dataset_sha256": "ccb9b0fcf3134baf5f378f480d36e981a153a999377f8e9ac424680b6b97a3cf",
+  "canonical_dataset_sha256": "3c3f307fef01bafc4222d28b6f15d2a0876e0cb9dd369654c954027bcba8a0d7",
+  "unstable_arms": [],
+  "numerical_probe_status": "FAIL",
+  "numeric_difference_observed": true,
+  "diagnosis": "Every matched query retained its gold-answer order and strict correctness across all six lanes.",
+  "next_action": "Pause broad numerical tracing for this benchmark and investigate the observed generalization limits.",
+  "elapsed_seconds": 2527.528919529
+}
