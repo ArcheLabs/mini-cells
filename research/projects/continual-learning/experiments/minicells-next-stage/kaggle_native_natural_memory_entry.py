@@ -10,10 +10,10 @@ import time
 from urllib.request import urlopen
 from uuid import uuid4
 
-SOURCE_COMMIT = "d884f0dcfffcc8cf631a3b0d26ddd94bc9301dcb"
+SOURCE_COMMIT = "9f1c4fadf9bc9f3da6785f1a0fa5b446e03cada9"
 SOURCE_PATH = "research/projects/continual-learning/experiments/minicells-next-stage"
 LAUNCHER_NAME = "kaggle_native_natural_memory.py"
-LAUNCHER_SHA256 = "701c087f9cb9c9f8361141ee0c64af1c3aac8c981c29138adeff717c30dd5383"
+LAUNCHER_SHA256 = "7cafe4ee1ff7d3305a9603720d370dc7e24c9b0fffd977e9c47ab48661c29a7d"
 REMOTE = "https://github.com/ArcheLabs/mini-cells.git"
 HANDOFF = "refs/heads/kaggle-version-handoff/nnm001"
 WAIT_SECONDS = 1200
