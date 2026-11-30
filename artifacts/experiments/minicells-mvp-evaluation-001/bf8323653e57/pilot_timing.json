@@ -1,0 +1,104 @@
+{
+  "mean_candidate_scoring_seconds": {
+    "base": 1.575133531375016,
+    "cell_auto_2cell": 3.6797695463749847,
+    "cell_oracle": 3.6879515262500036,
+    "cell_oracle_2cell": 3.688649236124988,
+    "cell_restored": 3.875985715874947,
+    "text_oracle": 2.3061495907499676
+  },
+  "mean_total_seconds": {
+    "base": 21.44747652087498,
+    "cell_auto_2cell": 24.791887481249987,
+    "cell_oracle": 23.055657740999962,
+    "cell_oracle_2cell": 23.090330798749974,
+    "cell_restored": 30.772856505499988,
+    "text_oracle": 22.374336101000004
+  },
+  "pilot_case_ids": [
+    "mce001-full-0-00-direct_recall",
+    "mce001-full-0-00-paraphrase",
+    "mce001-full-0-03-coreference",
+    "mce001-full-0-03-implicit_understanding",
+    "mce001-full-1-00-direct_recall",
+    "mce001-full-1-00-paraphrase",
+    "mce001-full-1-03-coreference",
+    "mce001-full-1-03-implicit_understanding"
+  ],
+  "projected_remaining_seconds": 5661.638026483657,
+  "projected_worker_inference_seconds": [
+    3532.315188905747,
+    4696.575550092746
+  ],
+  "remaining_budget_seconds": 12959.563460498,
+  "worker_setup": [
+    {
+      "dataset_sha256": "21ebff4c768bafd9141c4ed1003b216a9dbe1e88d5d74fd65510bdae6a8457bb",
+      "dual": {
+        "export_seconds": 1.2059602350000205,
+        "initialization_seconds": 0.0023069169999985206,
+        "write_seconds": 12.530810575999965
+      },
+      "gpu_uuid": "GPU-27eb60e5-c635-0b49-b977-d81669dfb337",
+      "model_fingerprint": "08820287a91c2bc10f1fafe8b149dbf027ae51768530027c711dc240f7d53771",
+      "model_load_seconds": 84.75086950100001,
+      "phase": "a",
+      "runtime": {
+        "capability": [
+          7,
+          5
+        ],
+        "commit": "d222faf7d75a30f99ac39ea41950f03a36016ec4",
+        "cuda": "13.0",
+        "gpu": "Tesla T4",
+        "packages": {
+          "flash-linear-attention": "0.2.2",
+          "minicells-native-sdk": "0.1.0",
+          "torch": "2.11.0+cu130",
+          "transformers": "4.51.3",
+          "triton": "3.6.0"
+        },
+        "python": "3.13.16"
+      },
+      "single": {
+        "export_seconds": 0.5974017500000173,
+        "initialization_seconds": 0.001084027999979753,
+        "write_seconds": 78.93114298500001
+      },
+      "source_commit": "d222faf7d75a30f99ac39ea41950f03a36016ec4",
+      "tokenizer_fingerprint": "90e3e115a745594abd2167554dcf472ea00d4852465c03b5482309d9036f4c49",
+      "worker": 0
+    },
+    {
+      "dataset_sha256": "21ebff4c768bafd9141c4ed1003b216a9dbe1e88d5d74fd65510bdae6a8457bb",
+      "dual": {},
+      "gpu_uuid": "GPU-27eb60e5-c635-0b49-b977-d81669dfb337",
+      "model_fingerprint": "08820287a91c2bc10f1fafe8b149dbf027ae51768530027c711dc240f7d53771",
+      "model_load_seconds": 21.238372591999905,
+      "phase": "b",
+      "runtime": {
+        "capability": [
+          7,
+          5
+        ],
+        "commit": "d222faf7d75a30f99ac39ea41950f03a36016ec4",
+        "cuda": "13.0",
+        "gpu": "Tesla T4",
+        "packages": {
+          "flash-linear-attention": "0.2.2",
+          "minicells-native-sdk": "0.1.0",
+          "torch": "2.11.0+cu130",
+          "transformers": "4.51.3",
+          "triton": "3.6.0"
+        },
+        "python": "3.13.16"
+      },
+      "single": {
+        "import_seconds": 1.318195292999917
+      },
+      "source_commit": "d222faf7d75a30f99ac39ea41950f03a36016ec4",
+      "tokenizer_fingerprint": "90e3e115a745594abd2167554dcf472ea00d4852465c03b5482309d9036f4c49",
+      "worker": 0
+    }
+  ]
+}
