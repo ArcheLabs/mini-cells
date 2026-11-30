@@ -1,0 +1,77 @@
+{
+  "capability": "7.5",
+  "config_sha256": "b99c19cdd75493abb6dfe0d5e991ebaac8d5af963b75c0ea2f73a6f496204341",
+  "dataset_generator_sha256": "214f49e9787bb277ef3853ff87fee9057c166bd62d99af32e2d74274ddc73578",
+  "diagnosis": "Completed historical regression, original single-Cell holdout subset, and independent answering holdout.",
+  "driver_version": "580.178.04",
+  "elapsed_seconds": 3569.472973213,
+  "engineering_status": "PASS",
+  "execution_bundle_members": {
+    "dataset_generator_sha256": "214f49e9787bb277ef3853ff87fee9057c166bd62d99af32e2d74274ddc73578",
+    "experiment_script_sha256": "be7c90ae487e5748d35c36661618f720f4c4bed980c0c1cc9d20b200b32d80ad",
+    "git_tree": "7015630b53c2bae1730c687e0ecb1810192f09f3",
+    "launcher_sha256": "2afcab5cef1de4b2a8e79c6e455678db2290143925874a74d71b32e4d108dd4a",
+    "protocol_sha256": "273ca617c939fa7ab369016ae696ed9850b5e3c0112d03093647504496816d09",
+    "source_commit": "ba3a667ea283098875fafbe9950ef715b68f66aa",
+    "wheel_sha256": "63bdfb34596902e0bc5d586f71427308aa2f6a1267ecd25aa56f9ed72b0adb55"
+  },
+  "execution_bundle_sha256": "5a3f430b43e8e97cf62086262a9feedc522508c253dacce12a858d9cefc42933",
+  "experiment": "MINICELLS-NATURAL-ANSWER-GENERALIZATION-002",
+  "experiment_script_sha256": "be7c90ae487e5748d35c36661618f720f4c4bed980c0c1cc9d20b200b32d80ad",
+  "fixture_hashes": {
+    "datasets": {
+      "historical_regression": "e5beb4ebfcf2f1c1c4a294de742e7218b2a27554adfcf0fa2ad6de5ab3ee9ad6",
+      "original_holdout_single": "c63b268cc0c8ce6e064dcf3b43d7911eb499e84bad326f301e60f4ed0dfc62b1",
+      "unseen_holdout": "1f466783bd8cd6058a008ebee84877f95bd20f1997da8e13c3dc357d46ca85da"
+    },
+    "historical_artifact_commit": "896fbf5073a042a9f7cb04ccf0c1db46a1c42156",
+    "historical_manifest_sha256": "89eb44124a121bb7610ecb5c59f5a7e3c62223c12d8f5dc32f38101038d2abcf",
+    "independent_confirmation_sha256": "1f466783bd8cd6058a008ebee84877f95bd20f1997da8e13c3dc357d46ca85da",
+    "original_holdout_scope": "Exact regeneration from the frozen NNM001 generator. Only its single-Cell items are evaluated.",
+    "original_nnm001_complete_fixture_sha256": "4dee646860940953932fe06f31ab1186b4047df45da32f44909e7f91d2de0a24"
+  },
+  "format": "minicells.natural-answer-generalization-002.v1",
+  "gates": {
+    "correct_memory_answering": false,
+    "product_default_answering": false
+  },
+  "git_tree": "7015630b53c2bae1730c687e0ecb1810192f09f3",
+  "gpu_model": "Tesla T4",
+  "gpu_uuid": "GPU-e72e7004-b836-640b-037e-5cec3010fd79",
+  "launcher_sha256": "2afcab5cef1de4b2a8e79c6e455678db2290143925874a74d71b32e4d108dd4a",
+  "model_fingerprint": "08820287a91c2bc10f1fafe8b149dbf027ae51768530027c711dc240f7d53771",
+  "primary_interval": {
+    "current_minus_no_memory": {
+      "ci95": [
+        0,
+        0
+      ],
+      "delta": 0
+    },
+    "oracle_minus_no_memory": {
+      "ci95": [
+        0,
+        0
+      ],
+      "delta": 0
+    }
+  },
+  "protocol_sha256": "273ca617c939fa7ab369016ae696ed9850b5e3c0112d03093647504496816d09",
+  "publication_branch": "kaggle/minicells-natural-answer-generalization-002-dee02dcb3a84",
+  "scientific_status": "INDEPENDENT_HOLDOUT_EVALUATED",
+  "script_version_id": "376004096",
+  "source_commit": "ba3a667ea283098875fafbe9950ef715b68f66aa",
+  "source_comparison": {
+    "comparison_scope": "single Cell only; historical multi-Cell automatic routing is out of scope",
+    "current_sdk_tree": "b5dac9a4ab30645150bba56e4ad882349b4c089c",
+    "current_source": "ba3a667ea283098875fafbe9950ef715b68f66aa",
+    "previous_path": "NNM001 actual explicit Oracle single read",
+    "previous_sdk_tree": "b5dac9a4ab30645150bba56e4ad882349b4c089c",
+    "previous_source": "d884f0dcfffcc8cf631a3b0d26ddd94bc9301dcb",
+    "same_sdk_bytes": true
+  },
+  "status": "LIMITATIONS_OBSERVED",
+  "tokenizer_fingerprint": "90e3e115a745594abd2167554dcf472ea00d4852465c03b5482309d9036f4c49",
+  "version_origin": "explicit_saved_notebook_metadata",
+  "wheel_sha256": "63bdfb34596902e0bc5d586f71427308aa2f6a1267ecd25aa56f9ed72b0adb55"
+}

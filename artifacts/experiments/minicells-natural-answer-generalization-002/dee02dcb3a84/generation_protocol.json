@@ -1,0 +1,15 @@
+{
+  "prompt": "Question: {question}\nAnswer:",
+  "max_new_tokens": 12,
+  "temperature": 0,
+  "writes": {
+    "chunk_size": 32,
+    "document_writes_per_case": 1
+  },
+  "bootstrap_seed": 1340923,
+  "bootstrap_repeats": 2000,
+  "native_model_frozen": true,
+  "primary": "complete_and_stopped",
+  "current_default_selector_status": "selector_uncalibrated",
+  "candidate_length_normalization": "total and mean token values, both diagnostic"
+}
