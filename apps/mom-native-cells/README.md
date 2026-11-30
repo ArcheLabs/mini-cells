@@ -1,118 +1,65 @@
-# MiniCells MoM-Native Cells
+# MiniCells Native MoM Python SDK
 
-Local product MVP. One frozen MoM model serves every Cell. The persistent
-state is the FP32 native recurrent matrices for the 24 layers and five banks.
-A bank that never received tokens is represented by its native absent state.
-A new document or query starts a stream at offset zero with empty short
-convolution caches. Within a document the native cache persists across
-chunks. The Web writer checkpoints complete stream state after each chunk. Resubmit
-the same text and chunk size against the same revision to resume.
+The Multi-Cell Developer MVP uses the pinned MoM 1.3B backbone on one visible Tesla T4. Each Cell owns its own Full-State snapshot. The model parameters remain frozen and shared. Python 3.11+ and CUDA PyTorch are required.
 
-## Run
-
-Use Python 3.11+, a CUDA-enabled PyTorch and Triton build, Transformers 4.51.3,
-FLA 0.2.2, Safetensors, FastAPI with Pydantic 2 and Uvicorn. Checkout OpenSparseLLMs/MoM
-at `125038087b71b635c171cec857bd0f21d10955b6`. Download the snapshots named by the
-immutable revisions in backend.py with Hugging Face Hub. Include model config,
-Safetensors weights, and the matching tokenizer assets. The local loader checks
-revision directories, exact architecture, weight loading and vocabulary.
-The manifest records file hashes and runtime dependency versions.
-
-After installing CUDA PyTorch and Triton, install the application dependencies
-with `python -m pip install -r requirements.txt`. From this directory run:
-
-```sh
-python server.py /path/to/mom /path/to/model-snapshot /path/to/tokenizer-snapshot /path/to/cells
+```bash
+python -m pip wheel --no-deps ./apps/mom-native-cells -w dist
+python -m pip install dist/minicells_native_sdk-0.1.0-py3-none-any.whl
+python apps/mom-native-cells/examples/multicell.py ./demo-state
 ```
 
-Open http://127.0.0.1:8000. BF16 is the default. Use `--dtype float16` explicitly
-on a T4 for inputs of up to 64 tokens per forward. The pinned Chunk kernel
-casts to BF16, so long chunks require a GPU with native BF16. Keep one server process per Cell storage directory. API schema is
-available under /docs while the server is running.
+The example writes three Cells, queries their states independently and together, exports a collection, and launches a fresh Python process to import and query it again. It prints the model output and which Cells were used so you can inspect generation directly.
 
-## Execution and Cell format
+```python
+from minicells_native import MiniCells
 
-The upstream layer normalizes the shared input, invokes native MoM attention,
-then applies the shared decoder residual and MLP. The multi-Cell adapter
-intercepts only the attention call. Each Cell has its own transient cache,
-and the adapter weights native projected attention outputs in FP32 before
-returning the fused contribution to the unmodified decoder. No Cell and
-single Cell inference use the native forward directly.
+with MiniCells.load(storage="./minicells_data", selection_top_k=2) as runtime:
+    people = runtime.create_cell("people")
+    project = runtime.create_cell("project")
+    people = runtime.write(people.id, "Alice is a software engineer. Alice uses Python.")
+    project = runtime.write(project.id, "The Alder project is implemented in Rust.")
+    runtime.write(project.id, "Alder provides distributed computation.",
+                  expected_revision=project.revision)
 
-Each exported ZIP stores manifest.json and recurrent_states.safetensors.
-The manifest pins the model and tokenizer, records the Cell ID and revision
-lineage, and checksums the tensor payload. Import validates compatibility,
-shape, dtype, and finite values. Writes stage a new state in memory and
-publish the completed bundle atomically. Queries read disposable copies.
-The progress endpoint supports polling and cancellation between chunks.
+    result = runtime.query("What does Alice do and what language does Alder use?",
+                           cell_ids=[people.id, project.id], max_new_tokens=32)
+    print(result.response, result.selected_cells, result.diagnostics["fusion_weights"])
 
-## Acceptance
+    auto = runtime.query("What language is Alder implemented in?", max_new_tokens=32)
+    print(auto.cell_scores, auto.fallback_reason)
 
-```sh
-python -m pip install httpx
-python -m unittest -v test_runtime
-python acceptance.py /path/to/mom /path/to/model-snapshot /path/to/tokenizer-snapshot /path/to/new-evidence
+    baseline = runtime.query("What is the capital of France?", cell_ids=[], max_new_tokens=32)
+    runtime.export_bundle("example.bundle")
 ```
 
-The real-model acceptance saves answers for no Cell, A, B and A+B,
-tests native versus one-branch fusion, and imports then appends knowledge
-in another process. Review the saved answer text for actual knowledge
-recall. GPU acceptance and browser walkthrough remain pending. The local
-unit tests exercise fusion placement on a synthetic branch, lineage and
-the portable bundle envelope. Mid-document CUDA resume, full metrics, and
-retention across knowledge replacement still require additional work.
+## Selection and fusion
 
-## Recall Diagnostic v1
+- Omit `cell_ids` for joint Read All. Each Cell keeps its own temporary state while all Cells share the fused hidden stream. The default rank is the negative Routed Relative Residual over actual native Top-2 inputs. Unwritten Cells are scored but ineligible for selection.
+- Provide a development-fitted calibration artifact with `MiniCells.load(calibration=...)` or `configure_selector(...)`. The artifact binds to the model, query profile and `selection_top_k`. The policy fits abstention on the best score and separately fits how far below the best score another Cell can rank and still be included. It fits both on development queries. Older Shared Read Output Norm artifacts are incompatible and produce backbone-only fallback.
+- Without compatible calibration, automatic queries still report all scores and generate with the backbone only. A calibrated query can separately return `no_match`. `cell_ids=[]` always requests backbone-only generation.
+- Pass explicit IDs to bypass selection. By default selected Cells contribute equally. Optional `weights=[...]` supplies one nonnegative weight per explicit ID. The runtime normalizes weights and uses a canonical execution order. The runtime mixes each Cell's routed and shared outputs before the layer's single output normalization and projection.
+- Joint scoring uses every Cell. Generation reruns the same hierarchical reader with the selected subset. Both passes use separate caches restored from the same pinned revisions. Both start with fresh convolution history and cursor. The generated tokens advance only the temporary query caches.
+- `diagnostic_residual=True` on a Read All query adds the Shared Read Output Norm comparison. Routed Relative Residual already drives the default ranking.
 
-The initial T4 engineering run produced incorrect free-form answers.
-See [the original run](https://github.com/ArcheLabs/mini-cells/tree/kaggle/mom-native-cells-fd68aeab620d/artifacts/experiments/mom-native-cells-fd68aeab620d).
+## Candidate probability
 
-Run `kaggle_recall.py` as a Python Script on one T4 with Internet and
-GITHUB_TOKEN. The runner scores the original two facts in Cloze and QA
-formats, with separate founder, prize-year and joint questions. Each cell
-is written once per run. Full-cache and recurrent-only states come from
-that exact write. The joint full-cache arm fuses the two live streams
-layer by layer. A/B-only controls use the recurrent-only path.
-Candidate scores use separately cloned or freshly initialized caches.
-Reports include total and mean token log probability, ranks, ties and
-margins. Public facts may also be present in the pretrained model.
+```python
+scores = runtime.score_candidates(
+    "What language is Alder implemented in?", ["Rust", "Java"], cell_ids=[project.id]
+)
+print(scores.candidate_logp, scores.candidate_token_logp)
+```
 
-For a follow-up, pass `--ablation` to recall_diagnostic.py to isolate
-convolution reset and position reset. The default remote run covers the
-three core arms and fresh-process import. It does not rerun free generation.
+Use `cell_ids=[]` for a no-memory probability baseline. Candidate scoring teacher-forces each answer into a fresh cache and returns sum and per-token log probabilities. Compare candidates of similar token length when using summed scores. Keep free-generation Exact Match as a separate metric.
 
-## MoM Compositional Recall v2
+## Lifecycle and telemetry
 
-Run `kaggle_compositional_recall.py` as a Kaggle **Python Script** with a T4 or
-other CUDA GPU, Internet access, and the existing `GITHUB_TOKEN` secret. One
-launch runs the CPU checks, verifies the pinned dependencies, executes the
-paired diagnostic and returns results to a verified GitHub artifact branch.
+Use `list_cells`, `get_cell`, `fork_cell` (or `clone_cell`), and `delete_cell`. A fork gets a new ID and retains its parent ID. `export_cell` and `import_cell` preserve IDs, revision and validated state. `export_bundle` and `import_bundle` atomically transfer a collection into an empty or non-conflicting registry. Weights are loaded once by `MiniCells.load`.
 
-The development fixture contains 16 disjoint two-hop groups across four seeds,
-with both projects queried per group. A stores project-to-relay mappings. B
-stores relay-to-code mappings. Both swaps change values while preserving fact
-order and the candidate set. All four combinations are scored before and
-after a fresh process imports the individually exported recurrent states.
-No Cell and each single-Cell variant are scored once per query and evaluated
-against the same counterfactual gold assignments. Each answer starts with
-new query caches and dual-Cell inference uses the existing equal-weight fusion.
+`write` continues the committed recurrent state. Every new document starts with fresh convolution history and cursor. An interrupted write can resume from a checkpoint for the same document and revision. The finished revision is atomically committed. `expected_revision` rejects stale callers. A registry is exclusive to one process. Threaded callers are supported through serialized operations because the native adapter scopes forward hooks around the shared model.
 
-The primary metric is total teacher-forced answer log probability. Both
-candidates have exactly the same token count within each query. Ties are
-counted separately and do not earn Top-1 credit. A complete factorial result
-for a query requires a positive gold margin in all four combinations. A
-complete group requires both queries to pass this check. The report includes
-individual margins, per-token scores, both process results, state checksums
-and per-seed counts. Bundles are temporary experimental inputs.
+`QueryResult` exposes response, selected IDs, all measured scores, revisions, fallback reason, normalized weights, scoring/selection/fusion/generation latency, and peak CUDA allocation. Fusion time covers the selected Cells' native per-layer attention reads and output mixing. The result from `write` records a document hash, token count, revisions and elapsed time. The SDK does not log raw content.
 
-This run is development-only. Diagnostic completion indicates that all arms
-were scored. The factorial and single-Cell controls determine the strength of
-the compositional recall evidence.
+The historical `open_preview` and `open` interfaces keep their original selection and state semantics. The MVP uses `load`. See the [architecture and acceptance audit](MVP-AUDIT.md) for the validation scope.
 
-## Python SDK
-
-Install the `mom` extra and use `from minicells import MiniCells`. The Web Demo
-shares this runtime. The query endpoint defaults to automatic selection.
-The `/api/query` legacy weighted request remains available for manual
-comparisons. See [installation](../../docs/python-sdk/installation.md) and
-[the Python API](../../docs/python-sdk/python-api.md).
+The [local Web demo and its historical diagnostics](WEB-DEMO.md) are documented separately.

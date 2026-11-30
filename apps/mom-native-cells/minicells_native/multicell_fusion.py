@@ -9,6 +9,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from .generation import generate
+from .recurrent import EXECUTION_LOCK, convolution_history, no_padding_transitions, skip_padding
 
 
 MODES = ("single_cell", "legacy_equal", "hierarchical_equal", "hierarchical_gate",
@@ -21,6 +22,7 @@ class FusionConfig:
     mode: str = "legacy_equal"
     router_prior: float = 0.0
     null_candidate: bool = False
+    cell_weights: tuple[float, ...] | None = None
 
     def __post_init__(self):
         if self.mode not in MODES:
@@ -29,6 +31,12 @@ class FusionConfig:
             raise ValueError("Router prior must be finite and nonnegative")
         if self.router_prior and self.mode != "global_all4_gate":
             raise ValueError("Router prior is supported in All-4")
+        if self.cell_weights is not None and (
+            self.mode != "hierarchical_equal" or not self.cell_weights
+            or any(not math.isfinite(w) or w < 0 for w in self.cell_weights)
+            or not math.isclose(math.fsum(self.cell_weights), 1.0)
+        ):
+            raise ValueError("Explicit weights must be normalized hierarchical weights")
         if self.null_candidate and self.mode not in LEARNED:
             raise ValueError("Null requires a learned fusion mode")
 
@@ -86,7 +94,12 @@ def fuse(hidden, reads, config, gate=None, removed_unit=None):
     if config.mode in LEARNED:
         alpha = weights(gate, hidden, cell_values.flatten(-2), config)
     else:
-        alpha = torch.full_like(cell_values[..., 0, 0], 1 / len(reads))
+        if config.cell_weights is None:
+            alpha = torch.full_like(cell_values[..., 0, 0], 1 / len(reads))
+        else:
+            if len(config.cell_weights) != len(reads):
+                raise ValueError("One weight is required per Cell")
+            alpha = cell_values.new_tensor(config.cell_weights).expand_as(cell_values[..., 0, 0])
     cell = alpha[..., :len(reads)]
     beta = None
     if config.mode.startswith("hierarchical"):
@@ -186,13 +199,22 @@ def pack_projections(attn, packed):
     return q, k, v, beta.sigmoid(), -attn.A_log.float().exp() * F.softplus(a.float() + attn.dt_bias)
 
 
-def recurrence(attn, ops, projected, conv, states, use_cache, active, observer=None):
+def recurrence(attn, ops, projected, conv, states, use_cache, active, observer=None, *,
+               profile=None, valid=None):
     q, k, v, beta, g = projected
     banks, batch, length, _ = q.shape
     convolved = []
     for layer, value, history in zip((attn.q_conv1d, attn.k_conv1d, attn.v_conv1d),
                                      (q, k, v), conv, strict=True):
-        value, updated = layer(x=value.flatten(0, 1), cache=history, output_final_state=use_cache)
+        value = value.flatten(0, 1)
+        if profile is None:
+            value, updated = layer(x=value, cache=history, output_final_state=use_cache)
+        elif valid is None:
+            value, updated = convolution_history(type(layer).forward)(
+                layer, value, cache=history, output_final_state=use_cache)
+        else:
+            value, updated = skip_padding(convolution_history(type(layer).forward), layer, value, valid,
+                                          cache=history, output_final_state=use_cache)
         convolved.append((value.reshape(banks, batch, length, attn.num_heads, -1), updated))
     (q, q_conv), (k, k_conv), (v, v_conv) = convolved
     q, k = ops.l2_norm(q), ops.l2_norm(k)
@@ -203,11 +225,12 @@ def recurrence(attn, ops, projected, conv, states, use_cache, active, observer=N
             outputs.append(torch.zeros_like(v[bank]))
             continue
         kernel = ops.fused_recurrent_gated_delta_rule
-        probe = observer.before(bank, q[bank], k[bank], v[bank], g[bank], beta[bank], state) if observer else None
-        result, final = kernel(
-            q=q[bank], k=k[bank], v=v[bank], g=g[bank], beta=beta[bank], initial_state=state,
-            output_final_state=use_cache, cu_seqlens=None, head_first=False,
-        )
+        args = dict(q=q[bank], k=k[bank], v=v[bank], g=g[bank], beta=beta[bank])
+        if valid is not None:
+            args = no_padding_transitions(args, valid[bank])
+        probe = observer.before(bank, args["q"], args["k"], args["v"], args["g"], args["beta"], state) if observer else None
+        result, final = kernel(**args, initial_state=state, output_final_state=use_cache,
+                               cu_seqlens=None, head_first=False)
         if observer:
             observer.after(bank, probe, result, final, v[bank], beta[bank], g[bank])
         outputs.append(result)
@@ -215,7 +238,7 @@ def recurrence(attn, ops, projected, conv, states, use_cache, active, observer=N
     return torch.stack(outputs), (q_conv, k_conv, v_conv)
 
 
-def read_layer(attn, ops, hidden, caches, config, gate, diagnostics):
+def read_layer(attn, ops, hidden, caches, config, gate, diagnostics, *, profile=None):
     batch, length, _ = hidden.shape
     if batch != 1 or not 1 <= length <= 64:
         raise ValueError("Experimental fusion expects one unpadded segment of up to 64 tokens")
@@ -224,14 +247,18 @@ def read_layer(attn, ops, hidden, caches, config, gate, diagnostics):
     top, selected = probs.topk(attn.topk, dim=-1)
     top = (top / top.sum(dim=-1, keepdim=True)).to(hidden)
     all4 = config.mode == "global_all4_gate"
+    packing = None
     if all4:
         packed = hidden.unsqueeze(0).expand(attn.num_memories, -1, -1, -1)
         active = [True] * attn.num_memories
     else:
         mask = torch.zeros_like(probs, dtype=torch.int).scatter(-1, selected, 1)
         active = mask.bool().any(dim=(0, 1)).tolist()
-        packed, indices, order, max_len, valid = ops.transform(
+        transform = profile.transform if profile is not None else ops.transform
+        packed, indices, order, max_len, valid = transform(
             hidden, mask, attn.num_memories, selected, attn.capacity)
+        if profile is not None:
+            packing = F.pad(valid, (packed.shape[2] - valid.shape[1], 0), value=False)
         selectors = torch.eye(attn.topk, dtype=hidden.dtype, device=hidden.device)
     projected = pack_projections(attn, packed)
     shared = (attn.q_proj(hidden).unsqueeze(0), attn.shared_k(hidden).unsqueeze(0),
@@ -256,11 +283,13 @@ def read_layer(attn, ops, hidden, caches, config, gate, diagnostics):
             routed_states = banks[:-1]
             routed, routed_conv = recurrence(attn, ops, projected, [c[0] for c in conv],
                                              routed_states, use_cache=True, active=active,
-                                             observer=residual.for_cell(slot) if residual else None)
+                                             observer=residual.for_cell(slot) if residual else None,
+                                             profile=profile, valid=packing)
             shared_banks = banks[-1:]
             shared_read, shared_conv = recurrence(attn, ops, shared, [c[1] for c in conv],
                                                   shared_banks, use_cache=True, active=(True,),
-                                                  observer=residual.for_cell(slot, shared=True) if residual else None)
+                                                  observer=residual.for_cell(slot, shared=True) if residual else None,
+                                                  profile=profile)
             cache.update(recurrent_state=[*routed_states, *shared_banks],
                          conv_state=tuple([a, b] for a, b in zip(routed_conv, shared_conv, strict=True)),
                          layer_idx=attn.layer_idx, offset=packed.shape[2])
@@ -272,7 +301,9 @@ def read_layer(attn, ops, hidden, caches, config, gate, diagnostics):
                                     selector.expand(batch, length, attn.topk), valid)
                     for selector in selectors
                 ], dim=2)
-            if (shared_norm := getattr(diagnostics, "shared_norm", None)) is not None:
+            if (shared_norm := getattr(diagnostics, "shared_norm_by_cell", None)) is not None:
+                shared_norm(slot, shared_read[0])
+            elif (shared_norm := getattr(diagnostics, "shared_norm", None)) is not None:
                 shared_norm(shared_read[0])
             reads.append(CellReadResult(outputs, probs, selected, top, shared_read[0]))
     with timing("fusion_seconds", hidden.device):
@@ -311,7 +342,7 @@ class FusionReader:
         self.backbone = backbone
 
     @torch.inference_mode()
-    def step(self, tokens, caches, config, gate=None, diagnostics=None):
+    def step(self, tokens, caches, config, gate=None, diagnostics=None, *, preview=False):
         if not caches or config.mode in ("single_cell", "legacy_equal"):
             if config.mode == "single_cell" and len(caches) > 1:
                 raise ValueError("single_cell requires at most one Cell")
@@ -322,15 +353,23 @@ class FusionReader:
         from mom.layers import mom_gated_deltanet as ops
 
         model = self.backbone.model.model
+        profile = self.backbone._recurrent_execution if preview else None
+        if preview and (profile is None or config.mode != "hierarchical_equal"):
+            raise ValueError("MVP joint reads require the pinned recurrent profile and hierarchical fusion")
 
         def forward(attn, hidden_states, attention_mask=None, past_key_values=None,
                     use_cache=True, output_attentions=False, **kwargs):
             if attention_mask is not None or not use_cache or output_attentions:
                 raise ValueError("Experimental fusion requires unpadded cached inference")
-            val, router = read_layer(attn, ops, hidden_states, caches, config, gate, diagnostics)
+            context = getattr(diagnostics, "layer_context", None)
+            if context is not None:
+                hidden_states = context(attn.layer_idx, hidden_states)
+            val, router = read_layer(attn, ops, hidden_states, caches, config, gate, diagnostics, profile=profile)
             return val, None, past_key_values, router
 
-        with ExitStack() as stack:
+        with EXECUTION_LOCK, ExitStack() as stack:
+            if profile is not None:
+                stack.enter_context(profile.joint_scope())
             for block in model.layers:
                 attn = block.attn
                 stack.enter_context(temporary_forward(attn, forward))
