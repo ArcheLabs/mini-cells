@@ -2,10 +2,14 @@
 from collections import Counter
 import json
 import sys
+from hashlib import sha256
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import MagicMock, patch
+
+from zipfile import ZipFile
 
 import torch
 
@@ -206,12 +210,53 @@ class NAG003Test(unittest.TestCase):
         for args, cwd, _ in dispatched:
             self.assertEqual(Path(args[2]), cwd / launch.ROOT / launch.MODULE)
 
+    def test_publication_rows_survive_repository_ignore_rule(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            (root / ".gitignore").write_text("results/\n")
+            for logical in launch.ROWS:
+                remote = root / "artifacts" / "shard" / launch.published_name(logical)
+                remote.parent.mkdir(parents=True, exist_ok=True)
+                remote.write_text("{}\n")
+                ignored = root / "artifacts" / "shard" / logical
+                ignored.parent.mkdir(parents=True, exist_ok=True)
+                ignored.write_text("{}\n")
+            subprocess.run(["git", "add", "--", "artifacts"], cwd=root, check=True)
+            staged = subprocess.check_output(["git", "ls-files"], cwd=root, text=True).splitlines()
+        self.assertCountEqual(staged, ["artifacts/shard/" + launch.published_name(r) for r in launch.ROWS])
+
+    def test_recover_original_zip_validates_all_evidence(self):
+        source = "a" * 40
+        decision = json.dumps({"status": "SHARD_COMPLETE", "shard": 0, "source_commit": source}).encode()
+        files = dict.fromkeys(launch.EVIDENCE, b"raw fixture")
+        files.update({"decision.json": decision, "result.json": decision})
+        manifest = json.dumps({"source_commit": source, "publication_branch": "kaggle/" + launch.INCOMPLETE_LABEL,
+                                "artifacts_sha256": {k: sha256(v).hexdigest() for k, v in files.items()}}).encode()
+        with TemporaryDirectory() as tmp, patch.object(launch, "ORIGINAL_MANIFEST_SHA", sha256(manifest).hexdigest()):
+            root = Path(tmp)
+            archive = root / "test.zip"
+            prefix = launch.INCOMPLETE_LABEL + "/"
+            for corrupt in (False, True):
+                with ZipFile(archive, "w") as saved:
+                    saved.writestr(prefix + "manifest.json", manifest)
+                    for name, raw in files.items():
+                        saved.writestr(prefix + name, b"changed" if corrupt and name == launch.ROWS[2] else raw)
+                if corrupt:
+                    with self.assertRaisesRegex(RuntimeError, "Saved shard evidence differs"):
+                        launch.unpack_original(archive, root / "corrupt", source)
+                else:
+                    recovered = launch.unpack_original(archive, root / "saved", source)
+                    self.assertEqual(recovered["shard"], 0)
+                    self.assertEqual((root / "saved" / launch.ROWS[2]).read_bytes(), files[launch.ROWS[2]])
+
     def test_published_shard_discovery_rejects_duplicates_and_failed_attempts(self):
         stem = "minicells-natural-answer-generalization-003-example"
         prefix = "refs/heads/kaggle/" + stem + "-"
         ok = f"sha\t{prefix}s0-0123456789ab\n"
         failed = f"sha\t{prefix}s1-0123456789ab-failed\n"
-        with patch.object(launch, "git_output", return_value=failed + ok):
+        incomplete = f"sha\trefs/heads/kaggle/{launch.INCOMPLETE_LABEL}\n"
+        with patch.object(launch, "git_output", return_value=failed + incomplete + ok):
             shards, final = launch.completed_refs(None, stem)
         self.assertEqual(list(shards), [0])
         self.assertIsNone(final)

@@ -14,6 +14,8 @@ import time
 from uuid import uuid4
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from kaggle_native_natural_memory_versioned_recovery import download_token
+
 from kaggle_natural_answer_generalization import (
     APP, ROOT, checked_source, digest, git_output, run, run_and_log, t4_properties, write,
 )
@@ -24,6 +26,10 @@ MODULE = "natural_answer_generalization_003.py"
 HISTORY = "8e9d54663be2a0ce7793677accf17971ee38ddec"
 SHARDS = 8
 SESSION_SECONDS = 8 * 3600
+RECOVERY_REF = "bingjiangli/minicells/462"
+INCOMPLETE_LABEL = NAME + "-b123e8d0e903-s0-d040a7132f6b"
+ORIGINAL_MANIFEST_SHA = "edb125fe4c329f082adf484e7f6fca39e8f7cca9cc43925a72825b007de69602"
+
 SPLITS = ("historical_replay", "independent_holdout")
 ROWS = (*[f"results/{s}_rows.jsonl" for s in SPLITS], "results/restart_probe_rows.jsonl")
 FIXTURES = ("dataset_manifest.json", "generation_protocol.json",
@@ -39,6 +45,8 @@ def completed_refs(repo, stem):
     final = None
     for line in output.splitlines():
         sha, ref = line.split("\t")
+        if ref == f"refs/heads/kaggle/{INCOMPLETE_LABEL}":
+            continue
         name = ref.removeprefix(f"refs/heads/kaggle/{stem}-")
         match = re.fullmatch(r"(s[0-7]|final)-([0-9a-f]{12})", name)
         if match is None:
@@ -55,7 +63,12 @@ def completed_refs(repo, stem):
     return completed, final
 
 
-def publish(repo, out, label, identity):
+def published_name(name):
+    # The repository ignores results/ at any depth, including under artifacts.
+    return "rows/" + name.removeprefix("results/") if name.startswith("results/") else name
+
+
+def publish(repo, out, label, identity, *, recovered_manifest=None):
     from scripts.research.publish_experiment_results import ExperimentSpec, prepare_artifacts, push_results
     from kaggle_natural_answer_generalization import verified_publication
 
@@ -64,18 +77,24 @@ def publish(repo, out, label, identity):
     branch = f"kaggle/{label}"
     files = [name for name in FILES if name != "manifest.json" and (out / name).is_file()]
     hashes = {name: digest(out / name) for name in files}
-    write(out / "manifest.json", dict(artifacts_sha256=hashes, source_commit=identity["source_commit"],
-                                      script_version_id=identity["script_version_id"], publication_branch=branch))
+    layout = {name: published_name(name) for name in files}
+    manifest = dict(artifacts_sha256=hashes, publication_files=layout,
+                    source_commit=identity["source_commit"], script_version_id=identity["script_version_id"],
+                    publication_branch=branch)
+    if recovered_manifest is not None:
+        manifest["recovered_from_manifest_sha256"] = recovered_manifest
+        manifest["recovered_from_kaggle_ref"] = RECOVERY_REF
+    write(out / "manifest.json", manifest)
     with ZipFile(out / "publication-recovery.zip", "w", compression=ZIP_DEFLATED) as zipfile:
         for name in [*files, "manifest.json"]:
             zipfile.write(out / name, f"{label}/{name}")
     run("git", "checkout", "--detach", identity["source_commit"], cwd=repo, timeout=180)
     run("git", "sparse-checkout", "add", artifact, cwd=repo, timeout=180)
     for name in [*files, "manifest.json"]:
-        dest = repo / relative / name
+        dest = repo / relative / published_name(name)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(out / name, dest)
-    spec = ExperimentSpec(relative, artifact, tuple([*files, "manifest.json"]), branch, FORMAT)
+    spec = ExperimentSpec(relative, artifact, tuple([*layout.values(), "manifest.json"]), branch, FORMAT)
     bundle = prepare_artifacts(repo, label, spec, identity["script_version_id"])
     try:
         try:
@@ -83,13 +102,79 @@ def publish(repo, out, label, identity):
         except (OSError, RuntimeError, subprocess.SubprocessError):
             push_results(repo, bundle, label, branch, "GITHUB_TOKEN", "origin/main")
         commit = git_output(repo, "rev-parse", "HEAD").strip()
-        verified_publication(repo, branch, commit, artifact, hashes, digest(out / "manifest.json"))
+        verified_publication(repo, branch, commit, artifact,
+                             {layout[name]: value for name, value in hashes.items()}, digest(out / "manifest.json"))
     finally:
         run("git", "checkout", "--detach", identity["source_commit"], cwd=repo, timeout=180)
     receipt = dict(branch=branch, commit=commit, verified_files=len(hashes) + 1,
                    manifest_sha256=digest(out / "manifest.json"))
     write(out / "publication_receipt.json", receipt)
     print("NAG003_PUBLISHED", json.dumps(receipt), flush=True)
+
+
+def unpack_original(path, out, source):
+    with ZipFile(path) as archive:
+        base = INCOMPLETE_LABEL + "/"
+        manifest_raw = archive.read(base + "manifest.json")
+        if sha256(manifest_raw).hexdigest() != ORIGINAL_MANIFEST_SHA:
+            raise RuntimeError("Saved Version 462 manifest differs from the published receipt")
+        manifest = json.loads(manifest_raw)
+        if (manifest["source_commit"] != source
+                or manifest["publication_branch"] != "kaggle/" + INCOMPLETE_LABEL):
+            raise RuntimeError("Saved Output belongs to a different frozen run")
+        hashes = manifest["artifacts_sha256"]
+        if not set((*EVIDENCE, "decision.json", "result.json")).issubset(hashes) or not set(hashes) <= set(FILES):
+            raise RuntimeError("Saved shard archive has an invalid evidence allowlist")
+        contents = {}
+        for name, expected in hashes.items():
+            info = archive.getinfo(base + name)
+            if info.file_size > 16 * 1024 * 1024:
+                raise RuntimeError(f"Oversized saved shard evidence: {name}")
+            content = archive.read(info)
+            if sha256(content).hexdigest() != expected:
+                raise RuntimeError(f"Saved shard evidence differs for {name}")
+            contents[name] = content
+    decision = json.loads(contents["decision.json"])
+    if (decision["status"] != "SHARD_COMPLETE" or decision["shard"] != 0
+            or decision["source_commit"] != source or contents["result.json"] != contents["decision.json"]):
+        raise RuntimeError("Saved Output does not contain the completed shard 0")
+    out.mkdir()
+    for name, raw in contents.items():
+        path = out / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+    return decision
+
+
+def download_original(root):
+    package = root / "kaggle-cli"
+    output = root / "saved-output"
+    output.mkdir()
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("KAGGLE_API_TOKEN", "KAGGLE_KEY", "GITHUB_TOKEN", "HF_TOKEN")}
+    run(sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "--quiet",
+        "--target", str(package), "kaggle==2.2.5", "six==1.17.0", env=env, timeout=120)
+    pattern = rf"(?:^|/){re.escape(INCOMPLETE_LABEL)}/publication-recovery[.]zip$"
+    cli_env = dict(env, KAGGLE_API_TOKEN=download_token(), PYTHONPATH=str(package))
+    subprocess.run([sys.executable, "-c", "from kaggle.cli import main; main()", "kernels", "output",
+                    RECOVERY_REF, "--file-pattern", pattern, "-q", "-p", str(output)],
+                   env=cli_env, check=True, timeout=240, capture_output=True)
+    return output
+
+
+def recover_original(repo, session, stem, source):
+    label = f"{stem}-s0-{uuid4().hex[:12]}"
+    out = session / label
+    with TemporaryDirectory(prefix="nag003-recovery-") as path:
+        matches = list(Path("/kaggle/input").glob(f"**/{INCOMPLETE_LABEL}/publication-recovery.zip"))
+        if not matches:
+            print(f"NAG003_RECOVER_SHARD_0 from={RECOVERY_REF}", flush=True)
+            folder = download_original(Path(path))
+            matches = list(folder.rglob("publication-recovery.zip"))
+        if len(matches) != 1:
+            raise RuntimeError("Expected one Version 462 recovery archive")
+        decision = unpack_original(matches[0], out, source)
+    publish(repo, out, label, decision, recovered_manifest=ORIGINAL_MANIFEST_SHA)
 
 
 def recover_shard(repo, source, index, record):
@@ -106,7 +191,10 @@ def recover_shard(repo, source, index, record):
     identity = json.loads(manifest)
     if identity["source_commit"] != source or identity["publication_branch"] != ref.removeprefix("refs/heads/"):
         raise RuntimeError("Shard publication has a different frozen identity")
-    data = {name: read(name) for name in (*EVIDENCE, "decision.json")}
+    evidence = (*EVIDENCE, "decision.json")
+    if any(identity.get("publication_files", {}).get(name) != published_name(name) for name in evidence):
+        raise RuntimeError(f"Shard {index} lacks the committed publication layout")
+    data = {name: read(published_name(name)) for name in evidence}
     for name, raw in data.items():
         if sha256(raw).hexdigest() != identity["artifacts_sha256"][name]:
             raise RuntimeError(f"Archived shard {index} differs for {name}")
@@ -205,6 +293,8 @@ def execute(*, repo, out, label, identity, source_dir, phase_args, timeout, env=
 def main(argv=None, *, work=Path("/kaggle/working")):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--transport-commit")
+    parser.add_argument("--recovery-only", action="store_true")
     options = parser.parse_args(argv)
     source = options.source_commit
     if re.fullmatch(r"[0-9a-f]{40}", source) is None:
@@ -224,9 +314,18 @@ def main(argv=None, *, work=Path("/kaggle/working")):
         repo = temp / "source"
         identity["git_tree"] = checked_source(repo, source)
         source_dir = repo / ROOT
-        for filename in (Path(__file__).name, "kaggle_natural_answer_generalization.py"):
-            if digest(Path(__file__).with_name(filename)) != digest(source_dir / filename):
-                raise RuntimeError("Launcher differs from frozen source")
+        transport = options.transport_commit
+        if transport is not None:
+            if re.fullmatch(r"[0-9a-f]{40}", transport) is None:
+                raise ValueError("Invalid transport commit")
+            run("git", "fetch", "--filter=blob:none", "--depth=1", "origin", transport, cwd=repo, timeout=180)
+            identity["transport_commit"] = transport
+        for filename in (Path(__file__).name, "kaggle_natural_answer_generalization.py",
+                         "kaggle_native_natural_memory_versioned_recovery.py"):
+            expected = (sha256(git_output(repo, "show", f"{transport}:{ROOT}/{filename}", text=False)).hexdigest()
+                        if transport else digest(source_dir / filename))
+            if digest(Path(__file__).with_name(filename)) != expected:
+                raise RuntimeError("Launcher differs from verified transport source")
         sys.path[:0] = [str(repo), str(source_dir)]
         from scripts.research.publish_experiment_results import load_github_token
 
@@ -234,6 +333,14 @@ def main(argv=None, *, work=Path("/kaggle/working")):
         completed, final = completed_refs(repo, stem)
         if final is not None:
             print(f"NAG003_ALREADY_PUBLISHED {final[1]} {final[0]}", flush=True)
+            return
+        if 0 not in completed and INCOMPLETE_LABEL.startswith(stem + "-"):
+            recover_original(repo, session, stem, source)
+            completed, _ = completed_refs(repo, stem)
+            if 0 not in completed:
+                raise RuntimeError("Recovered shard 0 could not be rediscovered")
+        if options.recovery_only:
+            print("NAG003_RECOVERY_ONLY_COMPLETE", flush=True)
             return
         identity["launcher_sha256"] = digest(Path(__file__))
         identity["protocol_sha256"] = digest(source_dir / "NATURAL-ANSWER-GENERALIZATION-003.md")
