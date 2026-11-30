@@ -6,11 +6,11 @@ import sys
 from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 
-SOURCE_COMMIT = "5e2bd716a2ee526cedda50cee350a2a845b59800"
+SOURCE_COMMIT = "b123e8d0e903fe9e4c9a8ff2eeee8fcb2e8b97d2"
 SOURCE_PATH = "research/projects/continual-learning/experiments/minicells-next-stage"
 LAUNCHER = "kaggle_natural_answer_generalization_003.py"
 FILES = {
-    LAUNCHER: "780021df0e61c9a4918215f2850690bf6156cc0dbbf89af97ffa67021ba8a080",
+    LAUNCHER: "00d82e6ae1e76c2bac13a16f6d7bdcced82c3afe6a2a0975c4195581fb231c1b",
     "kaggle_natural_answer_generalization.py": "2afcab5cef1de4b2a8e79c6e455678db2290143925874a74d71b32e4d108dd4a",
 }
 
