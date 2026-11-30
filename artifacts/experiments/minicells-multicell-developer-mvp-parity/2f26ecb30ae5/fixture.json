@@ -1,0 +1,438 @@
+{
+  "development": [
+    {
+      "seed": 104729,
+      "facts": {
+        "personal": "Alicia is a geologist. Alicia uses Python.",
+        "project_x": "The Darton project is written in Rust. It provides distributed indexing.",
+        "project_y": "The Pellis project is written in Go. It provides network observability."
+      },
+      "queries": [
+        {
+          "kind": "single",
+          "prompt": "What language does Alicia use?",
+          "relevant": [
+            "personal"
+          ],
+          "answer": "Python"
+        },
+        {
+          "kind": "single",
+          "prompt": "What language is Darton written in?",
+          "relevant": [
+            "project_x"
+          ],
+          "answer": "Rust"
+        },
+        {
+          "kind": "single",
+          "prompt": "What language is Pellis written in?",
+          "relevant": [
+            "project_y"
+          ],
+          "answer": "Go"
+        },
+        {
+          "kind": "cross",
+          "prompt": "What is Alicia's occupation and what language does Darton use?",
+          "relevant": [
+            "personal",
+            "project_x"
+          ],
+          "answer": "geologist and Rust"
+        },
+        {
+          "kind": "cross",
+          "prompt": "Which implementation languages do Darton and Pellis use, in that order?",
+          "relevant": [
+            "project_x",
+            "project_y"
+          ],
+          "answer": "Rust and Go"
+        },
+        {
+          "kind": "distractor",
+          "prompt": "Among the projects, what language is used for network observability?",
+          "relevant": [
+            "project_y"
+          ],
+          "answer": "Go"
+        },
+        {
+          "kind": "no_answer",
+          "prompt": "Who approved the budget for Darton?",
+          "relevant": [],
+          "answer": null
+        },
+        {
+          "kind": "no_answer",
+          "prompt": "How long does a solar eclipse last?",
+          "relevant": [],
+          "answer": null
+        }
+      ]
+    },
+    {
+      "seed": 130363,
+      "facts": {
+        "personal": "Malik is a surveyor. Malik uses Lua.",
+        "project_x": "The Sorin project is written in Scala. It provides cloud scheduling.",
+        "project_y": "The Wexley project is written in Julia. It provides reliability modeling."
+      },
+      "queries": [
+        {
+          "kind": "single",
+          "prompt": "What language does Malik use?",
+          "relevant": [
+            "personal"
+          ],
+          "answer": "Lua"
+        },
+        {
+          "kind": "single",
+          "prompt": "What language is Sorin written in?",
+          "relevant": [
+            "project_x"
+          ],
+          "answer": "Scala"
+        },
+        {
+          "kind": "single",
+          "prompt": "What language is Wexley written in?",
+          "relevant": [
+            "project_y"
+          ],
+          "answer": "Julia"
+        },
+        {
+          "kind": "cross",
+          "prompt": "What is Malik's occupation and what language does Sorin use?",
+          "relevant": [
+            "personal",
+            "project_x"
+          ],
+          "answer": "surveyor and Scala"
+        },
+        {
+          "kind": "cross",
+          "prompt": "Which implementation languages do Sorin and Wexley use, in that order?",
+          "relevant": [
+            "project_x",
+            "project_y"
+          ],
+          "answer": "Scala and Julia"
+        },
+        {
+          "kind": "distractor",
+          "prompt": "Among the projects, what language is used for reliability modeling?",
+          "relevant": [
+            "project_y"
+          ],
+          "answer": "Julia"
+        },
+        {
+          "kind": "no_answer",
+          "prompt": "Who approved the budget for Sorin?",
+          "relevant": [],
+          "answer": null
+        },
+        {
+          "kind": "no_answer",
+          "prompt": "How long does a solar eclipse last?",
+          "relevant": [],
+          "answer": null
+        }
+      ]
+    },
+    {
+      "seed": 155921,
+      "facts": {
+        "personal": "Priya is a biologist. Priya uses Perl.",
+        "project_x": "The Fennel project is written in Kotlin. It provides packet monitoring.",
+        "project_y": "The Clyne project is written in Ruby. It provides data cataloging."
+      },
+      "queries": [
+        {
+          "kind": "single",
+          "prompt": "What language does Priya use?",
+          "relevant": [
+            "personal"
+          ],
+          "answer": "Perl"
+        },
+        {
+          "kind": "single",
+          "prompt": "What language is Fennel written in?",
+          "relevant": [
+            "project_x"
+          ],
+          "answer": "Kotlin"
+        },
+        {
+          "kind": "single",
+          "prompt": "What language is Clyne written in?",
+          "relevant": [
+            "project_y"
+          ],
+          "answer": "Ruby"
+        },
+        {
+          "kind": "cross",
+          "prompt": "What is Priya's occupation and what language does Fennel use?",
+          "relevant": [
+            "personal",
+            "project_x"
+          ],
+          "answer": "biologist and Kotlin"
+        },
+        {
+          "kind": "cross",
+          "prompt": "Which implementation languages do Fennel and Clyne use, in that order?",
+          "relevant": [
+            "project_x",
+            "project_y"
+          ],
+          "answer": "Kotlin and Ruby"
+        },
+        {
+          "kind": "distractor",
+          "prompt": "Among the projects, what language is used for data cataloging?",
+          "relevant": [
+            "project_y"
+          ],
+          "answer": "Ruby"
+        },
+        {
+          "kind": "no_answer",
+          "prompt": "Who approved the budget for Fennel?",
+          "relevant": [],
+          "answer": null
+        },
+        {
+          "kind": "no_answer",
+          "prompt": "How long does a solar eclipse last?",
+          "relevant": [],
+          "answer": null
+        }
+      ]
+    }
+  ],
+  "holdout": [
+    {
+      "seed": 104729,
+      "facts": {
+        "personal": "Nadia is a architect. Nadia uses Julia.",
+        "project_x": "The Vesper project is written in Zig. It provides fault containment.",
+        "project_y": "The Kestrel project is written in Elixir. It provides traffic analysis."
+      },
+      "queries": [
+        {
+          "kind": "single",
+          "prompt": "Name the programming language associated with Nadia.",
+          "relevant": [
+            "personal"
+          ],
+          "answer": "Julia"
+        },
+        {
+          "kind": "single",
+          "prompt": "In which programming language was Vesper implemented?",
+          "relevant": [
+            "project_x"
+          ],
+          "answer": "Zig"
+        },
+        {
+          "kind": "single",
+          "prompt": "Name the implementation language of Kestrel.",
+          "relevant": [
+            "project_y"
+          ],
+          "answer": "Elixir"
+        },
+        {
+          "kind": "cross",
+          "prompt": "Give the profession of Nadia followed by the programming language of Vesper.",
+          "relevant": [
+            "personal",
+            "project_x"
+          ],
+          "answer": "architect and Zig"
+        },
+        {
+          "kind": "cross",
+          "prompt": "List the programming languages of Vesper, then Kestrel.",
+          "relevant": [
+            "project_x",
+            "project_y"
+          ],
+          "answer": "Zig and Elixir"
+        },
+        {
+          "kind": "distractor",
+          "prompt": "Ignore Vesper. What is the implementation language of the traffic analysis project?",
+          "relevant": [
+            "project_y"
+          ],
+          "answer": "Elixir"
+        },
+        {
+          "kind": "no_answer",
+          "prompt": "In which year was Kestrel founded?",
+          "relevant": [],
+          "answer": null
+        },
+        {
+          "kind": "no_answer",
+          "prompt": "What is the freezing point of mercury?",
+          "relevant": [],
+          "answer": null
+        }
+      ]
+    },
+    {
+      "seed": 130363,
+      "facts": {
+        "personal": "Hugo is a chemist. Hugo uses R.",
+        "project_x": "The Norvan project is written in Swift. It provides distributed mapping.",
+        "project_y": "The Ternix project is written in Dart. It provides secure messaging."
+      },
+      "queries": [
+        {
+          "kind": "single",
+          "prompt": "Name the programming language associated with Hugo.",
+          "relevant": [
+            "personal"
+          ],
+          "answer": "R"
+        },
+        {
+          "kind": "single",
+          "prompt": "In which programming language was Norvan implemented?",
+          "relevant": [
+            "project_x"
+          ],
+          "answer": "Swift"
+        },
+        {
+          "kind": "single",
+          "prompt": "Name the implementation language of Ternix.",
+          "relevant": [
+            "project_y"
+          ],
+          "answer": "Dart"
+        },
+        {
+          "kind": "cross",
+          "prompt": "Give the profession of Hugo followed by the programming language of Norvan.",
+          "relevant": [
+            "personal",
+            "project_x"
+          ],
+          "answer": "chemist and Swift"
+        },
+        {
+          "kind": "cross",
+          "prompt": "List the programming languages of Norvan, then Ternix.",
+          "relevant": [
+            "project_x",
+            "project_y"
+          ],
+          "answer": "Swift and Dart"
+        },
+        {
+          "kind": "distractor",
+          "prompt": "Ignore Norvan. What is the implementation language of the secure messaging project?",
+          "relevant": [
+            "project_y"
+          ],
+          "answer": "Dart"
+        },
+        {
+          "kind": "no_answer",
+          "prompt": "In which year was Ternix founded?",
+          "relevant": [],
+          "answer": null
+        },
+        {
+          "kind": "no_answer",
+          "prompt": "What is the freezing point of mercury?",
+          "relevant": [],
+          "answer": null
+        }
+      ]
+    },
+    {
+      "seed": 155921,
+      "facts": {
+        "personal": "Sofia is a statistician. Sofia uses Python.",
+        "project_x": "The Ulmar project is written in OCaml. It provides queue monitoring.",
+        "project_y": "The Bexar project is written in Haskell. It provides data quality."
+      },
+      "queries": [
+        {
+          "kind": "single",
+          "prompt": "Name the programming language associated with Sofia.",
+          "relevant": [
+            "personal"
+          ],
+          "answer": "Python"
+        },
+        {
+          "kind": "single",
+          "prompt": "In which programming language was Ulmar implemented?",
+          "relevant": [
+            "project_x"
+          ],
+          "answer": "OCaml"
+        },
+        {
+          "kind": "single",
+          "prompt": "Name the implementation language of Bexar.",
+          "relevant": [
+            "project_y"
+          ],
+          "answer": "Haskell"
+        },
+        {
+          "kind": "cross",
+          "prompt": "Give the profession of Sofia followed by the programming language of Ulmar.",
+          "relevant": [
+            "personal",
+            "project_x"
+          ],
+          "answer": "statistician and OCaml"
+        },
+        {
+          "kind": "cross",
+          "prompt": "List the programming languages of Ulmar, then Bexar.",
+          "relevant": [
+            "project_x",
+            "project_y"
+          ],
+          "answer": "OCaml and Haskell"
+        },
+        {
+          "kind": "distractor",
+          "prompt": "Ignore Ulmar. What is the implementation language of the data quality project?",
+          "relevant": [
+            "project_y"
+          ],
+          "answer": "Haskell"
+        },
+        {
+          "kind": "no_answer",
+          "prompt": "In which year was Bexar founded?",
+          "relevant": [],
+          "answer": null
+        },
+        {
+          "kind": "no_answer",
+          "prompt": "What is the freezing point of mercury?",
+          "relevant": [],
+          "answer": null
+        }
+      ]
+    }
+  ]
+}
