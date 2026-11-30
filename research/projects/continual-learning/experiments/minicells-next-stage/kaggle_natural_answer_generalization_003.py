@@ -178,7 +178,7 @@ def collect(repo, out, source, completed):
     write(out / "shard_receipts.json", receipts)
 
 
-def execute(repo, out, label, identity, source_dir, phase_args, timeout, env=None):
+def execute(*, repo, out, label, identity, source_dir, phase_args, timeout, env=None):
     provenance = out / ".provenance.json"
     write(provenance, identity)
     action_error = None
@@ -202,15 +202,14 @@ def execute(repo, out, label, identity, source_dir, phase_args, timeout, env=Non
     publish(repo, out, label, identity)
 
 
-def main():
+def main(argv=None, *, work=Path("/kaggle/working")):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-commit", required=True)
-    options = parser.parse_args()
+    options = parser.parse_args(argv)
     source = options.source_commit
     if re.fullmatch(r"[0-9a-f]{40}", source) is None:
         parser.error("Expected a 40-character source commit")
     started = time.monotonic()
-    work = Path("/kaggle/working")
     stem = f"{NAME}-{source[:12]}"
     script_id = os.getenv("KAGGLE_SCRIPT_VERSION_ID") or None
     if script_id is not None and not script_id.isdecimal():
@@ -269,8 +268,9 @@ def main():
             for name in ("cpu-tests.log", "dependencies.log"):
                 shutil.copy2(session / name, out / name)
             print(f"NAG003_SHARD_START index={index} total={SHARDS} run={label}", flush=True)
-            execute(repo, out, label, identity, ["--shard", str(index)], remaining - 600,
-                    {**os.environ, "CUDA_VISIBLE_DEVICES": identity["gpu_uuid"]})
+            execute(repo=repo, out=out, label=label, identity=identity, source_dir=source_dir,
+                    phase_args=["--shard", str(index)], timeout=remaining - 600,
+                    env={**os.environ, "CUDA_VISIBLE_DEVICES": identity["gpu_uuid"]})
             completed, _ = completed_refs(repo, stem)
             if index not in completed:
                 raise RuntimeError("Published shard could not be rediscovered")
@@ -284,7 +284,8 @@ def main():
         for name in ("cpu-tests.log", "dependencies.log"):
             shutil.copy2(session / name, final_out / name)
         collect(repo, final_out, source, completed)
-        execute(repo, final_out, final_label, identity, ["--aggregate-only"], 1200)
+        execute(repo=repo, out=final_out, label=final_label, identity=identity, source_dir=source_dir,
+                phase_args=["--aggregate-only"], timeout=1200)
         print("NAG003_COMPLETE", json.loads((final_out / "decision.json").read_bytes())["status"], flush=True)
 
 

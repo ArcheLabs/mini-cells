@@ -1,10 +1,11 @@
 """Contract coverage for frozen NAG003 inference and publication inputs."""
 from collections import Counter
 import json
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import torch
 
@@ -164,6 +165,46 @@ class NAG003Test(unittest.TestCase):
             self.assertEqual(actual, self.panels[fixtures.SPLITS[1]])
             self.assertEqual(len(exp.read_rows(root / launch.ROWS[2])), 24)
             self.assertEqual(len(json.loads((root / "shard_receipts.json").read_bytes())), exp.SHARD_COUNT)
+
+    def test_launcher_dispatches_shard_then_aggregate(self):
+        source = "a" * 40
+        dispatched = []
+
+        def run_logged(args, log, *, env, cwd, timeout):
+            self.assertGreater(timeout, 0)
+            log.write_text("fixture")
+            if "wheel" in args:
+                (cwd / "minicells_native_sdk-0.1.0-fixture.whl").touch()
+            if any(part.endswith(launch.MODULE) for part in args):
+                out = log.parent
+                dispatched.append((args, cwd, env))
+                (out / "decision.json").write_text(json.dumps({"status": "fixture"}))
+
+        publisher = MagicMock()
+        initial = {i: () for i in range(launch.SHARDS - 1)}
+        complete = {**initial, launch.SHARDS - 1: ()}
+        with (TemporaryDirectory() as tmp,
+              patch.object(launch, "checked_source", return_value="tree"),
+              patch.object(launch, "digest", return_value="hash"),
+              patch.object(launch, "version", return_value="fixture"),
+              patch.object(launch, "t4_properties", return_value={"gpu_uuid": "GPU-fixture"}),
+              patch.object(launch, "run"),
+              patch.object(launch, "run_and_log", side_effect=run_logged),
+              patch.object(launch, "completed_refs", side_effect=[(initial, None), (complete, None)]),
+              patch.object(launch, "collect") as collect,
+              patch.object(launch, "publish") as publish,
+              patch.object(sys, "path", sys.path.copy()),
+              patch.dict(sys.modules, {"scripts.research.publish_experiment_results": publisher})):
+            launch.main(["--source-commit", source], work=Path(tmp))
+        self.assertEqual(publish.call_count, 2)
+        collect.assert_called_once()
+        self.assertEqual(len(dispatched), 2)
+        shard, final = dispatched
+        self.assertEqual(shard[0][-2:], ["--shard", str(launch.SHARDS - 1)])
+        self.assertEqual(shard[2]["CUDA_VISIBLE_DEVICES"], "GPU-fixture")
+        self.assertEqual(final[0][-1], "--aggregate-only")
+        for args, cwd, _ in dispatched:
+            self.assertEqual(Path(args[2]), cwd / launch.ROOT / launch.MODULE)
 
     def test_published_shard_discovery_rejects_duplicates_and_failed_attempts(self):
         stem = "minicells-natural-answer-generalization-003-example"
