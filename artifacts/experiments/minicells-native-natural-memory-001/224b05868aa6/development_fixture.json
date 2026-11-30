@@ -1,0 +1,956 @@
+[
+  {
+    "group": "development-997031-00",
+    "family": "passive",
+    "seed": 997031,
+    "entities": [
+      "Nadia Avell Alder",
+      "Felix Avell Alder",
+      "Alder Avell House",
+      "Alder Avell Annex House"
+    ],
+    "facts": {
+      "A": "Review of the Alder Avell House exhibition was entrusted to Nadia Avell Alder. Her name tag is silver.",
+      "C": "Among the exhibits at Alder Avell House was a navy lantern.",
+      "D": "Review of the Alder Avell Annex House exhibition was entrusted to Felix Avell Alder. Her name tag is gray.",
+      "B": "Among the exhibits at Alder Avell Annex House was a purple lantern.",
+      "E": "Nadia Avell Alder kept a gray umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "D",
+      "C",
+      "E",
+      "B",
+      "A"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "Describe the color of the name tag worn by Nadia Avell Alder.",
+        "answers": [
+          "gray",
+          "navy",
+          "purple",
+          "silver"
+        ],
+        "gold": "silver",
+        "first": "A",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "Which color lantern was shown at the exhibition that Nadia Avell Alder reviewed?",
+        "answers": [
+          "gray",
+          "navy",
+          "purple",
+          "silver"
+        ],
+        "gold": "navy",
+        "first": "A",
+        "second": "C"
+      }
+    ]
+  },
+  {
+    "group": "development-997031-01",
+    "family": "coreference",
+    "seed": 997031,
+    "entities": [
+      "Nadia Brindle Alder",
+      "Felix Brindle Alder",
+      "Birch Avell House",
+      "Birch Avell Annex House"
+    ],
+    "facts": {
+      "E": "Nadia Brindle Alder became the caretaker of Birch Avell House last spring. He signs receipts in gold ink.",
+      "A": "Volunteers gathered at Birch Avell House every Friday. They drank from gray mugs.",
+      "C": "Felix Brindle Alder became the caretaker of Birch Avell Annex House last spring. He signs receipts in navy ink.",
+      "B": "Volunteers gathered at Birch Avell Annex House every Friday. They drank from silver mugs.",
+      "D": "Nadia Brindle Alder kept a navy umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "A",
+      "E",
+      "B",
+      "D",
+      "C"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "In which color does Nadia Brindle Alder sign the receipts?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "silver"
+        ],
+        "gold": "gold",
+        "first": "E",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "Think of the place Nadia Brindle Alder looks after. What color are the volunteers' mugs there?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "silver"
+        ],
+        "gold": "gray",
+        "first": "E",
+        "second": "A"
+      }
+    ]
+  },
+  {
+    "group": "development-997031-02",
+    "family": "implicit",
+    "seed": 997031,
+    "entities": [
+      "Nadia Celwen Alder",
+      "Felix Celwen Alder",
+      "Cedar Avell House",
+      "Cedar Avell Annex House"
+    ],
+    "facts": {
+      "B": "Nadia Celwen Alder was chosen to record the meetings of Cedar Avell House. The stationery she uses is purple.",
+      "C": "Members of Cedar Avell House vote by putting slips into a silver box.",
+      "D": "Felix Celwen Alder was chosen to record the meetings of Cedar Avell Annex House. The stationery she uses is gray.",
+      "A": "Members of Cedar Avell Annex House vote by putting slips into a brown box.",
+      "E": "Nadia Celwen Alder kept a gray umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "E",
+      "A",
+      "D",
+      "B",
+      "C"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "Give the color of Nadia Celwen Alder's stationery.",
+        "answers": [
+          "brown",
+          "gray",
+          "purple",
+          "silver"
+        ],
+        "gold": "purple",
+        "first": "B",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color ballot box is used by the group whose meetings Nadia Celwen Alder records?",
+        "answers": [
+          "brown",
+          "gray",
+          "purple",
+          "silver"
+        ],
+        "gold": "silver",
+        "first": "B",
+        "second": "C"
+      }
+    ]
+  },
+  {
+    "group": "development-997031-03",
+    "family": "passive",
+    "seed": 997031,
+    "entities": [
+      "Nadia Darrow Alder",
+      "Felix Darrow Alder",
+      "Dale Avell House",
+      "Dale Avell Annex House"
+    ],
+    "facts": {
+      "E": "Review of the Dale Avell House exhibition was entrusted to Nadia Darrow Alder. Her name tag is navy.",
+      "A": "Among the exhibits at Dale Avell House was a brown lantern.",
+      "D": "Review of the Dale Avell Annex House exhibition was entrusted to Felix Darrow Alder. Her name tag is silver.",
+      "C": "Among the exhibits at Dale Avell Annex House was a gray lantern.",
+      "B": "Nadia Darrow Alder kept a silver umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "D",
+      "B",
+      "E",
+      "C",
+      "A"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "Describe the color of the name tag worn by Nadia Darrow Alder.",
+        "answers": [
+          "brown",
+          "gray",
+          "navy",
+          "silver"
+        ],
+        "gold": "navy",
+        "first": "E",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "Which color lantern was shown at the exhibition that Nadia Darrow Alder reviewed?",
+        "answers": [
+          "brown",
+          "gray",
+          "navy",
+          "silver"
+        ],
+        "gold": "brown",
+        "first": "E",
+        "second": "A"
+      }
+    ]
+  },
+  {
+    "group": "development-997031-04",
+    "family": "coreference",
+    "seed": 997031,
+    "entities": [
+      "Nadia Esmere Alder",
+      "Felix Esmere Alder",
+      "Elm Avell House",
+      "Elm Avell Annex House"
+    ],
+    "facts": {
+      "B": "Nadia Esmere Alder became the caretaker of Elm Avell House last spring. He signs receipts in purple ink.",
+      "C": "Volunteers gathered at Elm Avell House every Friday. They drank from gray mugs.",
+      "D": "Felix Esmere Alder became the caretaker of Elm Avell Annex House last spring. He signs receipts in gold ink.",
+      "E": "Volunteers gathered at Elm Avell Annex House every Friday. They drank from brown mugs.",
+      "A": "Nadia Esmere Alder kept a gold umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "B",
+      "A",
+      "E",
+      "D",
+      "C"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "In which color does Nadia Esmere Alder sign the receipts?",
+        "answers": [
+          "brown",
+          "gold",
+          "gray",
+          "purple"
+        ],
+        "gold": "purple",
+        "first": "B",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "Think of the place Nadia Esmere Alder looks after. What color are the volunteers' mugs there?",
+        "answers": [
+          "brown",
+          "gold",
+          "gray",
+          "purple"
+        ],
+        "gold": "gray",
+        "first": "B",
+        "second": "C"
+      }
+    ]
+  },
+  {
+    "group": "development-997031-05",
+    "family": "implicit",
+    "seed": 997031,
+    "entities": [
+      "Nadia Fenwick Alder",
+      "Felix Fenwick Alder",
+      "Flint Avell House",
+      "Flint Avell Annex House"
+    ],
+    "facts": {
+      "E": "Nadia Fenwick Alder was chosen to record the meetings of Flint Avell House. The stationery she uses is gray.",
+      "D": "Members of Flint Avell House vote by putting slips into a purple box.",
+      "A": "Felix Fenwick Alder was chosen to record the meetings of Flint Avell Annex House. The stationery she uses is navy.",
+      "B": "Members of Flint Avell Annex House vote by putting slips into a brown box.",
+      "C": "Nadia Fenwick Alder kept a navy umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "A",
+      "D",
+      "E",
+      "B",
+      "C"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "Give the color of Nadia Fenwick Alder's stationery.",
+        "answers": [
+          "brown",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "gray",
+        "first": "E",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color ballot box is used by the group whose meetings Nadia Fenwick Alder records?",
+        "answers": [
+          "brown",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "purple",
+        "first": "E",
+        "second": "D"
+      }
+    ]
+  },
+  {
+    "group": "development-997033-00",
+    "family": "passive",
+    "seed": 997033,
+    "entities": [
+      "Nadia Glyn Alder",
+      "Felix Glyn Alder",
+      "Grove Avell House",
+      "Grove Avell Annex House"
+    ],
+    "facts": {
+      "E": "Review of the Grove Avell House exhibition was entrusted to Nadia Glyn Alder. Her name tag is purple.",
+      "D": "Among the exhibits at Grove Avell House was a navy lantern.",
+      "A": "Review of the Grove Avell Annex House exhibition was entrusted to Felix Glyn Alder. Her name tag is gray.",
+      "C": "Among the exhibits at Grove Avell Annex House was a gold lantern.",
+      "B": "Nadia Glyn Alder kept a gray umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "C",
+      "E",
+      "B",
+      "D",
+      "A"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "Describe the color of the name tag worn by Nadia Glyn Alder.",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "purple",
+        "first": "E",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "Which color lantern was shown at the exhibition that Nadia Glyn Alder reviewed?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "navy",
+        "first": "E",
+        "second": "D"
+      }
+    ]
+  },
+  {
+    "group": "development-997033-01",
+    "family": "coreference",
+    "seed": 997033,
+    "entities": [
+      "Nadia Harlowe Alder",
+      "Felix Harlowe Alder",
+      "Hazel Avell House",
+      "Hazel Avell Annex House"
+    ],
+    "facts": {
+      "B": "Nadia Harlowe Alder became the caretaker of Hazel Avell House last spring. He signs receipts in silver ink.",
+      "A": "Volunteers gathered at Hazel Avell House every Friday. They drank from brown mugs.",
+      "C": "Felix Harlowe Alder became the caretaker of Hazel Avell Annex House last spring. He signs receipts in navy ink.",
+      "D": "Volunteers gathered at Hazel Avell Annex House every Friday. They drank from gold mugs.",
+      "E": "Nadia Harlowe Alder kept a navy umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "C",
+      "A",
+      "E",
+      "D",
+      "B"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "In which color does Nadia Harlowe Alder sign the receipts?",
+        "answers": [
+          "brown",
+          "gold",
+          "navy",
+          "silver"
+        ],
+        "gold": "silver",
+        "first": "B",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "Think of the place Nadia Harlowe Alder looks after. What color are the volunteers' mugs there?",
+        "answers": [
+          "brown",
+          "gold",
+          "navy",
+          "silver"
+        ],
+        "gold": "brown",
+        "first": "B",
+        "second": "A"
+      }
+    ]
+  },
+  {
+    "group": "development-997033-02",
+    "family": "implicit",
+    "seed": 997033,
+    "entities": [
+      "Nadia Irving Alder",
+      "Felix Irving Alder",
+      "Ivy Avell House",
+      "Ivy Avell Annex House"
+    ],
+    "facts": {
+      "A": "Nadia Irving Alder was chosen to record the meetings of Ivy Avell House. The stationery she uses is navy.",
+      "E": "Members of Ivy Avell House vote by putting slips into a gray box.",
+      "D": "Felix Irving Alder was chosen to record the meetings of Ivy Avell Annex House. The stationery she uses is purple.",
+      "C": "Members of Ivy Avell Annex House vote by putting slips into a brown box.",
+      "B": "Nadia Irving Alder kept a purple umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "E",
+      "C",
+      "B",
+      "D",
+      "A"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "Give the color of Nadia Irving Alder's stationery.",
+        "answers": [
+          "brown",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "navy",
+        "first": "A",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color ballot box is used by the group whose meetings Nadia Irving Alder records?",
+        "answers": [
+          "brown",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "gray",
+        "first": "A",
+        "second": "E"
+      }
+    ]
+  },
+  {
+    "group": "development-997033-03",
+    "family": "passive",
+    "seed": 997033,
+    "entities": [
+      "Nadia Jorin Alder",
+      "Felix Jorin Alder",
+      "Jade Avell House",
+      "Jade Avell Annex House"
+    ],
+    "facts": {
+      "A": "Review of the Jade Avell House exhibition was entrusted to Nadia Jorin Alder. Her name tag is gold.",
+      "E": "Among the exhibits at Jade Avell House was a gray lantern.",
+      "C": "Review of the Jade Avell Annex House exhibition was entrusted to Felix Jorin Alder. Her name tag is purple.",
+      "D": "Among the exhibits at Jade Avell Annex House was a navy lantern.",
+      "B": "Nadia Jorin Alder kept a purple umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "D",
+      "B",
+      "E",
+      "C",
+      "A"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "Describe the color of the name tag worn by Nadia Jorin Alder.",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "gold",
+        "first": "A",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "Which color lantern was shown at the exhibition that Nadia Jorin Alder reviewed?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "gray",
+        "first": "A",
+        "second": "E"
+      }
+    ]
+  },
+  {
+    "group": "development-997033-04",
+    "family": "coreference",
+    "seed": 997033,
+    "entities": [
+      "Nadia Kell Alder",
+      "Felix Kell Alder",
+      "Knoll Avell House",
+      "Knoll Avell Annex House"
+    ],
+    "facts": {
+      "D": "Nadia Kell Alder became the caretaker of Knoll Avell House last spring. He signs receipts in gray ink.",
+      "C": "Volunteers gathered at Knoll Avell House every Friday. They drank from purple mugs.",
+      "B": "Felix Kell Alder became the caretaker of Knoll Avell Annex House last spring. He signs receipts in brown ink.",
+      "A": "Volunteers gathered at Knoll Avell Annex House every Friday. They drank from navy mugs.",
+      "E": "Nadia Kell Alder kept a brown umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "C",
+      "A",
+      "E",
+      "B",
+      "D"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "In which color does Nadia Kell Alder sign the receipts?",
+        "answers": [
+          "brown",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "gray",
+        "first": "D",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "Think of the place Nadia Kell Alder looks after. What color are the volunteers' mugs there?",
+        "answers": [
+          "brown",
+          "gray",
+          "navy",
+          "purple"
+        ],
+        "gold": "purple",
+        "first": "D",
+        "second": "C"
+      }
+    ]
+  },
+  {
+    "group": "development-997033-05",
+    "family": "implicit",
+    "seed": 997033,
+    "entities": [
+      "Nadia Lorne Alder",
+      "Felix Lorne Alder",
+      "Lake Avell House",
+      "Lake Avell Annex House"
+    ],
+    "facts": {
+      "A": "Nadia Lorne Alder was chosen to record the meetings of Lake Avell House. The stationery she uses is brown.",
+      "C": "Members of Lake Avell House vote by putting slips into a purple box.",
+      "E": "Felix Lorne Alder was chosen to record the meetings of Lake Avell Annex House. The stationery she uses is gray.",
+      "B": "Members of Lake Avell Annex House vote by putting slips into a silver box.",
+      "D": "Nadia Lorne Alder kept a gray umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "B",
+      "E",
+      "A",
+      "D",
+      "C"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "Give the color of Nadia Lorne Alder's stationery.",
+        "answers": [
+          "brown",
+          "gray",
+          "purple",
+          "silver"
+        ],
+        "gold": "brown",
+        "first": "A",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color ballot box is used by the group whose meetings Nadia Lorne Alder records?",
+        "answers": [
+          "brown",
+          "gray",
+          "purple",
+          "silver"
+        ],
+        "gold": "purple",
+        "first": "A",
+        "second": "C"
+      }
+    ]
+  },
+  {
+    "group": "development-997037-00",
+    "family": "passive",
+    "seed": 997037,
+    "entities": [
+      "Nadia Marden Alder",
+      "Felix Marden Alder",
+      "Maple Avell House",
+      "Maple Avell Annex House"
+    ],
+    "facts": {
+      "A": "Review of the Maple Avell House exhibition was entrusted to Nadia Marden Alder. Her name tag is navy.",
+      "C": "Among the exhibits at Maple Avell House was a gold lantern.",
+      "E": "Review of the Maple Avell Annex House exhibition was entrusted to Felix Marden Alder. Her name tag is silver.",
+      "D": "Among the exhibits at Maple Avell Annex House was a gray lantern.",
+      "B": "Nadia Marden Alder kept a silver umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "A",
+      "D",
+      "B",
+      "C",
+      "E"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "Describe the color of the name tag worn by Nadia Marden Alder.",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "silver"
+        ],
+        "gold": "navy",
+        "first": "A",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "Which color lantern was shown at the exhibition that Nadia Marden Alder reviewed?",
+        "answers": [
+          "gold",
+          "gray",
+          "navy",
+          "silver"
+        ],
+        "gold": "gold",
+        "first": "A",
+        "second": "C"
+      }
+    ]
+  },
+  {
+    "group": "development-997037-01",
+    "family": "coreference",
+    "seed": 997037,
+    "entities": [
+      "Nadia Nerrel Alder",
+      "Felix Nerrel Alder",
+      "North Avell House",
+      "North Avell Annex House"
+    ],
+    "facts": {
+      "E": "Nadia Nerrel Alder became the caretaker of North Avell House last spring. He signs receipts in silver ink.",
+      "C": "Volunteers gathered at North Avell House every Friday. They drank from gold mugs.",
+      "D": "Felix Nerrel Alder became the caretaker of North Avell Annex House last spring. He signs receipts in purple ink.",
+      "A": "Volunteers gathered at North Avell Annex House every Friday. They drank from gray mugs.",
+      "B": "Nadia Nerrel Alder kept a purple umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "D",
+      "E",
+      "B",
+      "C",
+      "A"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "In which color does Nadia Nerrel Alder sign the receipts?",
+        "answers": [
+          "gold",
+          "gray",
+          "purple",
+          "silver"
+        ],
+        "gold": "silver",
+        "first": "E",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "Think of the place Nadia Nerrel Alder looks after. What color are the volunteers' mugs there?",
+        "answers": [
+          "gold",
+          "gray",
+          "purple",
+          "silver"
+        ],
+        "gold": "gold",
+        "first": "E",
+        "second": "C"
+      }
+    ]
+  },
+  {
+    "group": "development-997037-02",
+    "family": "implicit",
+    "seed": 997037,
+    "entities": [
+      "Nadia Orlan Alder",
+      "Felix Orlan Alder",
+      "Oak Avell House",
+      "Oak Avell Annex House"
+    ],
+    "facts": {
+      "A": "Nadia Orlan Alder was chosen to record the meetings of Oak Avell House. The stationery she uses is silver.",
+      "C": "Members of Oak Avell House vote by putting slips into a brown box.",
+      "E": "Felix Orlan Alder was chosen to record the meetings of Oak Avell Annex House. The stationery she uses is navy.",
+      "D": "Members of Oak Avell Annex House vote by putting slips into a gold box.",
+      "B": "Nadia Orlan Alder kept a navy umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "D",
+      "A",
+      "C",
+      "E",
+      "B"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "Give the color of Nadia Orlan Alder's stationery.",
+        "answers": [
+          "brown",
+          "gold",
+          "navy",
+          "silver"
+        ],
+        "gold": "silver",
+        "first": "A",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color ballot box is used by the group whose meetings Nadia Orlan Alder records?",
+        "answers": [
+          "brown",
+          "gold",
+          "navy",
+          "silver"
+        ],
+        "gold": "brown",
+        "first": "A",
+        "second": "C"
+      }
+    ]
+  },
+  {
+    "group": "development-997037-03",
+    "family": "passive",
+    "seed": 997037,
+    "entities": [
+      "Nadia Penn Alder",
+      "Felix Penn Alder",
+      "Alder Brindle House",
+      "Alder Brindle Annex House"
+    ],
+    "facts": {
+      "D": "Review of the Alder Brindle House exhibition was entrusted to Nadia Penn Alder. Her name tag is purple.",
+      "B": "Among the exhibits at Alder Brindle House was a silver lantern.",
+      "E": "Review of the Alder Brindle Annex House exhibition was entrusted to Felix Penn Alder. Her name tag is gold.",
+      "C": "Among the exhibits at Alder Brindle Annex House was a gray lantern.",
+      "A": "Nadia Penn Alder kept a gold umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "C",
+      "E",
+      "A",
+      "B",
+      "D"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "Describe the color of the name tag worn by Nadia Penn Alder.",
+        "answers": [
+          "gold",
+          "gray",
+          "purple",
+          "silver"
+        ],
+        "gold": "purple",
+        "first": "D",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "Which color lantern was shown at the exhibition that Nadia Penn Alder reviewed?",
+        "answers": [
+          "gold",
+          "gray",
+          "purple",
+          "silver"
+        ],
+        "gold": "silver",
+        "first": "D",
+        "second": "B"
+      }
+    ]
+  },
+  {
+    "group": "development-997037-04",
+    "family": "coreference",
+    "seed": 997037,
+    "entities": [
+      "Nadia Quill Alder",
+      "Felix Quill Alder",
+      "Birch Brindle House",
+      "Birch Brindle Annex House"
+    ],
+    "facts": {
+      "C": "Nadia Quill Alder became the caretaker of Birch Brindle House last spring. He signs receipts in navy ink.",
+      "E": "Volunteers gathered at Birch Brindle House every Friday. They drank from gray mugs.",
+      "D": "Felix Quill Alder became the caretaker of Birch Brindle Annex House last spring. He signs receipts in silver ink.",
+      "A": "Volunteers gathered at Birch Brindle Annex House every Friday. They drank from brown mugs.",
+      "B": "Nadia Quill Alder kept a silver umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "D",
+      "E",
+      "C",
+      "B",
+      "A"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "In which color does Nadia Quill Alder sign the receipts?",
+        "answers": [
+          "brown",
+          "gray",
+          "navy",
+          "silver"
+        ],
+        "gold": "navy",
+        "first": "C",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "Think of the place Nadia Quill Alder looks after. What color are the volunteers' mugs there?",
+        "answers": [
+          "brown",
+          "gray",
+          "navy",
+          "silver"
+        ],
+        "gold": "gray",
+        "first": "C",
+        "second": "E"
+      }
+    ]
+  },
+  {
+    "group": "development-997037-05",
+    "family": "implicit",
+    "seed": 997037,
+    "entities": [
+      "Nadia Rell Alder",
+      "Felix Rell Alder",
+      "Cedar Brindle House",
+      "Cedar Brindle Annex House"
+    ],
+    "facts": {
+      "D": "Nadia Rell Alder was chosen to record the meetings of Cedar Brindle House. The stationery she uses is purple.",
+      "E": "Members of Cedar Brindle House vote by putting slips into a gray box.",
+      "B": "Felix Rell Alder was chosen to record the meetings of Cedar Brindle Annex House. The stationery she uses is navy.",
+      "C": "Members of Cedar Brindle Annex House vote by putting slips into a silver box.",
+      "A": "Nadia Rell Alder kept a navy umbrella near the entrance during bad weather."
+    },
+    "write_order": [
+      "A",
+      "C",
+      "B",
+      "D",
+      "E"
+    ],
+    "queries": [
+      {
+        "kind": "single",
+        "prompt": "Give the color of Nadia Rell Alder's stationery.",
+        "answers": [
+          "gray",
+          "navy",
+          "purple",
+          "silver"
+        ],
+        "gold": "purple",
+        "first": "D",
+        "second": null
+      },
+      {
+        "kind": "dual",
+        "prompt": "What color ballot box is used by the group whose meetings Nadia Rell Alder records?",
+        "answers": [
+          "gray",
+          "navy",
+          "purple",
+          "silver"
+        ],
+        "gold": "gray",
+        "first": "D",
+        "second": "E"
+      }
+    ]
+  }
+]
