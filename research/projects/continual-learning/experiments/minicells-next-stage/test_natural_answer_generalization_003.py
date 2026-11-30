@@ -1,0 +1,183 @@
+"""Contract coverage for frozen NAG003 inference and publication inputs."""
+from collections import Counter
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import torch
+
+import natural_answer_generalization_003 as exp
+import natural_answer_generalization_003_fixture as fixtures
+import kaggle_natural_answer_generalization_003 as launch
+from test_multicell_developer_mvp import open_fixture
+
+
+class NAG003Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.panels, cls.manifest = fixtures.load_frozen()
+        cls.case = cls.panels["independent_holdout"][0]
+
+    def test_frozen_and_independent(self):
+        old, new = (self.panels[key] for key in fixtures.SPLITS)
+        self.assertEqual(len(old), 84)
+        self.assertEqual(len(new), 84)
+        self.assertEqual(Counter(r["kind"] for r in new), dict.fromkeys(fixtures.KINDS, 21))
+        for key in ("id", "group", "subject", "question", "text", "gold"):
+            self.assertFalse({r[key] for r in old} & {r[key] for r in new})
+        picked = set(self.manifest["restart_ids"])
+        self.assertEqual(Counter(r["kind"] for r in new if r["id"] in picked), dict.fromkeys(fixtures.KINDS, 6))
+        shards = [r["id"] for i in range(exp.SHARD_COUNT) for r in exp.shard_cases(new, i)]
+        self.assertCountEqual(shards, [r["id"] for r in new])
+        self.assertEqual(launch.SHARDS, exp.SHARD_COUNT)
+
+    def test_deterministic_answer_scoring(self):
+        case = dict(question="What is the final quantity?", gold="11", aliases=["eleven"],
+                    candidates=["11", "14", "16", "19"])
+        score = exp.answer_metrics("The final quantity is eleven.", case, True)
+        self.assertTrue(score["complete_and_stopped"])
+        self.assertEqual(score["extracted_answer"], "eleven")
+        continued = exp.answer_metrics("The final quantity is 11.\nQuestion: Where?", case, False)
+        self.assertTrue(continued["extraction_correct"] and continued["over_generation"] and continued["question_echo"])
+        self.assertFalse(continued["answer_correct_and_terminated"])
+        for text in ("It is not 11.", "Is it 11?", "Question: Is it 11?\nAnswer: 11.", "It is 14. Then 11."):
+            self.assertFalse(exp.answer_metrics(text, case, True)["extraction_correct"], text)
+        echo = "What is the final quantity?\nAnswer: 11."
+        self.assertTrue(exp.answer_metrics(echo, case, True)["question_echo"])
+        self.assertFalse(exp.answer_metrics(echo, case, True)["extraction_correct"])
+
+    def oracle_fixture(self, runtime):
+        # Distinct plausible labels are all one token on the stateful CPU fixture.
+        case = dict(self.case, text="Ada writes blue.", question="What did Ada write?",
+                    candidates=["blue", "red", "green", "white"], gold="blue")
+        eos = runtime._backbone.tokenizer.eos_token_id
+
+        def head(hidden):
+            logits = torch.zeros((*hidden.shape[:-1], 32), dtype=hidden.dtype)
+            logits[..., eos] = 9
+            return logits
+
+        return case, head, eos
+
+    def test_four_lanes_use_real_sdk_and_matched_scores(self):
+        with TemporaryDirectory() as tmp, open_fixture(Path(tmp), max_cells=1) as runtime:
+            case, head, eos = self.oracle_fixture(runtime)
+            with patch.object(runtime._backbone.model, "lm_head", head):
+                row = exp.run_lanes(runtime, case)
+            self.assertEqual(runtime.list_cells(), [])
+        lanes = row["lanes"]
+        self.assertEqual(set(lanes), set(exp.LANES))
+        self.assertEqual(lanes["base"]["read_cell_count"], 0)
+        self.assertEqual(lanes["text_oracle"]["read_cell_count"], 0)
+        self.assertNotEqual(lanes["base"]["prompt_token_ids"], lanes["text_oracle"]["prompt_token_ids"])
+        self.assertEqual(lanes["cell_oracle"]["selected_cell_ids"], [row["cell_id"]])
+        self.assertEqual(lanes["cell_oracle"]["cell_state_hash"], row["state"]["state_hash"])
+        self.assertEqual(lanes["cell_auto"]["fallback_reason"], "selector_uncalibrated")
+        for name, lane in lanes.items():
+            self.assertEqual(lane["token_ids"], [eos], name)
+            self.assertEqual(lane["termination_reason"], "eos")
+            self.assertEqual(lane["prompt_token_ids"], lane["candidate_prompt_token_ids"])
+            self.assertEqual(lane["selected_cell_ids"], lane["candidate_selected_cell_ids"])
+            self.assertEqual(set(lane["candidate"]["token_log_probability"]), set(case["candidates"]))
+
+    def test_96_192_prefix_and_budget_with_actual_observer(self):
+        with TemporaryDirectory() as tmp, open_fixture(Path(tmp), max_cells=1) as runtime:
+            case, _, eos = self.oracle_fixture(runtime)
+            token = (eos + 1) % 32
+
+            def head(hidden):
+                logits = torch.zeros((*hidden.shape[:-1], 32), dtype=hidden.dtype)
+                logits[..., token] = 9
+                return logits
+
+            with patch.object(runtime._backbone.model, "lm_head", head):
+                row = exp.observe(runtime, case, "base", None)
+        self.assertEqual(row["generated_token_count"], 96)
+        self.assertEqual(row["extended"]["generated_token_count"], 192)
+        self.assertTrue(row["extended"]["prefix_consistent"])
+        self.assertEqual(row["extended"]["termination_reason"], "MAX_TOKEN_LIMIT_REACHED")
+        self.assertIsNone(row["extended"]["eos_window"])
+
+    def test_restart_import_matches_original_state_and_configuration(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bundle = root / "check.cell"
+            with open_fixture(root / "original", max_cells=1) as runtime:
+                case, head, _ = self.oracle_fixture(runtime)
+                with patch.object(runtime._backbone.model, "lm_head", head):
+                    first = exp.run_lanes(runtime, case, bundle=bundle)
+            with open_fixture(root / "restored", max_cells=1) as runtime:
+                with patch.object(runtime._backbone.model, "lm_head", head):
+                    second = exp.run_lanes(runtime, case, restored=bundle)
+            with self.assertRaisesRegex(RuntimeError, "fresh process"):
+                exp.restart_compare(first, second)
+            for row in (first, second):
+                row.update(fingerprints={"model": "same"}, runtime={"seed": 1})
+            second["pid"] += 1
+            pair = exp.restart_compare(first, second)
+            self.assertTrue(pair["same_state"] and pair["same_environment"])
+            self.assertTrue(all(block["tokens_equal"] for block in pair["lanes"].values()))
+            second["bundle_sha256"] = "bad"
+            with self.assertRaisesRegex(RuntimeError, "bundle bytes"):
+                exp.restart_compare(first, second)
+
+    def test_bootstrap_and_independent_gate_decisions(self):
+        entries = {lane: {"generation": dict(extraction_correct=1.0, complete_and_stopped=0.0,
+                                             question_echo=0.0, repetition=0.0),
+                          "selection_status": {"selector_uncalibrated": 2}, "correct_cell_selected": 0}
+                   for lane in exp.LANES}
+        paired = {f"{a}_minus_{b}": {"extraction_correct": {"ci95": [0.20, 1.0]}}
+                  for a, b in exp.PAIRS}
+        metrics = dict(n=2, lanes=entries, paired=paired, text_oracle_extraction_ci95=[.80, 1.])
+        gates = exp.evaluate_decisions(metrics, True)
+        self.assertEqual(gates["native_state_transfer"], "PASS")
+        self.assertTrue(gates["content_pass_generation_fail"])
+        self.assertEqual(gates["automatic_utilization"], "NOT_EVALUABLE_SELECTOR_UNCALIBRATED")
+        row = dict(seed=1, group="test", lanes={"a": {"generation": {"k": 1}}, "b": {"generation": {"k": 0}}})
+        self.assertEqual(exp.bootstrap([row], "a", "b", "generation", "k")["ci95"], [1, 1])
+        with self.assertRaises(ValueError):
+            exp.bootstrap([row, row], "a", "b", "generation", "k")
+
+    def test_collect_all_frozen_shards_in_fixture_order(self):
+        evidence = {f"panels/{name}.jsonl": (fixtures.FIXTURES / f"{name}.jsonl").read_bytes()
+                    for name in fixtures.SPLITS}
+        evidence.update({
+            "dataset_manifest.json": (fixtures.FIXTURES / "dataset_manifest.json").read_bytes(),
+            "generation_protocol.json": b"{}",
+            "tokenizer_preflight.json": b"{}",
+            "environment.json": b"{}",
+            "source_comparison.json": b"{}",
+        })
+
+        def recover(_repo, _source, index, _record):
+            history, holdout = (exp.shard_cases(self.panels[s], index) for s in fixtures.SPLITS)
+            restart = [case for case in holdout if case["id"] in self.manifest["restart_ids"]]
+            return {**evidence, **dict(zip(launch.ROWS, map(fixtures.jsonl_bytes, (history, holdout, restart)),
+                                          strict=True))}, {"index": index}
+
+        with TemporaryDirectory() as tmp, patch.object(launch, "recover_shard", side_effect=recover):
+            root = Path(tmp)
+            launch.collect(None, root, "source", dict.fromkeys(range(exp.SHARD_COUNT)))
+            actual = exp.read_rows(root / launch.ROWS[1])
+            self.assertEqual(actual, self.panels[fixtures.SPLITS[1]])
+            self.assertEqual(len(exp.read_rows(root / launch.ROWS[2])), 24)
+            self.assertEqual(len(json.loads((root / "shard_receipts.json").read_bytes())), exp.SHARD_COUNT)
+
+    def test_published_shard_discovery_rejects_duplicates_and_failed_attempts(self):
+        stem = "minicells-natural-answer-generalization-003-example"
+        prefix = "refs/heads/kaggle/" + stem + "-"
+        ok = f"sha\t{prefix}s0-0123456789ab\n"
+        failed = f"sha\t{prefix}s1-0123456789ab-failed\n"
+        with patch.object(launch, "git_output", return_value=failed + ok):
+            shards, final = launch.completed_refs(None, stem)
+        self.assertEqual(list(shards), [0])
+        self.assertIsNone(final)
+        with patch.object(launch, "git_output", return_value=ok + ok):
+            with self.assertRaisesRegex(RuntimeError, "Multiple"):
+                launch.completed_refs(None, stem)
+
+
+if __name__ == "__main__":
+    unittest.main()
