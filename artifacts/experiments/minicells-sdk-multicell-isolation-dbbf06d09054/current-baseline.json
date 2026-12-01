@@ -1,0 +1,2949 @@
+{
+  "archived": {
+    "retrieval": {
+      "recall_at_1": 0.6111111111111112,
+      "recall_at_2": 0.75,
+      "full_coverage_at_2": 0.6666666666666666
+    },
+    "historical_retrieval": {
+      "recall_at_1": 0.7222222222222222,
+      "recall_at_2": 0.8611111111111112,
+      "full_coverage_at_2": 0.8333333333333334
+    },
+    "scorer": "public joint Shared Read Output Norm",
+    "historical_scorer": "Routed Relative Residual",
+    "lane_valid": true,
+    "candidate_results": {
+      "single": {
+        "count": 9,
+        "historical_oracle_positive": 8,
+        "explicit_positive": 7,
+        "auto_positive": 5
+      },
+      "cross": {
+        "count": 6,
+        "historical_oracle_positive": 1,
+        "explicit_positive": 1,
+        "auto_positive": 1
+      },
+      "distractor": {
+        "count": 3,
+        "historical_oracle_positive": 3,
+        "explicit_positive": 3,
+        "auto_positive": 3
+      }
+    },
+    "passed": false
+  },
+  "frozen_cell_metrics": {
+    "recall_at_1": 0.6111111111111112,
+    "recall_at_2": 0.75,
+    "full_coverage_at_2": 0.6666666666666666,
+    "positive": {
+      "single": 7,
+      "cross": 1,
+      "distractor": 3
+    },
+    "auto_positive": 9
+  },
+  "cases": [
+    {
+      "seed": 104729,
+      "prompt": "Name the programming language associated with Nadia.",
+      "kind": "single",
+      "gold": "Julia",
+      "scores": {
+        "9fc95312-580d-436f-b3c8-19efc84edded": 0.022728633135557175,
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.02291838452219963,
+        "aa08aa6d-2943-4d32-b992-372298f314a7": 0.02373438887298107
+      },
+      "ranking": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+        "9fc95312-580d-436f-b3c8-19efc84edded"
+      ],
+      "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+      "top2": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+      ],
+      "gold_cells": [
+        "9fc95312-580d-436f-b3c8-19efc84edded"
+      ],
+      "gold_ranks": {
+        "9fc95312-580d-436f-b3c8-19efc84edded": 3
+      },
+      "oracle_margin": -2.234375238418579,
+      "encoding": {
+        "text": "Name the programming language associated with Nadia.\nAnswer:",
+        "input_ids": [
+          6620,
+          272,
+          16292,
+          3842,
+          5363,
+          395,
+          18973,
+          515,
+          28723,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            6620,
+            272,
+            16292,
+            3842,
+            5363,
+            395,
+            18973,
+            515,
+            28723
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Java": [
+            11639
+          ],
+          "Julia": [
+            19526
+          ]
+        }
+      },
+      "historical_margin": -1.6875,
+      "explicit": {
+        "selected_cells": [
+          "9fc95312-580d-436f-b3c8-19efc84edded"
+        ],
+        "token_logp": {
+          "Java": [
+            -3.0000836849212646
+          ],
+          "Julia": [
+            -5.234458923339844
+          ]
+        },
+        "total_logp": {
+          "Java": -3.0000836849212646,
+          "Julia": -5.234458923339844
+        },
+        "mean_logp": {
+          "Java": -3.0000836849212646,
+          "Julia": -5.234458923339844
+        },
+        "margin": -2.234375238418579,
+        "mean_margin": -2.234375238418579,
+        "target_positions": {
+          "Java": [
+            13
+          ],
+          "Julia": [
+            13
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+          "aa08aa6d-2943-4d32-b992-372298f314a7"
+        ],
+        "token_logp": {
+          "Java": [
+            -3.6264567375183105
+          ],
+          "Julia": [
+            -6.3139567375183105
+          ]
+        },
+        "total_logp": {
+          "Java": -3.6264567375183105,
+          "Julia": -6.3139567375183105
+        },
+        "mean_logp": {
+          "Java": -3.6264567375183105,
+          "Julia": -6.3139567375183105
+        },
+        "margin": -2.6875,
+        "mean_margin": -2.6875,
+        "target_positions": {
+          "Java": [
+            13
+          ],
+          "Julia": [
+            13
+          ]
+        }
+      }
+    },
+    {
+      "seed": 104729,
+      "prompt": "In which programming language was Vesper implemented?",
+      "kind": "single",
+      "gold": "Zig",
+      "scores": {
+        "9fc95312-580d-436f-b3c8-19efc84edded": 0.02271653339266777,
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.023722393438220024,
+        "aa08aa6d-2943-4d32-b992-372298f314a7": 0.024126358330249786
+      },
+      "ranking": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+        "9fc95312-580d-436f-b3c8-19efc84edded"
+      ],
+      "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+      "top2": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+      ],
+      "gold_cells": [
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+      ],
+      "gold_ranks": {
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 2
+      },
+      "oracle_margin": 1.606278344988823,
+      "encoding": {
+        "text": "In which programming language was Vesper implemented?\nAnswer:",
+        "input_ids": [
+          560,
+          690,
+          16292,
+          3842,
+          403,
+          550,
+          274,
+          487,
+          13492,
+          28804,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            560,
+            690,
+            16292,
+            3842,
+            403,
+            550,
+            274,
+            487,
+            13492,
+            28804
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Java": [
+            11639
+          ],
+          "Zig": [
+            1054,
+            326
+          ]
+        }
+      },
+      "historical_margin": 2.645654395222664,
+      "explicit": {
+        "selected_cells": [
+          "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+        ],
+        "token_logp": {
+          "Java": [
+            -3.4225568771362305
+          ],
+          "Zig": [
+            -1.6256818771362305,
+            -0.19059665501117706
+          ]
+        },
+        "total_logp": {
+          "Java": -3.4225568771362305,
+          "Zig": -1.8162785321474075
+        },
+        "mean_logp": {
+          "Java": -3.4225568771362305,
+          "Zig": -0.9081392660737038
+        },
+        "margin": 1.606278344988823,
+        "mean_margin": 2.5144176110625267,
+        "target_positions": {
+          "Java": [
+            14
+          ],
+          "Zig": [
+            14,
+            15
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+          "aa08aa6d-2943-4d32-b992-372298f314a7"
+        ],
+        "token_logp": {
+          "Java": [
+            -3.6313250064849854
+          ],
+          "Zig": [
+            -3.7250750064849854,
+            -0.35158583521842957
+          ]
+        },
+        "total_logp": {
+          "Java": -3.6313250064849854,
+          "Zig": -4.076660841703415
+        },
+        "mean_logp": {
+          "Java": -3.6313250064849854,
+          "Zig": -2.0383304208517075
+        },
+        "margin": -0.44533583521842957,
+        "mean_margin": 1.592994585633278,
+        "target_positions": {
+          "Java": [
+            14
+          ],
+          "Zig": [
+            14,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "seed": 104729,
+      "prompt": "Name the implementation language of Kestrel.",
+      "kind": "single",
+      "gold": "Elixir",
+      "scores": {
+        "9fc95312-580d-436f-b3c8-19efc84edded": 0.02226206287741661,
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.02306707762181759,
+        "aa08aa6d-2943-4d32-b992-372298f314a7": 0.024364136159420013
+      },
+      "ranking": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+        "9fc95312-580d-436f-b3c8-19efc84edded"
+      ],
+      "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+      "top2": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+      ],
+      "gold_cells": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7"
+      ],
+      "gold_ranks": {
+        "aa08aa6d-2943-4d32-b992-372298f314a7": 1
+      },
+      "oracle_margin": 2.6219813246279955,
+      "encoding": {
+        "text": "Name the implementation language of Kestrel.\nAnswer:",
+        "input_ids": [
+          6620,
+          272,
+          9786,
+          3842,
+          302,
+          524,
+          374,
+          3045,
+          28723,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            6620,
+            272,
+            9786,
+            3842,
+            302,
+            524,
+            374,
+            3045,
+            28723
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Elixir": [
+            1744,
+            833,
+            361
+          ],
+          "Java": [
+            11639
+          ]
+        }
+      },
+      "historical_margin": 2.830491508822888,
+      "explicit": {
+        "selected_cells": [
+          "aa08aa6d-2943-4d32-b992-372298f314a7"
+        ],
+        "token_logp": {
+          "Elixir": [
+            -1.8290529251098633,
+            -0.009511156938970089,
+            -0.00913251843303442
+          ],
+          "Java": [
+            -4.469677925109863
+          ]
+        },
+        "total_logp": {
+          "Elixir": -1.8476966004818678,
+          "Java": -4.469677925109863
+        },
+        "mean_logp": {
+          "Elixir": -0.6158988668272892,
+          "Java": -4.469677925109863
+        },
+        "margin": 2.6219813246279955,
+        "mean_margin": 3.853779058282574,
+        "target_positions": {
+          "Elixir": [
+            13,
+            14,
+            15
+          ],
+          "Java": [
+            13
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+          "aa08aa6d-2943-4d32-b992-372298f314a7"
+        ],
+        "token_logp": {
+          "Elixir": [
+            -3.7090611457824707,
+            -0.038175903260707855,
+            -0.012467424385249615
+          ],
+          "Java": [
+            -3.8340611457824707
+          ]
+        },
+        "total_logp": {
+          "Elixir": -3.759704473428428,
+          "Java": -3.8340611457824707
+        },
+        "mean_logp": {
+          "Elixir": -1.2532348244761427,
+          "Java": -3.8340611457824707
+        },
+        "margin": 0.07435667235404253,
+        "mean_margin": 2.5808263213063283,
+        "target_positions": {
+          "Elixir": [
+            13,
+            14,
+            15
+          ],
+          "Java": [
+            13
+          ]
+        }
+      }
+    },
+    {
+      "seed": 104729,
+      "prompt": "Give the profession of Nadia followed by the programming language of Vesper.",
+      "kind": "cross",
+      "gold": "architect and Zig",
+      "scores": {
+        "9fc95312-580d-436f-b3c8-19efc84edded": 0.023870334029197693,
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.024546440690755844,
+        "aa08aa6d-2943-4d32-b992-372298f314a7": 0.024971190840005875
+      },
+      "ranking": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+        "9fc95312-580d-436f-b3c8-19efc84edded"
+      ],
+      "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+      "top2": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+      ],
+      "gold_cells": [
+        "9fc95312-580d-436f-b3c8-19efc84edded",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+      ],
+      "gold_ranks": {
+        "9fc95312-580d-436f-b3c8-19efc84edded": 3,
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 2
+      },
+      "oracle_margin": 1.7810543477535248,
+      "encoding": {
+        "text": "Give the profession of Nadia followed by the programming language of Vesper.\nAnswer:",
+        "input_ids": [
+          16104,
+          272,
+          7585,
+          302,
+          18973,
+          515,
+          4961,
+          486,
+          272,
+          16292,
+          3842,
+          302,
+          550,
+          274,
+          487,
+          28723,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            16104,
+            272,
+            7585,
+            302,
+            18973,
+            515,
+            4961,
+            486,
+            272,
+            16292,
+            3842,
+            302,
+            550,
+            274,
+            487,
+            28723
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "architect and Zig": [
+            7821,
+            304,
+            1054,
+            326
+          ],
+          "developer and Java": [
+            21782,
+            304,
+            11639
+          ]
+        }
+      },
+      "historical_margin": 3.4675159752368927,
+      "explicit": {
+        "selected_cells": [
+          "9fc95312-580d-436f-b3c8-19efc84edded",
+          "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+        ],
+        "token_logp": {
+          "architect and Zig": [
+            -8.62258243560791,
+            -4.008184432983398,
+            -6.543319225311279,
+            -0.4310814440250397
+          ],
+          "developer and Java": [
+            -10.58351993560791,
+            -3.99295711517334,
+            -6.809744834899902
+          ]
+        },
+        "total_logp": {
+          "architect and Zig": -19.605167537927628,
+          "developer and Java": -21.386221885681152
+        },
+        "mean_logp": {
+          "architect and Zig": -4.901291884481907,
+          "developer and Java": -7.128740628560384
+        },
+        "margin": 1.7810543477535248,
+        "mean_margin": 2.227448744078477,
+        "target_positions": {
+          "architect and Zig": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "developer and Java": [
+            20,
+            21,
+            22
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+          "aa08aa6d-2943-4d32-b992-372298f314a7"
+        ],
+        "token_logp": {
+          "architect and Zig": [
+            -10.097637176513672,
+            -4.258279800415039,
+            -6.672140121459961,
+            -0.5700538158416748
+          ],
+          "developer and Java": [
+            -10.800762176513672,
+            -4.0034685134887695,
+            -7.01257848739624
+          ]
+        },
+        "total_logp": {
+          "architect and Zig": -21.598110914230347,
+          "developer and Java": -21.81680917739868
+        },
+        "mean_logp": {
+          "architect and Zig": -5.399527728557587,
+          "developer and Java": -7.2722697257995605
+        },
+        "margin": 0.21869826316833496,
+        "mean_margin": 1.8727419972419739,
+        "target_positions": {
+          "architect and Zig": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "developer and Java": [
+            20,
+            21,
+            22
+          ]
+        }
+      }
+    },
+    {
+      "seed": 104729,
+      "prompt": "List the programming languages of Vesper, then Kestrel.",
+      "kind": "cross",
+      "gold": "Zig and Elixir",
+      "scores": {
+        "9fc95312-580d-436f-b3c8-19efc84edded": 0.023531576618552208,
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.024516794830560684,
+        "aa08aa6d-2943-4d32-b992-372298f314a7": 0.025320813059806824
+      },
+      "ranking": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+        "9fc95312-580d-436f-b3c8-19efc84edded"
+      ],
+      "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+      "top2": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+      ],
+      "gold_cells": [
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+        "aa08aa6d-2943-4d32-b992-372298f314a7"
+      ],
+      "gold_ranks": {
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 2,
+        "aa08aa6d-2943-4d32-b992-372298f314a7": 1
+      },
+      "oracle_margin": -2.760785455117002,
+      "encoding": {
+        "text": "List the programming languages of Vesper, then Kestrel.\nAnswer:",
+        "input_ids": [
+          3231,
+          272,
+          16292,
+          14028,
+          302,
+          550,
+          274,
+          487,
+          28725,
+          868,
+          524,
+          374,
+          3045,
+          28723,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            3231,
+            272,
+            16292,
+            14028,
+            302,
+            550,
+            274,
+            487,
+            28725,
+            868,
+            524,
+            374,
+            3045,
+            28723
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Java and C": [
+            11639,
+            304,
+            334
+          ],
+          "Zig and Elixir": [
+            1054,
+            326,
+            304,
+            1744,
+            833,
+            361
+          ]
+        }
+      },
+      "historical_margin": -3.9586490138899535,
+      "explicit": {
+        "selected_cells": [
+          "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+          "aa08aa6d-2943-4d32-b992-372298f314a7"
+        ],
+        "token_logp": {
+          "Java and C": [
+            -6.819756507873535,
+            -3.2598679065704346,
+            -1.1683622598648071
+          ],
+          "Zig and Elixir": [
+            -6.007256507873535,
+            -0.4554874897003174,
+            -3.926528215408325,
+            -3.5790205001831055,
+            -0.03698863089084625,
+            -0.0034907853696495295
+          ]
+        },
+        "total_logp": {
+          "Java and C": -11.247986674308777,
+          "Zig and Elixir": -14.008772129425779
+        },
+        "mean_logp": {
+          "Java and C": -3.749328891436259,
+          "Zig and Elixir": -2.3347953549042963
+        },
+        "margin": -2.760785455117002,
+        "mean_margin": 1.4145335365319625,
+        "target_positions": {
+          "Java and C": [
+            18,
+            19,
+            20
+          ],
+          "Zig and Elixir": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+          "aa08aa6d-2943-4d32-b992-372298f314a7"
+        ],
+        "token_logp": {
+          "Java and C": [
+            -6.819756507873535,
+            -3.2598679065704346,
+            -1.1683622598648071
+          ],
+          "Zig and Elixir": [
+            -6.007256507873535,
+            -0.4554874897003174,
+            -3.926528215408325,
+            -3.5790205001831055,
+            -0.03698863089084625,
+            -0.0034907853696495295
+          ]
+        },
+        "total_logp": {
+          "Java and C": -11.247986674308777,
+          "Zig and Elixir": -14.008772129425779
+        },
+        "mean_logp": {
+          "Java and C": -3.749328891436259,
+          "Zig and Elixir": -2.3347953549042963
+        },
+        "margin": -2.760785455117002,
+        "mean_margin": 1.4145335365319625,
+        "target_positions": {
+          "Java and C": [
+            18,
+            19,
+            20
+          ],
+          "Zig and Elixir": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      }
+    },
+    {
+      "seed": 104729,
+      "prompt": "Ignore Vesper. What is the implementation language of the traffic analysis project?",
+      "kind": "distractor",
+      "gold": "Elixir",
+      "scores": {
+        "9fc95312-580d-436f-b3c8-19efc84edded": 0.023710552603006363,
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.024821732193231583,
+        "aa08aa6d-2943-4d32-b992-372298f314a7": 0.025354018434882164
+      },
+      "ranking": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+        "9fc95312-580d-436f-b3c8-19efc84edded"
+      ],
+      "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+      "top2": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7",
+        "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+      ],
+      "gold_cells": [
+        "aa08aa6d-2943-4d32-b992-372298f314a7"
+      ],
+      "gold_ranks": {
+        "aa08aa6d-2943-4d32-b992-372298f314a7": 1
+      },
+      "oracle_margin": 3.6249937815591693,
+      "encoding": {
+        "text": "Ignore Vesper. What is the implementation language of the traffic analysis project?\nAnswer:",
+        "input_ids": [
+          15923,
+          431,
+          550,
+          274,
+          487,
+          28723,
+          1824,
+          349,
+          272,
+          9786,
+          3842,
+          302,
+          272,
+          8475,
+          5643,
+          2488,
+          28804,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            15923,
+            431,
+            550,
+            274,
+            487,
+            28723,
+            1824,
+            349,
+            272,
+            9786,
+            3842,
+            302,
+            272,
+            8475,
+            5643,
+            2488,
+            28804
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Elixir": [
+            1744,
+            833,
+            361
+          ],
+          "Java": [
+            11639
+          ]
+        }
+      },
+      "historical_margin": 3.2365145897492766,
+      "explicit": {
+        "selected_cells": [
+          "aa08aa6d-2943-4d32-b992-372298f314a7"
+        ],
+        "token_logp": {
+          "Elixir": [
+            -1.5858289003372192,
+            -0.007707263343036175,
+            -0.007923835888504982
+          ],
+          "Java": [
+            -5.22645378112793
+          ]
+        },
+        "total_logp": {
+          "Elixir": -1.6014599995687604,
+          "Java": -5.22645378112793
+        },
+        "mean_logp": {
+          "Elixir": -0.5338199998562535,
+          "Java": -5.22645378112793
+        },
+        "margin": 3.6249937815591693,
+        "mean_margin": 4.6926337812716765,
+        "target_positions": {
+          "Elixir": [
+            21,
+            22,
+            23
+          ],
+          "Java": [
+            21
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+          "aa08aa6d-2943-4d32-b992-372298f314a7"
+        ],
+        "token_logp": {
+          "Elixir": [
+            -3.5574851036071777,
+            -0.04423082619905472,
+            -0.006825583986938
+          ],
+          "Java": [
+            -4.791860103607178
+          ]
+        },
+        "total_logp": {
+          "Elixir": -3.6085415137931705,
+          "Java": -4.791860103607178
+        },
+        "mean_logp": {
+          "Elixir": -1.2028471712643902,
+          "Java": -4.791860103607178
+        },
+        "margin": 1.1833185898140073,
+        "mean_margin": 3.5890129323427873,
+        "target_positions": {
+          "Elixir": [
+            21,
+            22,
+            23
+          ],
+          "Java": [
+            21
+          ]
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "prompt": "Name the programming language associated with Hugo.",
+      "kind": "single",
+      "gold": "R",
+      "scores": {
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.023285306990146637,
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.023387832567095757,
+        "bec10bb9-5592-45dd-9145-140a8e020397": 0.022511422634124756
+      },
+      "ranking": [
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+        "bec10bb9-5592-45dd-9145-140a8e020397"
+      ],
+      "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+      "top2": [
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+      ],
+      "gold_cells": [
+        "bec10bb9-5592-45dd-9145-140a8e020397"
+      ],
+      "gold_ranks": {
+        "bec10bb9-5592-45dd-9145-140a8e020397": 3
+      },
+      "oracle_margin": 0.0,
+      "encoding": {
+        "text": "Name the programming language associated with Hugo.\nAnswer:",
+        "input_ids": [
+          6620,
+          272,
+          16292,
+          3842,
+          5363,
+          395,
+          24875,
+          28723,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            6620,
+            272,
+            16292,
+            3842,
+            5363,
+            395,
+            24875,
+            28723
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Java": [
+            11639
+          ],
+          "R": [
+            399
+          ]
+        }
+      },
+      "historical_margin": 0.015625,
+      "explicit": {
+        "selected_cells": [
+          "bec10bb9-5592-45dd-9145-140a8e020397"
+        ],
+        "token_logp": {
+          "Java": [
+            -3.3390910625457764
+          ],
+          "R": [
+            -3.3390910625457764
+          ]
+        },
+        "total_logp": {
+          "Java": -3.3390910625457764,
+          "R": -3.3390910625457764
+        },
+        "mean_logp": {
+          "Java": -3.3390910625457764,
+          "R": -3.3390910625457764
+        },
+        "margin": 0.0,
+        "mean_margin": 0.0,
+        "target_positions": {
+          "Java": [
+            12
+          ],
+          "R": [
+            12
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+          "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+        ],
+        "token_logp": {
+          "Java": [
+            -4.340424537658691
+          ],
+          "R": [
+            -5.715424537658691
+          ]
+        },
+        "total_logp": {
+          "Java": -4.340424537658691,
+          "R": -5.715424537658691
+        },
+        "mean_logp": {
+          "Java": -4.340424537658691,
+          "R": -5.715424537658691
+        },
+        "margin": -1.375,
+        "mean_margin": -1.375,
+        "target_positions": {
+          "Java": [
+            12
+          ],
+          "R": [
+            12
+          ]
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "prompt": "In which programming language was Norvan implemented?",
+      "kind": "single",
+      "gold": "Swift",
+      "scores": {
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.023686667904257774,
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.02414609305560589,
+        "bec10bb9-5592-45dd-9145-140a8e020397": 0.02272978238761425
+      },
+      "ranking": [
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+        "bec10bb9-5592-45dd-9145-140a8e020397"
+      ],
+      "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+      "top2": [
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+      ],
+      "gold_cells": [
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+      ],
+      "gold_ranks": {
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1
+      },
+      "oracle_margin": 4.217319200979546,
+      "encoding": {
+        "text": "In which programming language was Norvan implemented?\nAnswer:",
+        "input_ids": [
+          560,
+          690,
+          16292,
+          3842,
+          403,
+          4953,
+          7675,
+          13492,
+          28804,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            560,
+            690,
+            16292,
+            3842,
+            403,
+            4953,
+            7675,
+            13492,
+            28804
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Java": [
+            11639
+          ],
+          "Swift": [
+            3904,
+            1795
+          ]
+        }
+      },
+      "historical_margin": 2.670057887560688,
+      "explicit": {
+        "selected_cells": [
+          "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+        ],
+        "token_logp": {
+          "Java": [
+            -5.245306968688965
+          ],
+          "Swift": [
+            -1.026557207107544,
+            -0.001430560601875186
+          ]
+        },
+        "total_logp": {
+          "Java": -5.245306968688965,
+          "Swift": -1.0279877677094191
+        },
+        "mean_logp": {
+          "Java": -5.245306968688965,
+          "Swift": -0.5139938838547096
+        },
+        "margin": 4.217319200979546,
+        "mean_margin": 4.731313084834255,
+        "target_positions": {
+          "Java": [
+            13
+          ],
+          "Swift": [
+            13,
+            14
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+          "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+        ],
+        "token_logp": {
+          "Java": [
+            -3.6425623893737793
+          ],
+          "Swift": [
+            -2.4550623893737793,
+            -0.0013797297142446041
+          ]
+        },
+        "total_logp": {
+          "Java": -3.6425623893737793,
+          "Swift": -2.456442119088024
+        },
+        "mean_logp": {
+          "Java": -3.6425623893737793,
+          "Swift": -1.228221059544012
+        },
+        "margin": 1.1861202702857554,
+        "mean_margin": 2.4143413298297673,
+        "target_positions": {
+          "Java": [
+            13
+          ],
+          "Swift": [
+            13,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "prompt": "Name the implementation language of Ternix.",
+      "kind": "single",
+      "gold": "Dart",
+      "scores": {
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.023973513394594193,
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.023763850331306458,
+        "bec10bb9-5592-45dd-9145-140a8e020397": 0.022318994626402855
+      },
+      "ranking": [
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+        "bec10bb9-5592-45dd-9145-140a8e020397"
+      ],
+      "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+      "top2": [
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+      ],
+      "gold_cells": [
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+      ],
+      "gold_ranks": {
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 1
+      },
+      "oracle_margin": 0.3312464877963066,
+      "encoding": {
+        "text": "Name the implementation language of Ternix.\nAnswer:",
+        "input_ids": [
+          6620,
+          272,
+          9786,
+          3842,
+          302,
+          320,
+          1173,
+          833,
+          28723,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            6620,
+            272,
+            9786,
+            3842,
+            302,
+            320,
+            1173,
+            833,
+            28723
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Dart": [
+            384,
+            444
+          ],
+          "Java": [
+            11639
+          ]
+        }
+      },
+      "historical_margin": 1.559367224574089,
+      "explicit": {
+        "selected_cells": [
+          "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+        ],
+        "token_logp": {
+          "Dart": [
+            -2.307215929031372,
+            -0.12187851220369339
+          ],
+          "Java": [
+            -2.760340929031372
+          ]
+        },
+        "total_logp": {
+          "Dart": -2.4290944412350655,
+          "Java": -2.760340929031372
+        },
+        "mean_logp": {
+          "Dart": -1.2145472206175327,
+          "Java": -2.760340929031372
+        },
+        "margin": 0.3312464877963066,
+        "mean_margin": 1.5457937084138393,
+        "target_positions": {
+          "Dart": [
+            13,
+            14
+          ],
+          "Java": [
+            13
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+          "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+        ],
+        "token_logp": {
+          "Dart": [
+            -3.4941701889038086,
+            -0.3888190686702728
+          ],
+          "Java": [
+            -3.4316701889038086
+          ]
+        },
+        "total_logp": {
+          "Dart": -3.8829892575740814,
+          "Java": -3.4316701889038086
+        },
+        "mean_logp": {
+          "Dart": -1.9414946287870407,
+          "Java": -3.4316701889038086
+        },
+        "margin": -0.4513190686702728,
+        "mean_margin": 1.4901755601167679,
+        "target_positions": {
+          "Dart": [
+            13,
+            14
+          ],
+          "Java": [
+            13
+          ]
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "prompt": "Give the profession of Hugo followed by the programming language of Norvan.",
+      "kind": "cross",
+      "gold": "chemist and Swift",
+      "scores": {
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.024448737502098083,
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.02490280568599701,
+        "bec10bb9-5592-45dd-9145-140a8e020397": 0.023790966719388962
+      },
+      "ranking": [
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+        "bec10bb9-5592-45dd-9145-140a8e020397"
+      ],
+      "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+      "top2": [
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+      ],
+      "gold_cells": [
+        "bec10bb9-5592-45dd-9145-140a8e020397",
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+      ],
+      "gold_ranks": {
+        "bec10bb9-5592-45dd-9145-140a8e020397": 3,
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1
+      },
+      "oracle_margin": -2.037801768630743,
+      "encoding": {
+        "text": "Give the profession of Hugo followed by the programming language of Norvan.\nAnswer:",
+        "input_ids": [
+          16104,
+          272,
+          7585,
+          302,
+          24875,
+          4961,
+          486,
+          272,
+          16292,
+          3842,
+          302,
+          4953,
+          7675,
+          28723,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            16104,
+            272,
+            7585,
+            302,
+            24875,
+            4961,
+            486,
+            272,
+            16292,
+            3842,
+            302,
+            4953,
+            7675,
+            28723
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "chemist and Swift": [
+            7462,
+            392,
+            304,
+            3904,
+            1795
+          ],
+          "developer and Java": [
+            21782,
+            304,
+            11639
+          ]
+        }
+      },
+      "historical_margin": -0.8159989267587662,
+      "explicit": {
+        "selected_cells": [
+          "bec10bb9-5592-45dd-9145-140a8e020397",
+          "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+        ],
+        "token_logp": {
+          "chemist and Swift": [
+            -10.696098327636719,
+            -0.7609227299690247,
+            -3.735478639602661,
+            -7.463111877441406,
+            -0.05358048900961876
+          ],
+          "developer and Java": [
+            -10.266410827636719,
+            -3.9029643535614014,
+            -6.502015113830566
+          ]
+        },
+        "total_logp": {
+          "chemist and Swift": -22.70919206365943,
+          "developer and Java": -20.671390295028687
+        },
+        "mean_logp": {
+          "chemist and Swift": -4.541838412731886,
+          "developer and Java": -6.8904634316762285
+        },
+        "margin": -2.037801768630743,
+        "mean_margin": 2.3486250189443423,
+        "target_positions": {
+          "chemist and Swift": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "developer and Java": [
+            18,
+            19,
+            20
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+          "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+        ],
+        "token_logp": {
+          "chemist and Swift": [
+            -13.987675666809082,
+            -2.1453254222869873,
+            -3.206819534301758,
+            -8.686164855957031,
+            -0.09784862399101257
+          ],
+          "developer and Java": [
+            -9.925175666809082,
+            -3.839784860610962,
+            -6.461624622344971
+          ]
+        },
+        "total_logp": {
+          "chemist and Swift": -28.12383410334587,
+          "developer and Java": -20.226585149765015
+        },
+        "mean_logp": {
+          "chemist and Swift": -5.6247668206691745,
+          "developer and Java": -6.742195049921672
+        },
+        "margin": -7.897248953580856,
+        "mean_margin": 1.1174282292524973,
+        "target_positions": {
+          "chemist and Swift": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "developer and Java": [
+            18,
+            19,
+            20
+          ]
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "prompt": "List the programming languages of Norvan, then Ternix.",
+      "kind": "cross",
+      "gold": "Swift and Dart",
+      "scores": {
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.02470698021352291,
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.02487393468618393,
+        "bec10bb9-5592-45dd-9145-140a8e020397": 0.02329143136739731
+      },
+      "ranking": [
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+        "bec10bb9-5592-45dd-9145-140a8e020397"
+      ],
+      "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+      "top2": [
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+      ],
+      "gold_cells": [
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+      ],
+      "gold_ranks": {
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1,
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 2
+      },
+      "oracle_margin": -2.2851104056462646,
+      "encoding": {
+        "text": "List the programming languages of Norvan, then Ternix.\nAnswer:",
+        "input_ids": [
+          3231,
+          272,
+          16292,
+          14028,
+          302,
+          4953,
+          7675,
+          28725,
+          868,
+          320,
+          1173,
+          833,
+          28723,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            3231,
+            272,
+            16292,
+            14028,
+            302,
+            4953,
+            7675,
+            28725,
+            868,
+            320,
+            1173,
+            833,
+            28723
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Java and C": [
+            11639,
+            304,
+            334
+          ],
+          "Swift and Dart": [
+            3904,
+            1795,
+            304,
+            384,
+            444
+          ]
+        }
+      },
+      "historical_margin": -2.9960194351151586,
+      "explicit": {
+        "selected_cells": [
+          "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+          "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+        ],
+        "token_logp": {
+          "Java and C": [
+            -6.129352569580078,
+            -3.378368854522705,
+            -0.9228705763816833
+          ],
+          "Swift and Dart": [
+            -4.988727569580078,
+            -0.006801075302064419,
+            -3.7300593852996826,
+            -3.9735612869262695,
+            -0.016553089022636414
+          ]
+        },
+        "total_logp": {
+          "Java and C": -10.430592000484467,
+          "Swift and Dart": -12.715702406130731
+        },
+        "mean_logp": {
+          "Java and C": -3.476864000161489,
+          "Swift and Dart": -2.543140481226146
+        },
+        "margin": -2.2851104056462646,
+        "mean_margin": 0.9337235189353428,
+        "target_positions": {
+          "Java and C": [
+            17,
+            18,
+            19
+          ],
+          "Swift and Dart": [
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+          "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+        ],
+        "token_logp": {
+          "Java and C": [
+            -6.129352569580078,
+            -3.378368854522705,
+            -0.9228705763816833
+          ],
+          "Swift and Dart": [
+            -4.988727569580078,
+            -0.006801075302064419,
+            -3.7300593852996826,
+            -3.9735612869262695,
+            -0.016553089022636414
+          ]
+        },
+        "total_logp": {
+          "Java and C": -10.430592000484467,
+          "Swift and Dart": -12.715702406130731
+        },
+        "mean_logp": {
+          "Java and C": -3.476864000161489,
+          "Swift and Dart": -2.543140481226146
+        },
+        "margin": -2.2851104056462646,
+        "mean_margin": 0.9337235189353428,
+        "target_positions": {
+          "Java and C": [
+            17,
+            18,
+            19
+          ],
+          "Swift and Dart": [
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "prompt": "Ignore Norvan. What is the implementation language of the secure messaging project?",
+      "kind": "distractor",
+      "gold": "Dart",
+      "scores": {
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.025530314072966576,
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.02591547928750515,
+        "bec10bb9-5592-45dd-9145-140a8e020397": 0.024344131350517273
+      },
+      "ranking": [
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+        "bec10bb9-5592-45dd-9145-140a8e020397"
+      ],
+      "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+      "top2": [
+        "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+      ],
+      "gold_cells": [
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+      ],
+      "gold_ranks": {
+        "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 2
+      },
+      "oracle_margin": 2.1430025473237038,
+      "encoding": {
+        "text": "Ignore Norvan. What is the implementation language of the secure messaging project?\nAnswer:",
+        "input_ids": [
+          15923,
+          431,
+          4953,
+          7675,
+          28723,
+          1824,
+          349,
+          272,
+          9786,
+          3842,
+          302,
+          272,
+          8760,
+          4687,
+          4054,
+          2488,
+          28804,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            15923,
+            431,
+            4953,
+            7675,
+            28723,
+            1824,
+            349,
+            272,
+            9786,
+            3842,
+            302,
+            272,
+            8760,
+            4687,
+            4054,
+            2488,
+            28804
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Dart": [
+            384,
+            444
+          ],
+          "Java": [
+            11639
+          ]
+        }
+      },
+      "historical_margin": 1.8851025514304638,
+      "explicit": {
+        "selected_cells": [
+          "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+        ],
+        "token_logp": {
+          "Dart": [
+            -1.5841981172561646,
+            -0.028872333467006683
+          ],
+          "Java": [
+            -3.756072998046875
+          ]
+        },
+        "total_logp": {
+          "Dart": -1.6130704507231712,
+          "Java": -3.756072998046875
+        },
+        "mean_logp": {
+          "Dart": -0.8065352253615856,
+          "Java": -3.756072998046875
+        },
+        "margin": 2.1430025473237038,
+        "mean_margin": 2.9495377726852894,
+        "target_positions": {
+          "Dart": [
+            21,
+            22
+          ],
+          "Java": [
+            21
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+          "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+        ],
+        "token_logp": {
+          "Dart": [
+            -3.1608476638793945,
+            -0.09896162897348404
+          ],
+          "Java": [
+            -4.4264726638793945
+          ]
+        },
+        "total_logp": {
+          "Dart": -3.2598092928528786,
+          "Java": -4.4264726638793945
+        },
+        "mean_logp": {
+          "Dart": -1.6299046464264393,
+          "Java": -4.4264726638793945
+        },
+        "margin": 1.166663371026516,
+        "mean_margin": 2.7965680174529552,
+        "target_positions": {
+          "Dart": [
+            21,
+            22
+          ],
+          "Java": [
+            21
+          ]
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "prompt": "Name the programming language associated with Sofia.",
+      "kind": "single",
+      "gold": "Python",
+      "scores": {
+        "3d3998e9-2b54-458b-94c1-e1c450167034": 0.024182647466659546,
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.023926522582769394,
+        "8dee9749-cf29-4f21-94d5-fe87012973de": 0.02360275387763977
+      },
+      "ranking": [
+        "3d3998e9-2b54-458b-94c1-e1c450167034",
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+        "8dee9749-cf29-4f21-94d5-fe87012973de"
+      ],
+      "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+      "top2": [
+        "3d3998e9-2b54-458b-94c1-e1c450167034",
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+      ],
+      "gold_cells": [
+        "8dee9749-cf29-4f21-94d5-fe87012973de"
+      ],
+      "gold_ranks": {
+        "8dee9749-cf29-4f21-94d5-fe87012973de": 3
+      },
+      "oracle_margin": 2.21875,
+      "encoding": {
+        "text": "Name the programming language associated with Sofia.\nAnswer:",
+        "input_ids": [
+          6620,
+          272,
+          16292,
+          3842,
+          5363,
+          395,
+          21918,
+          515,
+          28723,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            6620,
+            272,
+            16292,
+            3842,
+            5363,
+            395,
+            21918,
+            515,
+            28723
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Java": [
+            11639
+          ],
+          "Python": [
+            21366
+          ]
+        }
+      },
+      "historical_margin": 1.671875,
+      "explicit": {
+        "selected_cells": [
+          "8dee9749-cf29-4f21-94d5-fe87012973de"
+        ],
+        "token_logp": {
+          "Java": [
+            -3.547966241836548
+          ],
+          "Python": [
+            -1.3292162418365479
+          ]
+        },
+        "total_logp": {
+          "Java": -3.547966241836548,
+          "Python": -1.3292162418365479
+        },
+        "mean_logp": {
+          "Java": -3.547966241836548,
+          "Python": -1.3292162418365479
+        },
+        "margin": 2.21875,
+        "mean_margin": 2.21875,
+        "target_positions": {
+          "Java": [
+            13
+          ],
+          "Python": [
+            13
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "3d3998e9-2b54-458b-94c1-e1c450167034",
+          "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+        ],
+        "token_logp": {
+          "Java": [
+            -4.52337646484375
+          ],
+          "Python": [
+            -4.24212646484375
+          ]
+        },
+        "total_logp": {
+          "Java": -4.52337646484375,
+          "Python": -4.24212646484375
+        },
+        "mean_logp": {
+          "Java": -4.52337646484375,
+          "Python": -4.24212646484375
+        },
+        "margin": 0.28125,
+        "mean_margin": 0.28125,
+        "target_positions": {
+          "Java": [
+            13
+          ],
+          "Python": [
+            13
+          ]
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "prompt": "In which programming language was Ulmar implemented?",
+      "kind": "single",
+      "gold": "OCaml",
+      "scores": {
+        "3d3998e9-2b54-458b-94c1-e1c450167034": 0.02442348748445511,
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.02389894425868988,
+        "8dee9749-cf29-4f21-94d5-fe87012973de": 0.023270409554243088
+      },
+      "ranking": [
+        "3d3998e9-2b54-458b-94c1-e1c450167034",
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+        "8dee9749-cf29-4f21-94d5-fe87012973de"
+      ],
+      "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+      "top2": [
+        "3d3998e9-2b54-458b-94c1-e1c450167034",
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+      ],
+      "gold_cells": [
+        "3d3998e9-2b54-458b-94c1-e1c450167034"
+      ],
+      "gold_ranks": {
+        "3d3998e9-2b54-458b-94c1-e1c450167034": 1
+      },
+      "oracle_margin": 2.8023676776792854,
+      "encoding": {
+        "text": "In which programming language was Ulmar implemented?\nAnswer:",
+        "input_ids": [
+          560,
+          690,
+          16292,
+          3842,
+          403,
+          12063,
+          3479,
+          13492,
+          28804,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            560,
+            690,
+            16292,
+            3842,
+            403,
+            12063,
+            3479,
+            13492,
+            28804
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Java": [
+            11639
+          ],
+          "OCaml": [
+            451,
+            11658,
+            28714
+          ]
+        }
+      },
+      "historical_margin": 3.1840384855750017,
+      "explicit": {
+        "selected_cells": [
+          "3d3998e9-2b54-458b-94c1-e1c450167034"
+        ],
+        "token_logp": {
+          "Java": [
+            -4.661785125732422
+          ],
+          "OCaml": [
+            -1.786785364151001,
+            -0.07211830466985703,
+            -0.0005137792322784662
+          ]
+        },
+        "total_logp": {
+          "Java": -4.661785125732422,
+          "OCaml": -1.8594174480531365
+        },
+        "mean_logp": {
+          "Java": -4.661785125732422,
+          "OCaml": -0.6198058160177121
+        },
+        "margin": 2.8023676776792854,
+        "mean_margin": 4.041979309714709,
+        "target_positions": {
+          "Java": [
+            13
+          ],
+          "OCaml": [
+            13,
+            14,
+            15
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "3d3998e9-2b54-458b-94c1-e1c450167034",
+          "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+        ],
+        "token_logp": {
+          "Java": [
+            -4.479921817779541
+          ],
+          "OCaml": [
+            -3.558046817779541,
+            -0.11023009568452835,
+            -0.0005392765742726624
+          ]
+        },
+        "total_logp": {
+          "Java": -4.479921817779541,
+          "OCaml": -3.668816190038342
+        },
+        "mean_logp": {
+          "Java": -4.479921817779541,
+          "OCaml": -1.2229387300127808
+        },
+        "margin": 0.811105627741199,
+        "mean_margin": 3.25698308776676,
+        "target_positions": {
+          "Java": [
+            13
+          ],
+          "OCaml": [
+            13,
+            14,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "prompt": "Name the implementation language of Bexar.",
+      "kind": "single",
+      "gold": "Haskell",
+      "scores": {
+        "3d3998e9-2b54-458b-94c1-e1c450167034": 0.02418067678809166,
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.02431650273501873,
+        "8dee9749-cf29-4f21-94d5-fe87012973de": 0.023005615919828415
+      },
+      "ranking": [
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+        "3d3998e9-2b54-458b-94c1-e1c450167034",
+        "8dee9749-cf29-4f21-94d5-fe87012973de"
+      ],
+      "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+      "top2": [
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+        "3d3998e9-2b54-458b-94c1-e1c450167034"
+      ],
+      "gold_cells": [
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+      ],
+      "gold_ranks": {
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17": 1
+      },
+      "oracle_margin": 2.55349442595616,
+      "encoding": {
+        "text": "Name the implementation language of Bexar.\nAnswer:",
+        "input_ids": [
+          6620,
+          272,
+          9786,
+          3842,
+          302,
+          365,
+          720,
+          283,
+          28723,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            6620,
+            272,
+            9786,
+            3842,
+            302,
+            365,
+            720,
+            283,
+            28723
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Haskell": [
+            382,
+            1152,
+            479
+          ],
+          "Java": [
+            11639
+          ]
+        }
+      },
+      "historical_margin": 2.799925880972296,
+      "explicit": {
+        "selected_cells": [
+          "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+        ],
+        "token_logp": {
+          "Haskell": [
+            -2.187520980834961,
+            -0.019796064123511314,
+            -0.0048345099203288555
+          ],
+          "Java": [
+            -4.765645980834961
+          ]
+        },
+        "total_logp": {
+          "Haskell": -2.212151554878801,
+          "Java": -4.765645980834961
+        },
+        "mean_logp": {
+          "Haskell": -0.7373838516262671,
+          "Java": -4.765645980834961
+        },
+        "margin": 2.55349442595616,
+        "mean_margin": 4.028262129208694,
+        "target_positions": {
+          "Haskell": [
+            13,
+            14,
+            15
+          ],
+          "Java": [
+            13
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "3d3998e9-2b54-458b-94c1-e1c450167034",
+          "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+        ],
+        "token_logp": {
+          "Haskell": [
+            -3.354854106903076,
+            -0.01843509078025818,
+            -0.004548085853457451
+          ],
+          "Java": [
+            -4.354854106903076
+          ]
+        },
+        "total_logp": {
+          "Haskell": -3.377837283536792,
+          "Java": -4.354854106903076
+        },
+        "mean_logp": {
+          "Haskell": -1.1259457611789305,
+          "Java": -4.354854106903076
+        },
+        "margin": 0.9770168233662844,
+        "mean_margin": 3.228908345724146,
+        "target_positions": {
+          "Haskell": [
+            13,
+            14,
+            15
+          ],
+          "Java": [
+            13
+          ]
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "prompt": "Give the profession of Sofia followed by the programming language of Ulmar.",
+      "kind": "cross",
+      "gold": "statistician and OCaml",
+      "scores": {
+        "3d3998e9-2b54-458b-94c1-e1c450167034": 0.025675896555185318,
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.025234363973140717,
+        "8dee9749-cf29-4f21-94d5-fe87012973de": 0.024831648916006088
+      },
+      "ranking": [
+        "3d3998e9-2b54-458b-94c1-e1c450167034",
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+        "8dee9749-cf29-4f21-94d5-fe87012973de"
+      ],
+      "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+      "top2": [
+        "3d3998e9-2b54-458b-94c1-e1c450167034",
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+      ],
+      "gold_cells": [
+        "8dee9749-cf29-4f21-94d5-fe87012973de",
+        "3d3998e9-2b54-458b-94c1-e1c450167034"
+      ],
+      "gold_ranks": {
+        "8dee9749-cf29-4f21-94d5-fe87012973de": 3,
+        "3d3998e9-2b54-458b-94c1-e1c450167034": 1
+      },
+      "oracle_margin": -1.8303641465026885,
+      "encoding": {
+        "text": "Give the profession of Sofia followed by the programming language of Ulmar.\nAnswer:",
+        "input_ids": [
+          16104,
+          272,
+          7585,
+          302,
+          21918,
+          515,
+          4961,
+          486,
+          272,
+          16292,
+          3842,
+          302,
+          12063,
+          3479,
+          28723,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            16104,
+            272,
+            7585,
+            302,
+            21918,
+            515,
+            4961,
+            486,
+            272,
+            16292,
+            3842,
+            302,
+            12063,
+            3479,
+            28723
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "developer and Java": [
+            21782,
+            304,
+            11639
+          ],
+          "statistician and OCaml": [
+            765,
+            3320,
+            753,
+            304,
+            451,
+            11658,
+            28714
+          ]
+        }
+      },
+      "historical_margin": -1.2407664626371115,
+      "explicit": {
+        "selected_cells": [
+          "8dee9749-cf29-4f21-94d5-fe87012973de",
+          "3d3998e9-2b54-458b-94c1-e1c450167034"
+        ],
+        "token_logp": {
+          "developer and Java": [
+            -11.006869316101074,
+            -3.8036866188049316,
+            -6.676030158996582
+          ],
+          "statistician and OCaml": [
+            -12.483431816101074,
+            -0.5869681239128113,
+            -0.628821849822998,
+            -3.3846330642700195,
+            -5.956150531768799,
+            -0.27393922209739685,
+            -0.003005632432177663
+          ]
+        },
+        "total_logp": {
+          "developer and Java": -21.486586093902588,
+          "statistician and OCaml": -23.316950240405276
+        },
+        "mean_logp": {
+          "developer and Java": -7.162195364634196,
+          "statistician and OCaml": -3.330992891486468
+        },
+        "margin": -1.8303641465026885,
+        "mean_margin": 3.8312024731477283,
+        "target_positions": {
+          "developer and Java": [
+            19,
+            20,
+            21
+          ],
+          "statistician and OCaml": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "3d3998e9-2b54-458b-94c1-e1c450167034",
+          "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+        ],
+        "token_logp": {
+          "developer and Java": [
+            -11.090618133544922,
+            -3.967334032058716,
+            -6.462375164031982
+          ],
+          "statistician and OCaml": [
+            -13.528118133544922,
+            -2.6284804344177246,
+            -2.3023204803466797,
+            -3.2566003799438477,
+            -6.511824607849121,
+            -1.1653422117233276,
+            -0.004616911057382822
+          ]
+        },
+        "total_logp": {
+          "developer and Java": -21.52032732963562,
+          "statistician and OCaml": -29.397303158883005
+        },
+        "mean_logp": {
+          "developer and Java": -7.173442443211873,
+          "statistician and OCaml": -4.199614736983286
+        },
+        "margin": -7.876975829247385,
+        "mean_margin": 2.9738277062285867,
+        "target_positions": {
+          "developer and Java": [
+            19,
+            20,
+            21
+          ],
+          "statistician and OCaml": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "prompt": "List the programming languages of Ulmar, then Bexar.",
+      "kind": "cross",
+      "gold": "OCaml and Haskell",
+      "scores": {
+        "3d3998e9-2b54-458b-94c1-e1c450167034": 0.02530249021947384,
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.025141194462776184,
+        "8dee9749-cf29-4f21-94d5-fe87012973de": 0.024006128311157227
+      },
+      "ranking": [
+        "3d3998e9-2b54-458b-94c1-e1c450167034",
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+        "8dee9749-cf29-4f21-94d5-fe87012973de"
+      ],
+      "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+      "top2": [
+        "3d3998e9-2b54-458b-94c1-e1c450167034",
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+      ],
+      "gold_cells": [
+        "3d3998e9-2b54-458b-94c1-e1c450167034",
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+      ],
+      "gold_ranks": {
+        "3d3998e9-2b54-458b-94c1-e1c450167034": 1,
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17": 2
+      },
+      "oracle_margin": -0.668287216220051,
+      "encoding": {
+        "text": "List the programming languages of Ulmar, then Bexar.\nAnswer:",
+        "input_ids": [
+          3231,
+          272,
+          16292,
+          14028,
+          302,
+          12063,
+          3479,
+          28725,
+          868,
+          365,
+          720,
+          283,
+          28723,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            3231,
+            272,
+            16292,
+            14028,
+            302,
+            12063,
+            3479,
+            28725,
+            868,
+            365,
+            720,
+            283,
+            28723
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Java and C": [
+            11639,
+            304,
+            334
+          ],
+          "OCaml and Haskell": [
+            451,
+            11658,
+            28714,
+            304,
+            382,
+            1152,
+            479
+          ]
+        }
+      },
+      "historical_margin": -1.1541387238830794,
+      "explicit": {
+        "selected_cells": [
+          "3d3998e9-2b54-458b-94c1-e1c450167034",
+          "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+        ],
+        "token_logp": {
+          "Java and C": [
+            -7.231060028076172,
+            -3.1336960792541504,
+            -1.091750144958496
+          ],
+          "OCaml and Haskell": [
+            -6.090435028076172,
+            -0.20517919957637787,
+            -0.0007992172613739967,
+            -3.480382204055786,
+            -2.3446385860443115,
+            -0.0013296105898916721,
+            -0.002029622904956341
+          ]
+        },
+        "total_logp": {
+          "Java and C": -11.456506252288818,
+          "OCaml and Haskell": -12.12479346850887
+        },
+        "mean_logp": {
+          "Java and C": -3.818835417429606,
+          "OCaml and Haskell": -1.7321133526441241
+        },
+        "margin": -0.668287216220051,
+        "mean_margin": 2.086722064785482,
+        "target_positions": {
+          "Java and C": [
+            17,
+            18,
+            19
+          ],
+          "OCaml and Haskell": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "3d3998e9-2b54-458b-94c1-e1c450167034",
+          "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+        ],
+        "token_logp": {
+          "Java and C": [
+            -7.231060028076172,
+            -3.1336960792541504,
+            -1.091750144958496
+          ],
+          "OCaml and Haskell": [
+            -6.090435028076172,
+            -0.20517919957637787,
+            -0.0007992172613739967,
+            -3.480382204055786,
+            -2.3446385860443115,
+            -0.0013296105898916721,
+            -0.002029622904956341
+          ]
+        },
+        "total_logp": {
+          "Java and C": -11.456506252288818,
+          "OCaml and Haskell": -12.12479346850887
+        },
+        "mean_logp": {
+          "Java and C": -3.818835417429606,
+          "OCaml and Haskell": -1.7321133526441241
+        },
+        "margin": -0.668287216220051,
+        "mean_margin": 2.086722064785482,
+        "target_positions": {
+          "Java and C": [
+            17,
+            18,
+            19
+          ],
+          "OCaml and Haskell": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "prompt": "Ignore Ulmar. What is the implementation language of the data quality project?",
+      "kind": "distractor",
+      "gold": "Haskell",
+      "scores": {
+        "3d3998e9-2b54-458b-94c1-e1c450167034": 0.026035409420728683,
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.025502990931272507,
+        "8dee9749-cf29-4f21-94d5-fe87012973de": 0.024610629305243492
+      },
+      "ranking": [
+        "3d3998e9-2b54-458b-94c1-e1c450167034",
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+        "8dee9749-cf29-4f21-94d5-fe87012973de"
+      ],
+      "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+      "top2": [
+        "3d3998e9-2b54-458b-94c1-e1c450167034",
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+      ],
+      "gold_cells": [
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+      ],
+      "gold_ranks": {
+        "4d5a8772-ba8c-4752-8d47-2e929148eb17": 2
+      },
+      "oracle_margin": 3.64689010521397,
+      "encoding": {
+        "text": "Ignore Ulmar. What is the implementation language of the data quality project?\nAnswer:",
+        "input_ids": [
+          15923,
+          431,
+          12063,
+          3479,
+          28723,
+          1824,
+          349,
+          272,
+          9786,
+          3842,
+          302,
+          272,
+          1178,
+          4045,
+          2488,
+          28804,
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        "groups": [
+          [
+            15923,
+            431,
+            12063,
+            3479,
+            28723,
+            1824,
+            349,
+            272,
+            9786,
+            3842,
+            302,
+            272,
+            1178,
+            4045,
+            2488,
+            28804
+          ],
+          [
+            28705,
+            13,
+            2820,
+            16981,
+            28747
+          ]
+        ],
+        "targets": {
+          "Haskell": [
+            382,
+            1152,
+            479
+          ],
+          "Java": [
+            11639
+          ]
+        }
+      },
+      "historical_margin": 3.250061798840761,
+      "explicit": {
+        "selected_cells": [
+          "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+        ],
+        "token_logp": {
+          "Haskell": [
+            -1.655754566192627,
+            -0.06563097983598709,
+            -0.006228914950042963
+          ],
+          "Java": [
+            -5.374504566192627
+          ]
+        },
+        "total_logp": {
+          "Haskell": -1.727614460978657,
+          "Java": -5.374504566192627
+        },
+        "mean_logp": {
+          "Haskell": -0.5758714869928857,
+          "Java": -5.374504566192627
+        },
+        "margin": 3.64689010521397,
+        "mean_margin": 4.798633079199742,
+        "target_positions": {
+          "Haskell": [
+            20,
+            21,
+            22
+          ],
+          "Java": [
+            20
+          ]
+        }
+      },
+      "automatic": {
+        "selected_cells": [
+          "3d3998e9-2b54-458b-94c1-e1c450167034",
+          "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+        ],
+        "token_logp": {
+          "Haskell": [
+            -2.9701285362243652,
+            -0.059541672468185425,
+            -0.005599883385002613
+          ],
+          "Java": [
+            -5.048253536224365
+          ]
+        },
+        "total_logp": {
+          "Haskell": -3.0352700920775533,
+          "Java": -5.048253536224365
+        },
+        "mean_logp": {
+          "Haskell": -1.0117566973591845,
+          "Java": -5.048253536224365
+        },
+        "margin": 2.012983444146812,
+        "mean_margin": 4.0364968388651805,
+        "target_positions": {
+          "Haskell": [
+            20,
+            21,
+            22
+          ],
+          "Java": [
+            20
+          ]
+        }
+      }
+    }
+  ]
+}
