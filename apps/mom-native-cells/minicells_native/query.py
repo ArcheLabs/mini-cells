@@ -286,6 +286,26 @@ def candidate_scores(backbone, tokens, candidates, make_step):
     return token_logp
 
 
+
+def public_candidate_scores(backbone, user_tokens, cue_tokens, candidates, make_step, chunk):
+    token_logp = {}
+    for label, ids in candidates.items():
+        step, _ = make_step()
+        for group in (user_tokens, cue_tokens):
+            for start in range(0, len(group), chunk):
+                hidden = step(group[start:start + chunk])
+        pieces = []
+        for index, target in enumerate(ids):
+            if index:
+                hidden = step([ids[index - 1]])
+            logits = backbone.model.lm_head(hidden[:, -1]).float()
+            if not bool(torch.isfinite(logits).all()):
+                raise FloatingPointError("Nonfinite candidate logits")
+            pieces.append(float(logits.log_softmax(-1)[0, target]))
+        token_logp[label] = pieces
+    return token_logp
+
+
 def prompt_tokens(backbone, prompt):
     if not isinstance(prompt, str) or not prompt.strip():
         raise ValueError("Query prompt must be nonempty text")
@@ -332,7 +352,7 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
     mode, candidates = runtime._candidate_ids(cells)
     backbone = runtime._backbone
     public = runtime._public_sdk
-    if public and token_ids is None and candidate_answers is None:
+    if public and token_ids is None:
         user_tokens = backbone.tokenizer.encode(prompt, add_special_tokens=False)
         tail_tokens = backbone.tokenizer.encode("\nAnswer:", add_special_tokens=False)
         if not user_tokens or not tail_tokens:
@@ -346,17 +366,19 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
         raise ValueError("Query and generation must fit within 2048 tokens")
     encoded = None
     if candidate_answers is not None:
-        if (not runtime._mvp or not isinstance(candidate_answers, (list, tuple))
+        if (not (runtime._mvp or public) or not isinstance(candidate_answers, (list, tuple))
                 or not candidate_answers or any(not isinstance(a, str) or not a.strip() for a in candidate_answers)
                 or len(set(candidate_answers)) != len(candidate_answers)):
-            raise ValueError("Candidate scoring requires distinct, nonempty answer strings on the MVP")
+            raise ValueError("Candidate scoring requires distinct, nonempty answer strings on a supported SDK runtime")
         encoded = {}
-        prompt_text = f"Question: {prompt}\nAnswer:"
+        prompt_text = "\nAnswer:" if public else f"Question: {prompt}\nAnswer:"
+        prefix = tail_tokens if public else tokens
         for answer in candidate_answers:
             full = backbone.tokenizer.encode(prompt_text + " " + answer.strip(), add_special_tokens=False)
-            if full[:len(tokens)] != tokens or len(full) <= len(tokens) or len(full) > 2048:
+            suffix = full[len(prefix):]
+            if full[:len(prefix)] != prefix or not suffix or len(tokens) + len(suffix) > 2048:
                 raise ValueError("Candidate tokens must preserve the prompt boundary and fit the context")
-            encoded[answer] = full[len(tokens):]
+            encoded[answer] = suffix
     reader = FusionReader(backbone)
     cuda = torch.device(backbone.device).type == "cuda"
     if cuda:
@@ -406,8 +428,14 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
     pending_states = {}
     eos_terminated = False
     if encoded is not None:
-        token_logp = candidate_scores(backbone, tokens, encoded,
-                                     lambda: working_step(runtime, reader, selected, weights, timing=timing))
+        def make_step():
+            return working_step(runtime, reader, selected, weights, timing=timing)
+
+        if public:
+            token_logp = public_candidate_scores(backbone, user_tokens, tail_tokens, encoded, make_step,
+                                                  runtime._write_chunk)
+        else:
+            token_logp = candidate_scores(backbone, tokens, encoded, make_step)
         text, answer = "", []
     elif public and token_ids is None:
         text, answer, eos_terminated, pending_states = generate_public(
@@ -491,7 +519,7 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
         diagnostics.update(selector_status=runtime._selector_status if mode == "auto" else "explicit",
                            selector_version=SHARED_SELECTOR,
                            scoring_method="shared_read_output_norm",
-                           input_tokens=len(user_tokens) if token_ids is None and encoded is None else len(tokens),
+                           input_tokens=len(user_tokens) if token_ids is None else len(tokens),
                            generation_tokens=len(answer), generation_seconds=generation,
                            output_token_ids=answer + ([backbone.tokenizer.eos_token_id] if eos_terminated else []),
                            update_seconds=time.perf_counter() - update_started if pending_states else 0.0,
