@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 7686)
-Total output lines: 588
-
 """Joint routed residual ranking followed by a fresh selective fusion pass."""
 from contextlib import contextmanager, nullcontext
 from types import SimpleNamespace
@@ -281,7 +278,109 @@ def candidate_scores(backbone, tokens, candidates, make_step):
         # Each candidate starts at the same committed revisions, or an empty baseline cache.
         step, _ = make_step()
         inputs = tokens + ids[:-1]
-        p…1186 tokens truncated…s = backbone.tokenizer.encode("\nAnswer:", add_special_tokens=False)
+        pieces = []
+        for i in range(0, len(inputs), 64):
+            hidden = step(inputs[i:i + 64])
+            offset = max(0, len(tokens) - 1 - i)
+            if offset < hidden.shape[1]:
+                logits = backbone.model.lm_head(hidden[0, offset:]).float()
+                if not bool(torch.isfinite(logits).all()):
+                    raise FloatingPointError("Nonfinite candidate logits")
+                target = torch.tensor(ids[len(pieces):len(pieces) + logits.shape[0]], device=logits.device)
+                pieces.extend(logits.log_softmax(-1).gather(-1, target[:, None]).flatten().tolist())
+        if len(pieces) != len(ids):
+            raise RuntimeError("Candidate token scoring length mismatch")
+        token_logp[label] = pieces
+    return token_logp
+
+
+
+def public_candidate_scores(backbone, user_tokens, cue_tokens, candidates, make_step, chunk):
+    token_logp = {}
+    for label, ids in candidates.items():
+        step, _ = make_step()
+        for group in (user_tokens, cue_tokens):
+            for start in range(0, len(group), chunk):
+                hidden = step(group[start:start + chunk])
+        pieces = []
+        for index, target in enumerate(ids):
+            if index:
+                hidden = step([ids[index - 1]])
+            logits = backbone.model.lm_head(hidden[:, -1]).float()
+            if not bool(torch.isfinite(logits).all()):
+                raise FloatingPointError("Nonfinite candidate logits")
+            pieces.append(float(logits.log_softmax(-1)[0, target]))
+        token_logp[label] = pieces
+    return token_logp
+
+
+def prompt_tokens(backbone, prompt):
+    if not isinstance(prompt, str) or not prompt.strip():
+        raise ValueError("Query prompt must be nonempty text")
+    return backbone.tokenizer.encode(f"Question: {prompt}\nAnswer:", add_special_tokens=False)
+
+
+
+def repair_profile(runtime):
+    return runtime._public_sdk and runtime._preview
+
+
+def candidate_prefill(backbone, prompt, user_tokens, cue_tokens, *, repair):
+    if not repair:
+        return user_tokens, cue_tokens, "\nAnswer:", cue_tokens
+    text = f"Question: {prompt}\nAnswer:"
+    prefix = prompt_tokens(backbone, prompt)
+    cut = (len(prefix) - len(cue_tokens) if prefix[-len(cue_tokens):] == cue_tokens
+           else len(backbone.tokenizer.encode(f"Question: {prompt}", add_special_tokens=False)))
+    if not 0 < cut < len(prefix):
+        raise ValueError("Candidate scoring requires a valid historical prompt boundary")
+    return prefix[:cut], prefix[cut:], text, prefix
+
+
+def generate_public(runtime, reader, selected, weights, user_tokens, tail_tokens, budget, temperature, update):
+    step, caches = working_step(runtime, reader, selected, weights)
+    snapshots = {}
+    eos = False
+
+    def observe(_logits, token):
+        nonlocal eos
+        eos = token == runtime._backbone.tokenizer.eos_token_id
+
+    try:
+        chunk = runtime._write_chunk
+        for start in range(0, len(user_tokens), chunk):
+            step(user_tokens[start:start + chunk])
+        if update and selected:
+            snapshots = {cell: FullState.capture(runtime._backbone, cache)
+                         for cell, cache in zip(sorted(selected), caches, strict=True)}
+        last = ((len(tail_tokens) - 1) // chunk) * chunk
+        for start in range(0, last, chunk):
+            step(tail_tokens[start:start + chunk])
+        text, answer = generate(runtime._backbone, tail_tokens[last:], step, budget, temperature,
+                                observe=observe, finite_check=True)
+    except (RuntimeError, ValueError, FloatingPointError) as exc:
+        raise GenerationError(f"Query execution failed before Cell commit: {exc}") from exc
+    return text, answer, eos, snapshots
+
+
+@torch.inference_mode()
+def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None, *, token_ids=None,
+              probe=None, diagnostic_residual=False, candidate_answers=None, retrieval=None, update=False):
+    started = time.perf_counter()
+    phase = probe.phase if probe else lambda *_: nullcontext()
+    if not isinstance(prompt, str) or not prompt.strip():
+        raise ValueError("Query prompt must be nonempty text")
+    if type(max_new_tokens) is not int or not 1 <= max_new_tokens <= 512:
+        raise ValueError("max_new_tokens must be between 1 and 512")
+    if not math.isfinite(temperature) or not 0 <= temperature <= 2:
+        raise ValueError("temperature must be between 0 and 2")
+    mode, candidates = runtime._candidate_ids(cells)
+    backbone = runtime._backbone
+    public = runtime._public_sdk
+    repair = repair_profile(runtime)
+    if public and token_ids is None:
+        user_tokens = backbone.tokenizer.encode(prompt, add_special_tokens=False)
+        tail_tokens = backbone.tokenizer.encode("\nAnswer:", add_special_tokens=False)
         if not user_tokens or not tail_tokens:
             raise ValueError("Query input and answer cue must tokenize to nonempty sequences")
         tokens = user_tokens + tail_tokens
