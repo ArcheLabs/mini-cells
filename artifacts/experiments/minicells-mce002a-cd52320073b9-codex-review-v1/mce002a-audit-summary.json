@@ -1,0 +1,389 @@
+{
+  "experiment_id": "MCE-002A",
+  "baseline_run": "minicells-mce002-fast-cd52320073b9",
+  "status": "QUALITY_FAIL",
+  "review_is_blank": true,
+  "upstream_release_status": "MEASURED_PENDING_HUMAN_REVIEW",
+  "verified_pairs": 16,
+  "review_rows": 32,
+  "completed_labels": 32,
+  "human_signoff": {
+    "status": "CONFIRMED",
+    "authority": "Project owner",
+    "evidence": "Conversation confirmation following the Codex blind-review report",
+    "audit_method": "Codex blind semantic review with project-owner signoff",
+    "review_sha256": "0bdcfa80556974a46ef4bbc49e2f784cdd0a331e127defaed5cefcd365726019",
+    "threshold_approval_sha256": "5e1b57b248566f7a1fb234a68a67f6af26a967faffe257ccbc36aa023ee7223d"
+  },
+  "quality_metrics": {
+    "base": {
+      "correct": 0,
+      "complete": 7,
+      "relevant": 11,
+      "severe_repetition": 14,
+      "contradiction": 1
+    },
+    "cell_oracle": {
+      "correct": 6,
+      "complete": 14,
+      "relevant": 2,
+      "severe_repetition": 5,
+      "contradiction": 0
+    }
+  },
+  "threshold_approved": true,
+  "generations": {
+    "base": 16,
+    "text_oracle": 16,
+    "cell_oracle": 16,
+    "cell_oracle_2cell": 16,
+    "cell_auto_2cell": 16,
+    "cell_restored": 8
+  },
+  "termination": {
+    "eos": 0,
+    "length": 88,
+    "average_output_tokens": 96,
+    "failures": 0,
+    "consistent": true
+  },
+  "source_commit": "2d7a95ad89bd8bf8bcada84b99645597ce131be8",
+  "sdk_commit": "1b21926440dfd616e518a6b169433ad17c8bca77",
+  "artifact_commit": "2968b117575abfc0683d83c7d0b08f242aee9bbd",
+  "source_metadata_sha256": "e72b12ce18fcc648ba9835dd305b72461ea06b2dea05bc53d366298f1a00419d",
+  "source_file_inventory": [
+    {
+      "bytes": 458,
+      "path": "bundle-0.json",
+      "sha256": "3ec3bdd7f55155f4064859fc1aed9268d587bc25bba5bc11c7ab3a65692dcc71"
+    },
+    {
+      "bytes": 458,
+      "path": "bundle-1.json",
+      "sha256": "ac40c5f0cc6bf9e3f250fee8295389e5e38f6a1336663711a6b7a97bb66b7ba9"
+    },
+    {
+      "bytes": 234827,
+      "path": "case-records.jsonl",
+      "sha256": "e3e1945be16348ce0708b7614a634c5d9000036a4c367c7f78ebf576c94c6412"
+    },
+    {
+      "bytes": 845,
+      "path": "decision.json",
+      "sha256": "b8812510012125dd29a8325b9c694f0593bccd9c69fb5f2b9175a25fff88d3c1"
+    },
+    {
+      "bytes": 469,
+      "path": "fast-manifest.json",
+      "sha256": "0999b9b799edd2e3c183d82338e5e46c09a3047ae275f862db2580d8cceff718"
+    },
+    {
+      "bytes": 11018,
+      "path": "frozen-fixture.jsonl",
+      "sha256": "4566af1fa13203a18010b3719bb235e5a1bc767a479944cb0ddcbc1318a6000d"
+    },
+    {
+      "bytes": 62864,
+      "path": "review-queue.jsonl",
+      "sha256": "061b4c13c1cd05ff58544a591431c39f7850f12a16e318e6103c5d404576b8ca"
+    },
+    {
+      "bytes": 17336,
+      "path": "review-template.jsonl",
+      "sha256": "d6fe01455c4c365aed43e12ef4ac5fb85719c096694839038a67898b43e1d964"
+    },
+    {
+      "bytes": 1531,
+      "path": "worker-0-live/runtime.json",
+      "sha256": "914c7e6a460d19e8ddbb5c7fd7a3f5f5cb46a6ba7f1f87669c9c75213cbd745f"
+    },
+    {
+      "bytes": 1535,
+      "path": "worker-0-restore/runtime.json",
+      "sha256": "048f6de7752c3c18f561d6162e01c7f5e3bab99bbda9a0d812c84be9b6bf89d3"
+    },
+    {
+      "bytes": 1531,
+      "path": "worker-1-live/runtime.json",
+      "sha256": "fd4fff70c9d0931b96243a75ebc1be98f4210ad1cbc422429f21474998effb6e"
+    },
+    {
+      "bytes": 1535,
+      "path": "worker-1-restore/runtime.json",
+      "sha256": "2503d0294033f4dedb88a5a53020bdd2c839fc3b6078c58b429eb091bcad6d1f"
+    }
+  ],
+  "frozen_environment_sha256": "827fdd43d76df596f5f4741ea0b48ae51d5ffd92a10c78778f3a5e5f3a49d881",
+  "original_workers": {
+    "worker-0-live/runtime.json": {
+      "profile": {
+        "model_id": "linear-moe-hub/MoM-Gated-Deltanet-1.3B",
+        "model_revision": "5c8be94196cb1827e820077680ac2ee46ac949bc",
+        "mom_revision": "125038087b71b635c171cec857bd0f21d10955b6",
+        "tokenizer_id": "linear-moe-hub/MoM-Gated-Deltanet-1.3B",
+        "tokenizer_revision": "5c8be94196cb1827e820077680ac2ee46ac949bc",
+        "tokenizer_hash": "90e3e115a745594abd2167554dcf472ea00d4852465c03b5482309d9036f4c49",
+        "tokenizer_files": {
+          "special_tokens_map.json": "4452b845ab9ca2afa863f59f1411a959e8a32bb4334e264b0e71d5d17dd4dcb9",
+          "tokenizer.json": "a2699839c243202a04a90537576fc719283f638e90fe80feb469888275289575",
+          "tokenizer_config.json": "cc3fdc5126e4d2e3a3934bc29779bf811c2eeefb60237017cddfd03acf9a7562"
+        },
+        "weights_sha256": "08820287a91c2bc10f1fafe8b149dbf027ae51768530027c711dc240f7d53771",
+        "config_hash": "b99c19cdd75493abb6dfe0d5e991ebaac8d5af963b75c0ea2f73a6f496204341",
+        "dtype": "float16",
+        "num_hidden_layers": 24,
+        "execution_profile": "t4-fp16-recurrent-v1",
+        "gpu": "Tesla T4",
+        "capability": [
+          7,
+          5
+        ],
+        "cuda": "13.0",
+        "dependencies": {
+          "torch": "2.11.0+cu130",
+          "triton": "3.6.0",
+          "transformers": "4.51.3",
+          "flash-linear-attention": "0.2.2",
+          "huggingface-hub": "0.36.2",
+          "tokenizers": "0.21.4",
+          "safetensors": "0.8.0",
+          "mini-cells": "0.2.0a2"
+        }
+      },
+      "gpu_uuid": "GPU-452c85ee-7131-86b9-5ebc-04edb31ff06f",
+      "process_id": "170-152855973598",
+      "shard": 0,
+      "phase": "live"
+    },
+    "worker-0-restore/runtime.json": {
+      "profile": {
+        "model_id": "linear-moe-hub/MoM-Gated-Deltanet-1.3B",
+        "model_revision": "5c8be94196cb1827e820077680ac2ee46ac949bc",
+        "mom_revision": "125038087b71b635c171cec857bd0f21d10955b6",
+        "tokenizer_id": "linear-moe-hub/MoM-Gated-Deltanet-1.3B",
+        "tokenizer_revision": "5c8be94196cb1827e820077680ac2ee46ac949bc",
+        "tokenizer_hash": "90e3e115a745594abd2167554dcf472ea00d4852465c03b5482309d9036f4c49",
+        "tokenizer_files": {
+          "special_tokens_map.json": "4452b845ab9ca2afa863f59f1411a959e8a32bb4334e264b0e71d5d17dd4dcb9",
+          "tokenizer.json": "a2699839c243202a04a90537576fc719283f638e90fe80feb469888275289575",
+          "tokenizer_config.json": "cc3fdc5126e4d2e3a3934bc29779bf811c2eeefb60237017cddfd03acf9a7562"
+        },
+        "weights_sha256": "08820287a91c2bc10f1fafe8b149dbf027ae51768530027c711dc240f7d53771",
+        "config_hash": "b99c19cdd75493abb6dfe0d5e991ebaac8d5af963b75c0ea2f73a6f496204341",
+        "dtype": "float16",
+        "num_hidden_layers": 24,
+        "execution_profile": "t4-fp16-recurrent-v1",
+        "gpu": "Tesla T4",
+        "capability": [
+          7,
+          5
+        ],
+        "cuda": "13.0",
+        "dependencies": {
+          "torch": "2.11.0+cu130",
+          "triton": "3.6.0",
+          "transformers": "4.51.3",
+          "flash-linear-attention": "0.2.2",
+          "huggingface-hub": "0.36.2",
+          "tokenizers": "0.21.4",
+          "safetensors": "0.8.0",
+          "mini-cells": "0.2.0a2"
+        }
+      },
+      "gpu_uuid": "GPU-452c85ee-7131-86b9-5ebc-04edb31ff06f",
+      "process_id": "704-1351325589200",
+      "shard": 0,
+      "phase": "restore"
+    },
+    "worker-1-live/runtime.json": {
+      "profile": {
+        "model_id": "linear-moe-hub/MoM-Gated-Deltanet-1.3B",
+        "model_revision": "5c8be94196cb1827e820077680ac2ee46ac949bc",
+        "mom_revision": "125038087b71b635c171cec857bd0f21d10955b6",
+        "tokenizer_id": "linear-moe-hub/MoM-Gated-Deltanet-1.3B",
+        "tokenizer_revision": "5c8be94196cb1827e820077680ac2ee46ac949bc",
+        "tokenizer_hash": "90e3e115a745594abd2167554dcf472ea00d4852465c03b5482309d9036f4c49",
+        "tokenizer_files": {
+          "special_tokens_map.json": "4452b845ab9ca2afa863f59f1411a959e8a32bb4334e264b0e71d5d17dd4dcb9",
+          "tokenizer.json": "a2699839c243202a04a90537576fc719283f638e90fe80feb469888275289575",
+          "tokenizer_config.json": "cc3fdc5126e4d2e3a3934bc29779bf811c2eeefb60237017cddfd03acf9a7562"
+        },
+        "weights_sha256": "08820287a91c2bc10f1fafe8b149dbf027ae51768530027c711dc240f7d53771",
+        "config_hash": "b99c19cdd75493abb6dfe0d5e991ebaac8d5af963b75c0ea2f73a6f496204341",
+        "dtype": "float16",
+        "num_hidden_layers": 24,
+        "execution_profile": "t4-fp16-recurrent-v1",
+        "gpu": "Tesla T4",
+        "capability": [
+          7,
+          5
+        ],
+        "cuda": "13.0",
+        "dependencies": {
+          "torch": "2.11.0+cu130",
+          "triton": "3.6.0",
+          "transformers": "4.51.3",
+          "flash-linear-attention": "0.2.2",
+          "huggingface-hub": "0.36.2",
+          "tokenizers": "0.21.4",
+          "safetensors": "0.8.0",
+          "mini-cells": "0.2.0a2"
+        }
+      },
+      "gpu_uuid": "GPU-58995dcc-6809-275b-c96a-73bae89b5553",
+      "process_id": "172-152793177600",
+      "shard": 1,
+      "phase": "live"
+    },
+    "worker-1-restore/runtime.json": {
+      "profile": {
+        "model_id": "linear-moe-hub/MoM-Gated-Deltanet-1.3B",
+        "model_revision": "5c8be94196cb1827e820077680ac2ee46ac949bc",
+        "mom_revision": "125038087b71b635c171cec857bd0f21d10955b6",
+        "tokenizer_id": "linear-moe-hub/MoM-Gated-Deltanet-1.3B",
+        "tokenizer_revision": "5c8be94196cb1827e820077680ac2ee46ac949bc",
+        "tokenizer_hash": "90e3e115a745594abd2167554dcf472ea00d4852465c03b5482309d9036f4c49",
+        "tokenizer_files": {
+          "special_tokens_map.json": "4452b845ab9ca2afa863f59f1411a959e8a32bb4334e264b0e71d5d17dd4dcb9",
+          "tokenizer.json": "a2699839c243202a04a90537576fc719283f638e90fe80feb469888275289575",
+          "tokenizer_config.json": "cc3fdc5126e4d2e3a3934bc29779bf811c2eeefb60237017cddfd03acf9a7562"
+        },
+        "weights_sha256": "08820287a91c2bc10f1fafe8b149dbf027ae51768530027c711dc240f7d53771",
+        "config_hash": "b99c19cdd75493abb6dfe0d5e991ebaac8d5af963b75c0ea2f73a6f496204341",
+        "dtype": "float16",
+        "num_hidden_layers": 24,
+        "execution_profile": "t4-fp16-recurrent-v1",
+        "gpu": "Tesla T4",
+        "capability": [
+          7,
+          5
+        ],
+        "cuda": "13.0",
+        "dependencies": {
+          "torch": "2.11.0+cu130",
+          "triton": "3.6.0",
+          "transformers": "4.51.3",
+          "flash-linear-attention": "0.2.2",
+          "huggingface-hub": "0.36.2",
+          "tokenizers": "0.21.4",
+          "safetensors": "0.8.0",
+          "mini-cells": "0.2.0a2"
+        }
+      },
+      "gpu_uuid": "GPU-58995dcc-6809-275b-c96a-73bae89b5553",
+      "process_id": "706-1351305542696",
+      "shard": 1,
+      "phase": "restore"
+    }
+  },
+  "frozen_fixture": {
+    "dataset_sha256": "4566af1fa13203a18010b3719bb235e5a1bc767a479944cb0ddcbc1318a6000d",
+    "document_sha256": {
+      "cell-a": "01096d3493ca6dd7e133ba9e08093205512e840c3962ecb2a865532aee55038f",
+      "cell-b": "56dc9cba413d8a41d146adb1f501acb990677c9866c253ea4684f76660a66a50",
+      "single": "9e0ff092d15e9d5ef8c5ee2eb775eb3d1964c04d964ed22424ce750bf8636567"
+    },
+    "facts": 16,
+    "mode": "fast",
+    "questions": 16,
+    "seed": 1341311,
+    "version": "mce001-fixture-v1"
+  },
+  "bundle_receipts": {
+    "0": {
+      "sha256": "2f25457f6c6b6978cba99990b6ba523158ec3f38892dd16520fe1f2de3789bc9",
+      "process_id": "170-152855973598",
+      "state": {
+        "e817e2b1-82ec-4bf3-814c-78f11b69478b": {
+          "name": "Single",
+          "revision": 1,
+          "state_hash": "ebae2a21e5e26fc8acb1038e9d8eea20e2a9ef013df064f673c9b57db5d406ea",
+          "fingerprint": "81d1a09681cb0a2130b8d6b6be8a762fa55e74e5cf6aa729fa1da5273895717a",
+          "schema": 2,
+          "tokens_written": 558
+        }
+      }
+    },
+    "1": {
+      "sha256": "e30b8a947276c702dd0102127b3ba40f3a4475b5c72e61f30dd9ccd825b5b213",
+      "process_id": "172-152793177600",
+      "state": {
+        "96d85084-0d21-4190-baa9-02034530c726": {
+          "name": "Single",
+          "revision": 1,
+          "state_hash": "941bc82ba9160dc09e11f8f9772f8042be5cd03d36c41a6112193d43047d1874",
+          "fingerprint": "81d1a09681cb0a2130b8d6b6be8a762fa55e74e5cf6aa729fa1da5273895717a",
+          "schema": 2,
+          "tokens_written": 558
+        }
+      }
+    }
+  },
+  "configuration": {
+    "prompt": "question followed by the SDK's answer cue",
+    "temperature": 0,
+    "max_new_tokens": 96,
+    "update": false
+  },
+  "reused_execution_checks": {
+    "auto_vs_explicit": 16,
+    "restored_vs_live": 8
+  },
+  "cross_cell_reasoning": "NOT_EVALUATED",
+  "routing_accuracy": "NOT_EVALUATED",
+  "phase_b": "NOT_STARTED_NO_REPRODUCIBLE_SDK_BOUNDARY_BUG",
+  "phase_c": "PENDING_PRECONDITIONS",
+  "frozen_thresholds": {
+    "cell_correct_min": 12,
+    "paired_net_min": 4,
+    "cell_complete_min": 14,
+    "cell_relevant_min": 14,
+    "cell_severe_repetition_max": 2,
+    "cell_contradiction_max": 1
+  },
+  "threshold_approval_file": "mce002a-threshold-approval.json",
+  "reviewer": "Codex",
+  "review_type": "AI-assisted semantic review of blinded full outputs",
+  "unresolved_labels": 0,
+  "paired_correctness": {
+    "win": 6,
+    "loss": 0,
+    "tie": 10,
+    "net": 6
+  },
+  "threshold_comparison": {
+    "cell_correct_min": {
+      "observed": 6,
+      "threshold": 12,
+      "met_by_codex_review": false
+    },
+    "paired_net_min": {
+      "observed": 6,
+      "threshold": 4,
+      "met_by_codex_review": true
+    },
+    "cell_complete_min": {
+      "observed": 14,
+      "threshold": 14,
+      "met_by_codex_review": true
+    },
+    "cell_relevant_min": {
+      "observed": 2,
+      "threshold": 14,
+      "met_by_codex_review": false
+    },
+    "cell_severe_repetition_max": {
+      "observed": 5,
+      "threshold": 2,
+      "met_by_codex_review": false
+    },
+    "cell_contradiction_max": {
+      "observed": 0,
+      "threshold": 1,
+      "met_by_codex_review": true
+    }
+  },
+  "provisional_quality_outcome": "BELOW_THRESHOLDS",
+  "review_sha256": "0bdcfa80556974a46ef4bbc49e2f784cdd0a331e127defaed5cefcd365726019",
+  "approval_sha256": "5e1b57b248566f7a1fb234a68a67f6af26a967faffe257ccbc36aa023ee7223d"
+}
