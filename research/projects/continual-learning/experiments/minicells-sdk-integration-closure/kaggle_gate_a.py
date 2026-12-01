@@ -47,7 +47,7 @@ def install_runtime(source, scratch, commit):
     return env
 
 
-def launch(entry, format_id, success_status, blocked_status, run_prefix, pending_gates, *, launcher_source=None, entry_args=(), completed_failure_gate=None):
+def launch(entry, format_id, success_status, blocked_status, run_prefix, pending_gates, *, launcher_source=None, entry_args=(), completed_failure_gate=None, completed_decision_key=None):
     recovered = os.getenv("SDK_CLOSURE_RECOVERED_RESULTS")
     name = Path(recovered).name if recovered else run_prefix + "-" + uuid4().hex[:12]
     if not re.fullmatch(re.escape(run_prefix) + r"-[0-9a-f]{12}", name):
@@ -99,7 +99,9 @@ def launch(entry, format_id, success_status, blocked_status, run_prefix, pending
         print(f"{entry}: {decision['status']} {branch}", flush=True)
         completed_failure = (completed_failure_gate is not None
                              and decision.get("gates", {}).get(completed_failure_gate) == "FAIL")
-        if decision["status"] != success_status and not completed_failure:
+        completed_diagnostic = (completed_decision_key is not None
+                                and decision.get(completed_decision_key) is True)
+        if decision["status"] != success_status and not (completed_failure or completed_diagnostic):
             raise RuntimeError("SDK closure gate did not pass. See published decision.")
 
 
