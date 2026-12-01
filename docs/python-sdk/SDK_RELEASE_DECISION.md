@@ -1,13 +1,12 @@
 # SDK MVP release decision
 
-Publication remains blocked. The current integration gate has no T4
-measurement. The historical release candidate remains BLOCKED_GENERATION_QUALITY.
+Publication remains blocked. Gate A passed on the frozen T4. The historical release candidate remains BLOCKED_GENERATION_QUALITY.
 
 | Gate | State |
 | --- | --- |
 | Baseline | BASELINE_FROZEN for Gate A and the recovered historical assets |
-| A | Harness implemented. T4 pending. |
-| B | WAIT_GATE_A |
+| A | INTEGRATION_PASS |
+| B | Harness implemented. T4 pending. |
 | C | WAIT_GATE_B. Scoring manifest unresolved. |
 | D | WAIT_GATE_C |
 

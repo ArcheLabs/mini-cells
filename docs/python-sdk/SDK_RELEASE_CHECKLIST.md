@@ -3,8 +3,8 @@
 | Gate | Status |
 | --- | --- |
 | Model, tokenizer, environment and historical dataset pinning | Frozen for Gate A |
-| A: same-runtime public integration | CPU fixtures passed. Real T4 pending. |
-| B: nine-case bridge, 1.3B recovery and 18-question multi-Cell regression | WAIT_GATE_A |
+| A: same-runtime public integration | INTEGRATION_PASS on T4. |
+| B: nine-case bridge, 1.3B recovery and 18-question multi-Cell regression | Ready for T4. |
 | C: natural language quality and human review | WAIT_GATE_B. Scoring manifest unresolved. |
 | D: lifecycle, negative cases, installation, full CI and final candidate | WAIT_GATE_C |
 | 340M compatibility | Earlier T4 smoke retained |

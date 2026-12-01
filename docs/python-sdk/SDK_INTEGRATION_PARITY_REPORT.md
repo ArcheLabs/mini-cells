@@ -1,6 +1,6 @@
 # SDK Integration Parity — Gate A
 
-**Status: implemented and CPU fixtures passed. Real T4 result pending.**
+**Status: INTEGRATION_PASS on the frozen Tesla T4.**
 
 Reference calls the existing runtime step and drives greedy decoding and
 teacher-forced scoring directly. Public calls query and score_candidates on
@@ -34,3 +34,18 @@ python -I research/projects/continual-learning/experiments/minicells-sdk-integra
 CPU regression test: test_gate_a_pairs_public_with_runtime. Full Native MoM
 suite plus this test passed with 56 tests and two subtests. No SDK source
 path, sample cloning or fresh GPU validation is simulated as real evidence.
+
+
+## Recorded T4 decision
+
+Both original prompts passed in BASE and explicit-Cell modes. Each pair shared
+identical output IDs, text and finish reason. All four first-step maximum
+absolute logit differences were zero. Reference and public Gold margins were
+3.877850539982319 in BASE and 15.090611149556935 with the Cell. Candidate
+rankings matched in both tests. The persistent Cell was unchanged.
+
+The complete published artifact set has 16 files with independently verified
+byte lengths and SHA-256. Kaggle did not expose the script version ID. The
+source commit and publication commit identify the run.
+
+[Original Gate A evidence](https://github.com/ArcheLabs/mini-cells/tree/ff4f0de62810cb1d8ea4723bed4a1c1f389dc1bd/artifacts/experiments/minicells-sdk-integration-closure-239cdbddd8c2)

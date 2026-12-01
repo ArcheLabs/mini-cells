@@ -23,7 +23,7 @@ def run(*args, **kwargs):
     return subprocess.run(args, check=True, **kwargs)
 
 
-def execute(source, out, scratch, commit):
+def install_runtime(source, scratch, commit):
     experiment = source / EXPERIMENT
     frozen = json.loads((experiment / "environment-manifest.json").read_text())
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": "0", "SDK_CLOSURE_SOURCE_COMMIT": commit}
@@ -44,22 +44,22 @@ def execute(source, out, scratch, commit):
         if file_digest(stream, "sha256").hexdigest() != FLA_SHA256:
             raise ValueError("FLA wheel checksum differs from prior SDK run")
     run(*pip, "install", "-c", str(constraints), str(wheel), f"{source}[mom]", timeout=240)
-    run(sys.executable, "-I", str(experiment / "gate_a.py"),
-        str(out), str(scratch / "cells"), env=env, timeout=2400)
+    return env
 
 
-def main():
+def launch(entry, format_id, success_status, blocked_status, run_prefix, pending_gates, *, launcher_source=None):
     recovered = os.getenv("SDK_CLOSURE_RECOVERED_RESULTS")
-    name = Path(recovered).name if recovered else "minicells-sdk-integration-closure-" + uuid4().hex[:12]
-    if not re.fullmatch(r"minicells-sdk-integration-closure-[0-9a-f]{12}", name):
+    name = Path(recovered).name if recovered else run_prefix + "-" + uuid4().hex[:12]
+    if not re.fullmatch(re.escape(run_prefix) + r"-[0-9a-f]{12}", name):
         raise ValueError("Invalid run ID")
     out = Path(recovered) if recovered else Path("/kaggle/working") / name
     decision_path = out / "decision.json"
     with tempfile.TemporaryDirectory(prefix="minicells-sdk-closure-") as temp:
         scratch = Path(temp)
-        source = scratch / "source"
-        run("git", "clone", "--depth", "1", "--filter=blob:none", "--sparse",
-            "--branch", BRANCH, REPO, str(source), timeout=180)
+        source = launcher_source if launcher_source is not None else scratch / "source"
+        if launcher_source is None:
+            run("git", "clone", "--depth", "1", "--filter=blob:none", "--sparse",
+                "--branch", BRANCH, REPO, str(source), timeout=180)
         run("git", "sparse-checkout", "set", EXPERIMENT, RESEARCH + "/minicells-next-stage",
             "apps/mom-native-cells", "src", "scripts/research", cwd=source, timeout=180)
         commit = run("git", "rev-parse", "HEAD", cwd=source, capture_output=True, text=True).stdout.strip()
@@ -70,19 +70,22 @@ def main():
         load_github_token("GITHUB_TOKEN")
         if recovered:
             decision = json.loads(decision_path.read_text())
-            if decision.get("source_commit") != commit or decision.get("format") != FORMAT:
+            if decision.get("source_commit") != commit or decision.get("format") != format_id:
                 raise ValueError("Recovered output must match its frozen source commit")
         else:
             reason = None
             try:
-                execute(source, out, scratch, commit)
+                env = install_runtime(source, scratch, commit)
+                (scratch / "work").mkdir()
+                run(sys.executable, "-I", str(source / EXPERIMENT / entry),
+                    str(out), str(scratch / "work"), env=env, timeout=3600)
             except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
                 reason = f"{type(exc).__name__}: {exc}"
             out.mkdir(parents=True, exist_ok=True)
             decision = (json.loads(decision_path.read_text()) if decision_path.exists() else
-                        dict(format=FORMAT, status="BLOCKED_INTEGRATION", scientific_status="DEVELOPMENT_ONLY",
+                        dict(format=format_id, status=blocked_status, scientific_status="DEVELOPMENT_ONLY",
                              diagnosis=reason, source_commit=commit,
-                             gates=dict(A="INCOMPLETE", B="WAIT_GATE_A", C="WAIT_GATE_B", D="WAIT_GATE_C")))
+                             gates=pending_gates))
             decision.update(script_version_id=os.getenv("KAGGLE_SCRIPT_VERSION_ID"))
             decision_path.write_text(json.dumps(decision, indent=2))
         relative = "results/" + name
@@ -90,12 +93,18 @@ def main():
         artifact, branch = "artifacts/experiments/" + name, "kaggle/" + name
         run("git", "sparse-checkout", "add", artifact, cwd=source, timeout=120)
         files = tuple(sorted(path.name for path in (source / relative).iterdir() if path.is_file()))
-        spec = ExperimentSpec(relative, artifact, files, branch, FORMAT)
+        spec = ExperimentSpec(relative, artifact, files, branch, format_id)
         published = prepare_artifacts(source, name, spec, decision.get("script_version_id"))
         push_results(source, published, name, branch, "GITHUB_TOKEN", "origin/main")
-        print(f"Gate A: {decision['status']} {branch}", flush=True)
-        if decision["status"] != "INTEGRATION_PASS":
-            raise RuntimeError("SDK integration parity gate did not pass. See published decision.")
+        print(f"{entry}: {decision['status']} {branch}", flush=True)
+        if decision["status"] != success_status:
+            raise RuntimeError("SDK closure gate did not pass. See published decision.")
+
+
+def main():
+    launch("gate_a.py", FORMAT, "INTEGRATION_PASS", "BLOCKED_INTEGRATION",
+           "minicells-sdk-integration-closure",
+           dict(A="INCOMPLETE", B="WAIT_GATE_A", C="WAIT_GATE_B", D="WAIT_GATE_C"))
 
 
 if __name__ == "__main__":
