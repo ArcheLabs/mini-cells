@@ -8,12 +8,14 @@ keeps its routing, state updates, fusion and generation behavior.
 
 For each registered model, call the public SDK query with cells=[], update=False,
 greedy decoding and a budget of 48. Capture the input token groups actually fed
-to the model. In a fresh process, load the same immutable assets and run the
-unmodified upstream causal LM forward with the returned native recurrent cache,
+to the model. In a fresh process, load the same immutable assets and call the
+upstream inner model and language-model head with the returned native recurrent cache,
 the same token groups and a separate greedy driver. The common loader validates
 asset identity and provides the FLA ABI adapter. The native run omits the SDK
 T4 recurrent profile. No claim about GenerationMixin defaults follows from
-this controlled comparison.
+this controlled comparison. At the pinned revision the outer CausalLM wrapper
+attempts to add the routing auxiliary loss to None when labels are absent.
+The diagnostic bypasses only that wrapper and calls the same upstream head.
 
 Run the release smoke question and a completion-style prompt. Both SDK prompts
 retain the answer cue. A separate short-input native check compares split
@@ -46,3 +48,13 @@ with T4, Internet and GITHUB_TOKEN. It selects one T4, records the exact source
 commit and publishes development diagnostics. Interpret the two models and the
 restore check independently. Deliberate execution-profile differences,
 prefill segmentation and process initialization can all affect parity.
+
+
+## Initial attempt
+
+The first run completed the SDK BASE traces and published a BLOCKED diagnosis.
+A temporary restore cache had a zero cursor with retained recurrent banks, so the
+portable bundle validator rejected it as expected. The diagnostic now fingerprints
+the temporary cache directly and leaves portable bundle validation intact.
+The prior run yielded no completed paired comparison.
+[Original run](https://github.com/ArcheLabs/mini-cells/tree/d587f4f83b3b8c0b4da99a4792db322d3bbd2e1a/artifacts/experiments/minicells-sdk-generation-parity-001-a73f4be7a0fa)

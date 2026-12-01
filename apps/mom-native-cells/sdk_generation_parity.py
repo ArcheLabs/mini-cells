@@ -13,7 +13,7 @@ from safetensors.torch import load_file, save_file
 
 from minicells import MiniCells
 from minicells_native import query
-from minicells_native.full_state import FullState
+from minicells_native.full_state import metadata
 from minicells_native.loader import load_backbone
 from minicells_native.model_registry import MODEL, MODEL_13B
 
@@ -43,10 +43,27 @@ def tensor_digest(tensor):
     return sha256(tensor.contiguous().view(torch.uint8).numpy().tobytes()).hexdigest()
 
 
-def state_digest(backbone, cache):
-    state = FullState.capture(backbone, cache)
-    return dict(structure_sha256=sha256(state.structure_bytes()).hexdigest(),
-                tensor_sha256={name: tensor_digest(value) for name, value in sorted(state.tensors.items())})
+def state_digest(cache):
+    # A fresh query can resume recurrent banks with a zero cursor and absent
+    # convolution history. This is a working cache, not a portable Cell bundle.
+    tensor_hashes = {}
+
+    def describe(value, path):
+        if torch.is_tensor(value):
+            digest = tensor_digest(value.detach().cpu())
+            tensor_hashes[path] = digest
+            return dict(shape=list(value.shape), stride=list(value.stride()), dtype=str(value.dtype))
+        if isinstance(value, (list, tuple)):
+            return dict(kind=type(value).__name__,
+                        items=[describe(item, f"{path}.{i}") for i, item in enumerate(value)])
+        if value is None:
+            return None
+        raise TypeError(f"Unexpected cache value at {path}: {type(value).__name__}")
+
+    layers = [{key: describe(layer[key], f"{i}.{key}") for key in sorted(layer)}
+              for i, layer in enumerate(cache.to_legacy_cache())]
+    identity = json.dumps(dict(metadata(cache), layers=layers), sort_keys=True).encode()
+    return dict(structure_sha256=sha256(identity).hexdigest(), tensor_sha256=tensor_hashes)
 
 
 class Trace:
@@ -79,7 +96,7 @@ def trace_sdk(mc, prompt, cells):
         step, caches = working_step(*args, **kwargs)
         cache = caches[0]
         if cells:
-            initial = state_digest(mc._backbone, cache)
+            initial = state_digest(cache)
 
         def forward(ids):
             trace.calls.append(list(ids))
@@ -94,7 +111,7 @@ def trace_sdk(mc, prompt, cells):
             nonlocal first_state
             trace.observe(logits, token)
             if len(trace.tokens) == 1:
-                first_state = state_digest(mc._backbone, cache)
+                first_state = state_digest(cache)
             if observe:
                 observe(logits, token)
         return generate(*args, observe=observe_both, **kwargs)
@@ -109,14 +126,14 @@ def trace_sdk(mc, prompt, cells):
     prefill_count = len(trace.calls) - len(trace.tokens) + 1
     record.update(prefill_groups=trace.calls[:prefill_count], input_token_ids=sum(trace.calls[:prefill_count], []),
                   initial_working_state=initial, eos_config=eos_config(mc._backbone),
-                  first_prediction_state=first_state, final_forward_state=state_digest(mc._backbone, cache))
+                  first_prediction_state=first_state, final_forward_state=state_digest(cache))
     return record, torch.stack(trace.logits)
 
 
 @torch.inference_mode()
 def trace_native(backbone, prefill):
-    # Run the upstream CausalLM forward and carry its returned Cache. The loader
-    # applies the shared FLA ABI adapter but never enables the SDK T4 profile here.
+    # The pinned CausalLM wrapper adds aux_loss to None for an unlabeled forward.
+    # Use its upstream model and lm_head directly, outside the SDK recurrent profile.
     trace = Trace()
     cache = backbone.cache_type()
     eos = backbone.tokenizer.eos_token_id
@@ -124,12 +141,11 @@ def trace_native(backbone, prefill):
     def forward(ids):
         nonlocal cache
         trace.calls.append(list(ids))
-        output = backbone.model(input_ids=torch.tensor([ids], device=backbone.device),
-                                past_key_values=cache, use_cache=True, return_dict=True,
-                                num_logits_to_keep=1)
+        output = backbone.model.model(input_ids=torch.tensor([ids], device=backbone.device),
+                                      past_key_values=cache, use_cache=True, return_dict=True)
         cache = output.past_key_values
         trace.cursors.append(int(cache.get_seq_length()))
-        return output.logits[:, -1].float()
+        return backbone.model.lm_head(output.last_hidden_state[:, -1]).float()
 
     for ids in prefill[:-1]:
         forward(ids)
@@ -142,14 +158,14 @@ def trace_native(backbone, prefill):
         token = int(logits.argmax())
         trace.observe(logits, token)
         if len(trace.tokens) == 1:
-            first_state = state_digest(backbone, cache)
+            first_state = state_digest(cache)
         if token == eos:
             break
         ids = [token]
     output_ids = trace.tokens[:-1] if trace.tokens[-1] == eos else trace.tokens
     record = trace.summary(backbone.tokenizer.decode(output_ids, skip_special_tokens=True), eos)
     record.update(prefill_groups=prefill, input_token_ids=sum(prefill, []), eos_config=eos_config(backbone),
-                  first_prediction_state=first_state, final_forward_state=state_digest(backbone, cache))
+                  first_prediction_state=first_state, final_forward_state=state_digest(cache))
     return record, torch.stack(trace.logits)
 
 
@@ -203,21 +219,23 @@ def sdk_worker(kind, output, scratch):
         write_json(output / f"{kind}-sdk-identity.json", mc.model_info)
         for key, prompt in PROMPTS.items():
             stage_record(output, f"{kind}-{key}-sdk", *trace_sdk(mc, prompt, []))
-        if kind == "340m":
-            cell = mc.cells.create("Atlas")
-            mc.cells.write(cell.id, "The Atlas team runs daily builds and its review is at Redwood Hall.")
-            mc.query("The Atlas team moved its review to Glass Pavilion. Please acknowledge the change.",
-                     cells=[cell.id], max_new_tokens=BUDGET, temperature=0)
-            cell = mc.cells.get(cell.id)
-            state = mc.cells._state(cell.id)
-            save_file(state.tensors, str(scratch / "pre-export-state.safetensors"))
-            (scratch / "pre-export-structure.json").write_bytes(state.structure_bytes())
-            record, logits = trace_sdk(mc, PROMPTS["release_qa"], [cell.id])
-            assert mc.cells.get(cell.id) == cell
-            record.update(state_hash=cell.state_hash, revision=cell.revision)
-            mc.cells.export(cell.id, scratch / "restore.cell.zip")
-            stage_record(output, "340m-live-restore", record, logits)
 
+
+def prepare_restore(output, scratch):
+    with MiniCells.open(model=MODEL, storage=scratch / "340m-restore-author", dtype="fp16") as mc:
+        cell = mc.cells.create("Atlas")
+        mc.cells.write(cell.id, "The Atlas team runs daily builds and its review is at Redwood Hall.")
+        mc.query("The Atlas team moved its review to Glass Pavilion. Please acknowledge the change.",
+                 cells=[cell.id], max_new_tokens=BUDGET, temperature=0)
+        cell = mc.cells.get(cell.id)
+        state = mc.cells._state(cell.id)
+        save_file(state.tensors, str(scratch / "pre-export-state.safetensors"))
+        (scratch / "pre-export-structure.json").write_bytes(state.structure_bytes())
+        record, logits = trace_sdk(mc, PROMPTS["release_qa"], [cell.id])
+        assert mc.cells.get(cell.id) == cell
+        record.update(state_hash=cell.state_hash, revision=cell.revision)
+        mc.cells.export(cell.id, scratch / "restore.cell.zip")
+        stage_record(output, "340m-live-restore", record, logits)
 
 def native_worker(kind, output):
     backbone = load_backbone(MODELS[kind], "cuda", "fp16", public_sdk=True)
@@ -264,7 +282,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("scratch", type=Path)
-    parser.add_argument("--worker", choices=("sdk", "native", "restore"))
+    parser.add_argument("--worker", choices=("sdk", "native", "prepare-restore", "restore"))
     parser.add_argument("--model", choices=MODELS)
     args = parser.parse_args()
     if (torch.cuda.device_count() != 1 or torch.cuda.get_device_name(0) != "Tesla T4"
@@ -274,6 +292,8 @@ def main():
         sdk_worker(args.model, args.output, args.scratch)
     elif args.worker == "native":
         native_worker(args.model, args.output)
+    elif args.worker == "prepare-restore":
+        prepare_restore(args.output, args.scratch)
     elif args.worker == "restore":
         restore_worker(args.output, args.scratch)
     else:
@@ -287,21 +307,22 @@ def main():
                           ("torch", "triton", "transformers", "flash-linear-attention",
                            "huggingface-hub", "tokenizers", "safetensors", "mini-cells")}))
         workers = {}
-        for kind in MODELS:
-            for worker in ("sdk", "native") + (("restore",) if kind == "340m" else ()):
+        for kind, lanes in (("340m", ("sdk", "native")), ("1.3b", ("sdk", "native")),
+                            ("340m", ("prepare-restore", "restore"))):
+            for worker in lanes:
                 print(f"SDK_GENERATION_PARITY model={kind} worker={worker}", flush=True)
                 process = subprocess.run([sys.executable, "-I", str(Path(__file__).resolve()),
                                 str(args.output), str(args.scratch), "--worker", worker, "--model", kind],
                                timeout=1800)
                 workers[f"{kind}-{worker}"] = process.returncode
                 write_json(args.output / "worker-status.json", workers)
-                if worker == "sdk" and process.returncode:
+                if worker in {"sdk", "prepare-restore"} and process.returncode:
                     break
         write_json(args.output / "summary.json", {
             path.stem: json.loads(path.read_text())
             for path in sorted(args.output.glob("*comparison.json"))
         })
-        if len(workers) != 5 or any(workers.values()):
+        if len(workers) != 6 or any(workers.values()):
             raise RuntimeError("At least one diagnostic worker failed. See worker-status.json.")
 
 

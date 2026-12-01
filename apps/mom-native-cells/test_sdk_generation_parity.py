@@ -14,10 +14,11 @@ def test_sdk_native_token_capture_and_eos(opened):
         def lm_head(hidden):
             return -hidden
 
-        def __call__(self, *, input_ids, past_key_values, **options):
+        def model(self, *, input_ids, past_key_values, **options):
             hidden = backbone.step(input_ids[0].tolist(), [past_key_values], None)
-            return SimpleNamespace(logits=self.lm_head(hidden), past_key_values=past_key_values)
+            return SimpleNamespace(last_hidden_state=hidden, past_key_values=past_key_values)
 
+    # Calling the outer wrapper would reproduce the upstream unlabeled loss failure.
     backbone.model = NativeModel()
     backbone.tokenizer.all_special_ids = [0]
     sdk, left = trace_sdk(opened, "example", [])
@@ -37,3 +38,14 @@ def test_sdk_native_token_capture_and_eos(opened):
     assert compare(sdk, native, left, right)["first_token_difference"] is None
     native["output_token_ids"] = [1]
     assert compare(sdk, native, left, right)["first_token_difference"] == 1
+
+
+def test_trace_accepts_transient_zero_cursor_with_retained_banks(opened):
+    cell = opened.cells.create("prior")
+    written = opened.cells.write(cell.id, "retained native memory")
+    backbone = opened._backbone
+    backbone.model.config = backbone.model.generation_config = SimpleNamespace(eos_token_id=0)
+    backbone.tokenizer.all_special_ids = [0]
+    record, _ = trace_sdk(opened, "read", [cell.id])
+    assert record["initial_working_state"]["tensor_sha256"]
+    assert opened.cells.get(cell.id).state_hash == written.state_hash
