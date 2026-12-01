@@ -13,7 +13,7 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from gate_a import (CUE, MiniCells, candidate_ids, historical_record, query, read_json,
+from gate_a import (MiniCells, historical_record, query, read_json,
                     state_digest, validate_environment, write_json)
 
 FORMAT = "minicells.sdk.integration-closure.gate-b.v1"
@@ -151,7 +151,6 @@ def bridge(mc, out):
 
 
 def current_lanes(mc, prompt, choices, cell_ids, budget):
-    backend = mc._backbone
     forwarded = []
     step = query.working_step
 
@@ -172,10 +171,10 @@ def current_lanes(mc, prompt, choices, cell_ids, budget):
         raise RuntimeError("Execution used a different Cell set")
     if isinstance(cell_ids, list) and result.selected_cell_ids != cell_ids:
         raise RuntimeError("Explicit read expanded or changed the requested Cells")
-    target_ids = dict(candidate_ids(backend.tokenizer, backend.tokenizer.encode(CUE, add_special_tokens=False),
-                                    choices))
     score = mc.score_candidates(prompt, choices, cell_ids=result.selected_cell_ids)
-    return dict(prompt=prompt, target_ids=target_ids, selected=result.selected_cell_ids,
+    return dict(prompt=prompt, target_ids=score.diagnostics["candidate_target_ids"],
+                candidate_prefill_groups=score.diagnostics["candidate_prefill_groups"],
+                scorer=result.diagnostics["scoring_method"], selected=result.selected_cell_ids,
                 ranking=result.diagnostics["ranked_cell_ids"], cell_scores=result.cell_scores,
                 fallback=result.fallback_reason, text=result.text, finish=result.finish_reason,
                 output_ids=result.diagnostics["output_token_ids"], execution=forwarded[0],
@@ -301,7 +300,7 @@ def multicell(mc, out):
                              explicit_positive=sum(row["explicit"]["margin"] > 0 for row in subset),
                              auto_positive=sum(row["auto"]["margin"] > 0 for row in subset))
     return dict(retrieval=found, historical_retrieval=baseline,
-                scorer="public joint Shared Read Output Norm",
+                scorer=rows[0]["auto"]["scorer"],
                 historical_scorer="Routed Relative Residual", lane_valid=lane_valid, candidate_results=by_kind,
                 passed=(lane_valid and all(found[key] + 1e-12 >= baseline[key] for key in RETRIEVAL)
                         and all(r["explicit_positive"] >= r["historical_oracle_positive"]

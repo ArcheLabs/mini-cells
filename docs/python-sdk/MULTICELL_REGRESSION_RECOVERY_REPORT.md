@@ -1,6 +1,6 @@
 # Gate B-MC recovery report
 
-Status: waiting for a valid T4 replay and controlled isolation results.
+Status: Phase G candidate implemented. Final T4 Multi-Cell recheck pending.
 
 Memory Bridge and 1.3B Full-State Restore retain their verified passes.
 The frozen Multi-Cell acceptance floors remain 0.7222 Recall@1, 0.8611
@@ -15,3 +15,25 @@ must use independent development data. The archived 18 cases remain
 regression-only. After evidence supports a targeted fix, rerun the Multi-Cell
 gate alone and carry forward the immutable Bridge and Restore receipts.
 Gate C stays closed until then.
+
+
+## Recovery candidate
+
+On the existing 1.3B T4 profile, default automatic ranking uses Routed
+Relative Residual with the historical internal question prefix. Candidate
+scoring also uses that historical prefix, while retaining segmented execution
+and independent candidate caches. The public API still accepts natural
+language. Free generation retains its previous input and input-state commit
+semantics. This recovery targets ranking and candidate scoring, leaving
+natural-language generation quality to Gate C.
+
+Existing Shared Norm threshold inputs, if configured, still evaluate Shared
+Norm on the original public input for rejection or eligibility. They are not
+interpreted as residual scores. The default Top-2 regression lane has no
+threshold fitted on the replay cases.
+
+The [final recheck launcher](../../research/projects/continual-learning/experiments/minicells-sdk-integration-closure/kaggle_multicell_recovery.py)
+writes the original 18 cases through the production SDK, evaluates the
+same floors, records the actual token schedule from the scoring path and
+links the frozen Bridge and Restore passes. Gate B remains closed until
+that measurement passes.

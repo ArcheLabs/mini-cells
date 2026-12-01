@@ -16,3 +16,13 @@ Use a strict identity match for learned thresholds.
 Specify a list of UUIDs to bypass scoring. An empty list selects the backbone.
 Shared norms are specific to a model, token stream and selector implementation.
 See [limitations](limitations.md) for historical routing evidence.
+
+
+## 1.3B T4 recovery candidate
+
+On the pinned 1.3B T4 profile the SDK ranks written Cells with Routed Relative
+Residual and the original internal question prefix. Top-K and the public
+natural-language interface are unchanged. Shared Norm thresholds configured
+through the existing API apply as eligibility checks under their original
+public encoding. The reported ranking scores on this profile are residual
+scores. The final Multi-Cell T4 regression gate is pending.

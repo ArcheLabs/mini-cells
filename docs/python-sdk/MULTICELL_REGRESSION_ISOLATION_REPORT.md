@@ -1,6 +1,6 @@
 # Gate B-MC isolation report
 
-Status: harness implemented. Frozen Tesla T4 run pending.
+Status: Phases A-E complete on the frozen Tesla T4. Phase F attribution recorded below.
 
 Inputs are the original Repair fixture, holdout query rows and metrics,
 verified against the existing dataset manifest before use. The 18 answerable
@@ -46,3 +46,42 @@ full production regression.
 requires Tesla T4, Internet and the existing GITHUB_TOKEN. It records source
 identity and publishes raw JSON, per-case traces and SHA-256 manifests using
 the existing result publisher. Gate B remains failed pending recovery.
+
+
+## T4 findings
+
+The historical combination reproduced all rank floors and per-case positive
+margin verdicts. The fully public combination on the same frozen Cells
+reproduced the previously observed failure counts. All 14 publication
+artifacts were checked against the published byte lengths and SHA-256.
+
+| Scorer | Prefix | Recall@1 | Recall@2 | Full coverage@2 | Single-Cell positive |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Routed Residual | Historical | 0.7222 | 0.8611 | 0.8333 | 8/9 |
+| Routed Residual | Public | 0.7222 | 0.7778 | 0.7222 | 7/9 |
+| Shared Norm | Historical | 0.6111 | 0.7500 | 0.6667 | 8/9 |
+| Shared Norm | Public | 0.6111 | 0.7500 | 0.6667 | 7/9 |
+
+Each row covers both scoring schedules. The cross-Cell explicit count was
+1/6 and the distractor group was 3/3 in all eight variants. At fixed
+historical input, both scorers had the same Top-1 for 10/18 and the same
+Top-2 set for 15/18. The coverage loss concentrated in single and cross-Cell
+cases. Changing to the public prefix also reduced Recall@2 under Residual.
+Shared Norm had the same aggregate ranking metrics under both prefixes.
+That interaction matters when interpreting combined changes.
+
+For Hugo, the historical prefix gave R -3.394672 and Java -3.410297
+(margin +0.015625). The public prefix gave both -3.339091 (margin 0).
+Each answer is a single token in this case. Changing only schedule did not
+change the sign under either prefix. Phase D nonetheless observed different
+target log probabilities in 59/72 candidate comparisons and differing
+final cache fingerprints in 70/72, with final cursors matching in 72/72.
+Those numeric differences did not change the reported aggregate gate counts.
+
+The supported attribution is scorer regression for ranking, prompt regression
+for the explicit margin, and scorer/prompt interaction on broader coverage.
+The historical scorer plus historical prefix passed the frozen floors with
+the public schedule. This regression set cannot establish a general ordering
+of the two scoring mechanisms on unseen data.
+
+[Original T4 evidence](https://github.com/ArcheLabs/mini-cells/tree/88d05f8945e508104b68f150ebfe660bfdcd2a86/artifacts/experiments/minicells-sdk-multicell-isolation-dbbf06d09054)

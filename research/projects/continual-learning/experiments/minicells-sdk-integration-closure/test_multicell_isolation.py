@@ -46,3 +46,35 @@ def test_historical_gate_rejects_sign_swaps_hidden_by_aggregate():
                                            for kind in ("single", "cross", "distractor")})
     assert history_passes(rows, baseline)
     assert not history_passes([row(-1, True), row(1, False)], baseline)
+
+
+def test_public_recovery_profile_preserves_natural_generation(opened, monkeypatch):
+    backbone = opened._backbone
+    prompt = "Can Hugo use this language?"
+    cell = opened.cells.write(opened.cells.create("relevant").id, "Hugo uses R.")
+    decoy = opened.cells.write(opened.cells.create("irrelevant").id, "The compiler is in Java.")
+    tokenizer = backbone.tokenizer
+    original = tokenizer.encode
+    cue, raw, historical = [1], [1, 1], [1, 1, 1, 1]
+    texts = {prompt: raw, "\nAnswer:": cue, f"Question: {prompt}\nAnswer:": historical,
+             f"Question: {prompt}\nAnswer: R": historical + [1],
+             f"Question: {prompt}\nAnswer: Java": historical + [0]}
+    tokenizer.encode = lambda text, **kw: texts[text] if text in texts else original(text, **kw)
+    monkeypatch.setattr(opened, "_preview", True)
+
+    def residual(runtime, reader, tokens, candidates, probe, *, joint_residual):
+        assert tokens == historical and joint_residual
+        assert set(candidates) == {cell.id, decoy.id}
+        return {cell.id: -0.1, decoy.id: -0.3}
+
+    monkeypatch.setattr(query, "score_cells", residual)
+    # The fixture's score path is deterministic and uses a fresh cache per answer.
+    answer = opened.query(prompt, update=False, max_new_tokens=1)
+    assert answer.diagnostics["scoring_method"] == "routed_relative_residual_norm"
+    assert answer.diagnostics["ranked_cell_ids"] == [cell.id, decoy.id]
+    assert answer.diagnostics["input_tokens"] == len(raw)
+    scored = opened.score_candidates(prompt, ["R", "Java"], cell_ids=[cell.id])
+    assert scored.diagnostics["candidate_target_ids"] == {"R": [1], "Java": [0]}
+    assert scored.diagnostics["candidate_prefill_groups"] == [historical[:-1], cue]
+    assert scored.candidate_logp["R"] > scored.candidate_logp["Java"]
+    assert opened.cells.get(cell.id).state_hash == cell.state_hash
