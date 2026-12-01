@@ -1,6 +1,6 @@
 # SDK Memory Functional Regression — Gate B
 
-**Status: Gate A passed. Gate B harness ready for real T4.**
+**Status: First T4 run blocked. Restore passed, Multi-Cell missed the historical thresholds, and Bridge was incomplete.**
 
 The source data and expected outcomes are frozen in the baseline manifest.
 After Gate A passes, run the nine original Memory Bridge cases with original
@@ -24,7 +24,10 @@ differences explicitly.
 
 The launcher requires the immutable passing Gate A decision before running
 any functional checks. Use [kaggle_gate_b.py](../../research/projects/continual-learning/experiments/minicells-sdk-integration-closure/kaggle_gate_b.py)
-with Tesla T4, Internet and the existing GITHUB_TOKEN.
+with Tesla T4, Internet and the existing GITHUB_TOKEN. The current launcher
+runs only the missing Bridge lane and reuses the verified Restore and
+Multi-Cell decisions. A complete diagnostic may exit normally with gate B
+marked FAIL in decision.json.
 
 The Bridge harness uses the original nine cases and verifies write, query
 and target IDs against the archived rows. The native scoring call retains
@@ -51,3 +54,34 @@ The six original no-answer rows remain archived outside this gate.
 
 Gate C stays closed until Gate B passes. Historical free-generation quality
 and the independent human sign-off are handled under Gate C.
+
+
+## First T4 run results
+
+| Check | Current | Historical reference |
+| --- | ---: | ---: |
+| Recall@1 | 0.6111 | 0.7222 |
+| Recall@2 | 0.7500 | 0.8611 |
+| Complete Coverage@2 | 0.6667 | 0.8333 |
+| Explicit single-Cell positive margins | 7/9 | 8/9 |
+| Explicit cross-Cell positive margins | 1/6 | 1/6 |
+| Explicit distractor group positive margins | 3/3 | 3/3 |
+
+The 1.3B Full-State import verified integrity and advanced revision 1 to 2.
+Candidate margins were 19.1170 before export, 19.1082 after import, 18.9295
+for the retained fact after the write and 14.6203 for the added fact. The
+latter free-generation excerpt did not give the correct tag within its
+budget. The passed restore gate is a candidate-scoring result.
+All 18 Multi-Cell rows had valid execution lane selections. The public and
+historical selector are different scorers. The measured end-to-end gap
+does not establish the cause of the ranking or candidate margin regression.
+For Hugo the historical explicit margin was +0.015625. The current R and
+Java log probabilities tied at -3.339091, which misses the positive-margin condition.
+
+Bridge stopped before scoring case 1 because its temporary file and final
+stream file lived on different Kaggle mounts. The retry puts both files
+inside the same scratch registry. It reads the previous decisions by
+immutable commit and SHA-256. A Bridge pass cannot erase the measured
+Multi-Cell failure.
+
+[Original Gate B artifacts](https://github.com/ArcheLabs/mini-cells/tree/900251c3824c7ed87a1012cfda5dee8bf8e476e6/artifacts/experiments/minicells-sdk-memory-regression-24430f560079)

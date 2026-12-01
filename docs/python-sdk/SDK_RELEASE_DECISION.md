@@ -6,7 +6,7 @@ Publication remains blocked. Gate A passed on the frozen T4. The historical rele
 | --- | --- |
 | Baseline | BASELINE_FROZEN for Gate A and the recovered historical assets |
 | A | INTEGRATION_PASS |
-| B | Harness implemented. T4 pending. |
+| B | Restore PASS. Multi-Cell FAIL. Bridge retry pending. |
 | C | WAIT_GATE_B. Scoring manifest unresolved. |
 | D | WAIT_GATE_C |
 

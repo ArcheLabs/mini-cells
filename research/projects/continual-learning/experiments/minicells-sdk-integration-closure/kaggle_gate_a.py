@@ -47,7 +47,7 @@ def install_runtime(source, scratch, commit):
     return env
 
 
-def launch(entry, format_id, success_status, blocked_status, run_prefix, pending_gates, *, launcher_source=None):
+def launch(entry, format_id, success_status, blocked_status, run_prefix, pending_gates, *, launcher_source=None, entry_args=(), completed_failure_gate=None):
     recovered = os.getenv("SDK_CLOSURE_RECOVERED_RESULTS")
     name = Path(recovered).name if recovered else run_prefix + "-" + uuid4().hex[:12]
     if not re.fullmatch(re.escape(run_prefix) + r"-[0-9a-f]{12}", name):
@@ -78,7 +78,7 @@ def launch(entry, format_id, success_status, blocked_status, run_prefix, pending
                 env = install_runtime(source, scratch, commit)
                 (scratch / "work").mkdir()
                 run(sys.executable, "-I", str(source / EXPERIMENT / entry),
-                    str(out), str(scratch / "work"), env=env, timeout=3600)
+                    str(out), str(scratch / "work"), *entry_args, env=env, timeout=3600)
             except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
                 reason = f"{type(exc).__name__}: {exc}"
             out.mkdir(parents=True, exist_ok=True)
@@ -97,7 +97,9 @@ def launch(entry, format_id, success_status, blocked_status, run_prefix, pending
         published = prepare_artifacts(source, name, spec, decision.get("script_version_id"))
         push_results(source, published, name, branch, "GITHUB_TOKEN", "origin/main")
         print(f"{entry}: {decision['status']} {branch}", flush=True)
-        if decision["status"] != success_status:
+        completed_failure = (completed_failure_gate is not None
+                             and decision.get("gates", {}).get(completed_failure_gate) == "FAIL")
+        if decision["status"] != success_status and not completed_failure:
             raise RuntimeError("SDK closure gate did not pass. See published decision.")
 
 

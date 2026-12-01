@@ -1,4 +1,4 @@
-"""Kaggle Python Script for SDK Integration Closure Gate B."""
+"""Kaggle Gate B retry. Runs Bridge and reuses previous completed evidence."""
 from pathlib import Path
 import runpy
 import subprocess
@@ -20,7 +20,8 @@ def main():
                           "MEMORY_REGRESSION_PASS", "BLOCKED_MEMORY_REGRESSION",
                           "minicells-sdk-memory-regression",
                           dict(A="PASS", B="INCOMPLETE", C="WAIT_GATE_B", D="WAIT_GATE_C"),
-                          launcher_source=source)
+                          launcher_source=source, entry_args=("--bridge-retry",),
+                          completed_failure_gate="B")
 
 
 if __name__ == "__main__":

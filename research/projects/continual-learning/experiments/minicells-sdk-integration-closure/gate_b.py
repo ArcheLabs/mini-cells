@@ -20,6 +20,21 @@ FORMAT = "minicells.sdk.integration-closure.gate-b.v1"
 GATE_A = dict(commit="ff4f0de62810cb1d8ea4723bed4a1c1f389dc1bd",
               path="artifacts/experiments/minicells-sdk-integration-closure-239cdbddd8c2/decision.json",
               bytes=429, sha256="f8434cd5f5b9e239db891ff820039d34b938e3670497c3a6d50d6123f35eed4c")
+BRIDGE_RETRY_EVIDENCE = {
+    "decision": {
+        "commit": "900251c3824c7ed87a1012cfda5dee8bf8e476e6",
+        "path": "artifacts/experiments/minicells-sdk-memory-regression-24430f560079/decision.json",
+        "bytes": 418,
+        "sha256": "3c8fdc940eb02605a8c9c156490a308c30ae738b8c8ea1a6d0ac9913797d6834"
+    },
+    "summary": {
+        "commit": "900251c3824c7ed87a1012cfda5dee8bf8e476e6",
+        "path": "artifacts/experiments/minicells-sdk-memory-regression-24430f560079/summary.json",
+        "bytes": 1416,
+        "sha256": "3720ac34e3f9d6c13d1a703a9e3b8a837447ef0637903fe6675c6da9441e9368"
+    }
+}
+BRIDGE_RETRY_SOURCE = "99a08f6494df09e5aea467160ca47c41ff364762"
 ARMS = ("A_empty", "B_live_exact", "C_recurrent_exact", "D_full_exact")
 RETRIEVAL = ("recall_at_1", "recall_at_2", "full_coverage_at_2")
 
@@ -75,6 +90,12 @@ def bridge_score(backbone, make_cache, query_ids, targets):
                 margin=candidates["gold"]["mean_logp"] - candidates["distractor"]["mean_logp"])
 
 
+
+def bridge_checkpoint(store):
+    # save_stream atomically replaces a temporary file created in store.root.
+    return store.root / "bridge.stream"
+
+
 def bridge(mc, out):
     historical, = frozen_data("bridge")
     if len(historical["rows"]) != 9:
@@ -100,7 +121,7 @@ def bridge(mc, out):
                 backbone.step(write_ids[start:start+64], [cache], [1.0])
             return cache
 
-        checkpoint = out / "bridge.stream"
+        checkpoint = bridge_checkpoint(store)
         source = continuous()
         identity = dict(case=original["case"]["index"], text_sha256=sha256(text.encode()).hexdigest())
         store.save_stream(checkpoint, identity, source, len(write_ids), full_state=True)
@@ -287,11 +308,28 @@ def multicell(mc, out):
                                 for r in by_kind.values())))
 
 
+
+def previous_regressions():
+    prior = historical_record(BRIDGE_RETRY_EVIDENCE["decision"])
+    summary = historical_record(BRIDGE_RETRY_EVIDENCE["summary"])
+    reused = summary["results"]
+    errors = summary["errors"]
+    if (prior.get("source_commit") != BRIDGE_RETRY_SOURCE
+            or prior.get("format") != FORMAT or prior.get("gates", {}).get("B") != "INCOMPLETE"
+            or set(reused) != {"restore", "multicell"} or set(errors) != {"bridge"}
+            or "[Errno 18]" not in errors["bridge"]
+            or not all(type(result.get("passed")) is bool for result in reused.values())):
+        raise ValueError("Expected exactly the completed restore and multi-Cell lanes from the Bridge EXDEV run")
+    return reused
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("scratch", type=Path)
-    parser.add_argument("--worker", choices=("author", "reader"))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--worker", choices=("author", "reader"))
+    mode.add_argument("--bridge-retry", action="store_true")
     args = parser.parse_args()
     out, scratch = args.output, args.scratch
     if args.worker == "author":
@@ -323,6 +361,10 @@ def main():
                 errors[name] = f"{type(exc).__name__}: {exc}"
                 print(f"SDK_GATE_B {name} {errors[name]}", flush=True)
 
+        if args.bridge_retry:
+            results.update(previous_regressions())
+            decision["reused_evidence"] = BRIDGE_RETRY_EVIDENCE
+            write_json(out / "reused-results.json", results)
         attempt("bridge", lambda: operation("bridge", lambda mc: bridge(mc, out), out, scratch))
 
         def restore_pair():
@@ -331,8 +373,9 @@ def main():
                                 str(out), str(scratch), "--worker", worker], check=True, timeout=600)
             return read_json(out / "restore-summary.json")
 
-        attempt("restore", restore_pair)
-        attempt("multicell", lambda: operation("multicell", lambda mc: multicell(mc, out), out, scratch))
+        if not args.bridge_retry:
+            attempt("restore", restore_pair)
+            attempt("multicell", lambda: operation("multicell", lambda mc: multicell(mc, out), out, scratch))
         if errors:
             decision.update(diagnosis="One or more functional regression checks were incomplete.")
         elif all(result["passed"] for result in results.values()):
