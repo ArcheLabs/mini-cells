@@ -1,0 +1,28 @@
+{
+  "format": "minicells.sdk.integration-closure.gate-b.v1",
+  "status": "BLOCKED_MEMORY_REGRESSION",
+  "source_commit": "e98f9abd1a09a4408e4600cf47373aa8b1d543ae",
+  "scientific_status": "DEVELOPMENT_ONLY",
+  "gates": {
+    "A": "PASS",
+    "B": "FAIL",
+    "C": "WAIT_GATE_B",
+    "D": "WAIT_GATE_C"
+  },
+  "reused_evidence": {
+    "decision": {
+      "commit": "900251c3824c7ed87a1012cfda5dee8bf8e476e6",
+      "path": "artifacts/experiments/minicells-sdk-memory-regression-24430f560079/decision.json",
+      "bytes": 418,
+      "sha256": "3c8fdc940eb02605a8c9c156490a308c30ae738b8c8ea1a6d0ac9913797d6834"
+    },
+    "summary": {
+      "commit": "900251c3824c7ed87a1012cfda5dee8bf8e476e6",
+      "path": "artifacts/experiments/minicells-sdk-memory-regression-24430f560079/summary.json",
+      "bytes": 1416,
+      "sha256": "3720ac34e3f9d6c13d1a703a9e3b8a837447ef0637903fe6675c6da9441e9368"
+    }
+  },
+  "diagnosis": "One or more historical functional thresholds were missed.",
+  "script_version_id": null
+}
