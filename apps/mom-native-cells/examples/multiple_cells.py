@@ -1,7 +1,7 @@
 """Score independent Cells and automatically select context."""
 from tempfile import TemporaryDirectory
 
-from minicells import MiniCells
+from minicells_native import MiniCells
 
 
 def main():

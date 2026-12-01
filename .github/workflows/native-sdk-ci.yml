@@ -1,0 +1,50 @@
+name: Native SDK Engineering
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "apps/mom-native-cells/**"
+      - "tests/sdk/**"
+      - ".github/workflows/native-sdk-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  native-sdk:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Reproduce standalone wheel
+        run: |
+          python -m pip install build==1.2.2.post1 setuptools==80.9.0 wheel==0.45.1
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          for attempt in first second; do
+            mkdir -p "$RUNNER_TEMP/$attempt"
+            git archive HEAD apps/mom-native-cells | tar -x -C "$RUNNER_TEMP/$attempt"
+            python -m build --no-isolation --wheel --outdir "$RUNNER_TEMP/$attempt/dist" "$RUNNER_TEMP/$attempt/apps/mom-native-cells"
+          done
+          cmp "$RUNNER_TEMP"/first/dist/*.whl "$RUNNER_TEMP"/second/dist/*.whl
+          mkdir -p dist
+          cp "$RUNNER_TEMP"/first/dist/*.whl dist/
+          (cd dist && sha256sum *.whl > SHA256SUMS)
+      - name: Install and test the wheel outside the source tree
+        run: |
+          python -m venv "$RUNNER_TEMP/clean-native-sdk"
+          sdk_python="$RUNNER_TEMP/clean-native-sdk/bin/python"
+          "$sdk_python" -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.9.1+cpu"
+          "$sdk_python" -m pip install pytest dist/*.whl
+          "$sdk_python" -m pip check
+          bash tests/sdk/run-installed.sh "$sdk_python"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-sdk-wheel-py${{ matrix.python }}
+          path: dist/*
+          if-no-files-found: error

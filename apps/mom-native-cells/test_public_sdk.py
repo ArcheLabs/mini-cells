@@ -7,7 +7,7 @@ from unittest.mock import patch
 import pytest
 import torch
 
-from minicells import Cell, MiniCells, QueryResult
+from minicells_native import Cell, MiniCells, QueryResult
 from minicells_native.cells import model_fingerprint
 from minicells_native.errors import CellStateIncompleteError, CellTransactionError, CellWriteError, GenerationError
 from minicells_native.full_state import FullState

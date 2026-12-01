@@ -4,7 +4,7 @@ import json
 import sys
 from tempfile import TemporaryDirectory
 
-from minicells import MiniCells
+from minicells_native import MiniCells
 
 
 def answer(mc: MiniCells, prompt: str) -> dict:
