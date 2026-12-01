@@ -1,6 +1,6 @@
 # SDK Memory Functional Regression — Gate B
 
-**Status: Gate B FAIL. Bridge and Restore passed. Multi-Cell missed the frozen historical thresholds.**
+**Final status: MEMORY_REGRESSION_PASS on T4.**
 
 The source data and expected outcomes are frozen in the baseline manifest.
 After Gate A passes, run the nine original Memory Bridge cases with original
@@ -15,16 +15,16 @@ not provide the required readback quality result.
 
 Use the original 18 answerable Repair questions and maintain the six
 no-answer controls as historical evidence. That run used Routed Relative
-Residual. Current public automatic addressing uses Shared Read Output Norm.
+Residual. The first public regression run used Shared Read Output Norm.
 Compare ranking metrics only with matching definitions and report scorer
 differences explicitly.
 
 
-## Gate B execution
+## Initial Gate B execution
 
 The launcher requires the immutable passing Gate A decision before running
 any functional checks. Use [kaggle_gate_b.py](../../research/projects/continual-learning/experiments/minicells-sdk-integration-closure/kaggle_gate_b.py)
-with Tesla T4, Internet and the existing GITHUB_TOKEN. The current launcher
+with Tesla T4, Internet and the existing GITHUB_TOKEN. The Bridge retry launcher
 runs only the missing Bridge lane and reuses the verified Restore and
 Multi-Cell decisions. A complete diagnostic may exit normally with gate B
 marked FAIL in decision.json.
@@ -116,3 +116,13 @@ scorers, then hold the explicit Cell and candidates fixed while comparing the
 two input schedules for the Hugo case (historical margin +0.015625, current 0).
 
 [Bridge retry and combined decision](https://github.com/ArcheLabs/mini-cells/tree/00015d7fb2542732619e3d6ae725a1d911d4c8a5/artifacts/experiments/minicells-sdk-memory-regression-c4c9cc1354ec)
+
+## Final production SDK recheck
+
+All 18 original answerable Repair questions completed using the repaired public
+SDK. Recall@1 was 0.7222, Recall@2 was 0.8611 and Complete Coverage@2 was
+0.8333. Explicit positive-margin counts were 8/9 for single-Cell, 1/6 for
+cross-Cell and 3/3 for distractor. Hugo's explicit margin returned to +0.03125.
+The Bridge and Restore passes were carried forward by immutable reference.
+
+[Final T4 decision and raw evidence](https://github.com/ArcheLabs/mini-cells/tree/614d9628f67ace1d496cb359b35972c61a7c178d/artifacts/experiments/minicells-sdk-multicell-recovery-2b46edc33ac3)

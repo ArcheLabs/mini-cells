@@ -1,6 +1,6 @@
 # SDK Natural Language Generation — Gate C
 
-**Status: WAIT_GATE_B. Original 24-task scoring manifest unresolved.**
+**Status: READY_FOR_SEPARATE_QUALITY_GATE. Original 24-task scoring manifest unresolved.**
 
 The historical records labelled as the SDK 24-output smoke are 12 per
 checkpoint, including repeated queries, alternative lanes and state update
@@ -20,3 +20,7 @@ answers.
 
 Historical smoke and two-prompt parity results remain development evidence.
 They are insufficient for release sign-off.
+
+MCE-001 FULL remains the pre-SDK reference for a separate, matched comparison
+with the research Shared Norm path. The 18-question Gate B pass does not
+establish parity with that benchmark or substitute for its original rubric.

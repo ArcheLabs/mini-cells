@@ -1,6 +1,6 @@
 # Gate B-MC recovery report
 
-Status: Phase G candidate implemented. Final T4 Multi-Cell recheck pending.
+Status: MEMORY_REGRESSION_PASS. The final public SDK recheck passed on T4.
 
 Memory Bridge and 1.3B Full-State Restore retain their verified passes.
 The frozen Multi-Cell acceptance floors remain 0.7222 Recall@1, 0.8611
@@ -14,7 +14,7 @@ A historical replay failure blocks attribution. A proposed scorer calibration
 must use independent development data. The archived 18 cases remain
 regression-only. After evidence supports a targeted fix, rerun the Multi-Cell
 gate alone and carry forward the immutable Bridge and Restore receipts.
-Gate C stays closed until then.
+Gate C follows the completed Multi-Cell recheck.
 
 
 ## Recovery candidate
@@ -35,5 +35,12 @@ threshold fitted on the replay cases.
 The [final recheck launcher](../../research/projects/continual-learning/experiments/minicells-sdk-integration-closure/kaggle_multicell_recovery.py)
 writes the original 18 cases through the production SDK, evaluates the
 same floors, records the actual token schedule from the scoring path and
-links the frozen Bridge and Restore passes. Gate B remains closed until
-that measurement passes.
+links the frozen Bridge and Restore passes. The recorded run met every floor.
+
+## Final result
+
+The 18-question T4 replay restored all historical thresholds. The test verifies
+the Repair benchmark and leaves MCE-001 FULL parity and natural-language
+generation quality pending.
+
+[Final T4 results](https://github.com/ArcheLabs/mini-cells/tree/614d9628f67ace1d496cb359b35972c61a7c178d/artifacts/experiments/minicells-sdk-multicell-recovery-2b46edc33ac3)
