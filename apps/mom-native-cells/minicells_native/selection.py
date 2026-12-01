@@ -79,3 +79,23 @@ def calibrated_threshold(artifact, identity, top_k):
             or type(artifact.get("development_count")) is not int or artifact["development_count"] < 2):
         raise ValueError("Invalid fitted selector or development provenance")
     return dict(abstain_threshold=float(threshold), cardinality_gap=float(gap)), "calibrated"
+
+
+SHARED_SELECTOR = "shared-read-output-norm-joint-v1"
+
+
+def shared_calibration(artifact, identity, top_k):
+    if artifact is None:
+        return None, "uncalibrated"
+    if isinstance(artifact, (str, Path)):
+        artifact = json.loads(Path(artifact).read_text(encoding="utf-8"))
+    if not isinstance(artifact, dict):
+        raise ValueError("Invalid selector calibration artifact")
+    if (artifact.get("selector_version"), artifact.get("model_fingerprint"), artifact.get("top_k")) != (
+            SHARED_SELECTOR, model_fingerprint(identity), top_k):
+        return None, "calibration_mismatch"
+    threshold = artifact.get("abstain_threshold")
+    if (type(threshold) not in (int, float) or not math.isfinite(threshold)
+            or threshold < 0 or not artifact.get("development_id")):
+        raise ValueError("Invalid Shared Read Output Norm calibration")
+    return float(threshold), "calibrated"

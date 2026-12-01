@@ -51,6 +51,29 @@ inspection, safe safetensors mutation artifacts, attach/detach, alpha scaling,
 zero-state diagnostics, and rollback reporting. Only the tested Granite MoE
 backend is supported; unknown architectures fail closed.
 
+## Native MoM Python SDK 0.1 release candidate
+
+Use a Linux NVIDIA CUDA environment with the dependencies in the
+[installation guide](docs/python-sdk/installation.md). Install the candidate
+wheel with the `mom` extra and open the public runtime as follows.
+
+```python
+from minicells import MiniCells
+
+with MiniCells.open(storage="./my-memory") as mc:
+    cell = mc.cells.create("project-notes")
+    mc.cells.write(cell.id, "The Atlas runtime uses Rust and is maintained by Mira.")
+    reply = mc.query("What language does the Atlas runtime use?", cells=[cell.id], update=False)
+    print(reply.text, reply.finish_reason)
+```
+
+Normal queries update their selected Cells using the user input. Pass
+`update=False` for read-only work. Automatic addressing uses experimental
+Top-K when uncalibrated. Review the
+[quickstart](docs/python-sdk/quickstart.md),
+[capability limits](docs/python-sdk/limitations.md), and
+[release gates](docs/python-sdk/SDK_RELEASE_CHECKLIST.md).
+
 ## Repository map
 
 - [`src/minicells/hybrid/`](src/minicells/hybrid/): public HybridCLM API.

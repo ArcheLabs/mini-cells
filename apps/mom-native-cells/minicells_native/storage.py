@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import shutil
 import tempfile
@@ -11,10 +12,10 @@ import zipfile
 from safetensors import SafetensorError
 
 from .backend import sha
-from .cells import Cells, model_fingerprint, state_hash
+from .cells import Cells, architecture_version, model_fingerprint, state_hash
 from .errors import (
     CellAlreadyExistsError, CellArchiveCorruptedError, CellExportError, CellImportError,
-    CellNotFoundError, CellWriteError, IncompatibleModelError,
+    CellNotFoundError, CellStateIncompleteError, CellTransactionError, CellWriteError, IncompatibleModelError,
 )
 
 READ_ERRORS = (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError,
@@ -44,7 +45,7 @@ class Cell:
         return cls(meta["cell_id"], meta["name"], meta["revision"], meta["created_at"],
                    meta["updated_at"], meta["tokens_written"], meta.get("parent_cell_id"),
                    meta.get("state_completeness", "recurrent_only"),
-                   model_fingerprint(meta["backbone"]), meta["backbone"].get("execution_profile"),
+                   model_fingerprint(meta["backbone"]), architecture_version(meta["backbone"]),
                    meta["state_schema_version"], state_hash(meta))
 
 
@@ -55,12 +56,13 @@ def revision(meta):
 
 
 class RevisionStore(Cells):
-    def __init__(self, root, backbone, *, full_state_only=False):
+    def __init__(self, root, backbone, *, full_state_only=False, public_sdk=False):
         super().__init__(root, backbone)
         self.full_state_only = full_state_only
+        self.portable_full_state = full_state_only or public_sdk
 
     def fork(self, cell_id, name=None):
-        if not self.full_state_only:
+        if not self.portable_full_state:
             return super().fork(cell_id, name)
         meta, state = self.read(cell_id)
         from uuid import uuid4
@@ -70,9 +72,9 @@ class RevisionStore(Cells):
                                revision=0, parent_revision=meta["revision"], name=name or meta["name"],
                                created_at=now, updated_at=now), state)
 
-    def store(self, metadata, tensors):
+    def store(self, metadata, tensors, *, destination=None):
         metadata = dict(metadata)
-        if self.full_state_only:
+        if self.portable_full_state and metadata["state_schema_version"] == 2:
             tensors.validate(self.backbone, portable=True)
         path = self.path(metadata["cell_id"])
         if path.exists():
@@ -85,7 +87,7 @@ class RevisionStore(Cells):
             metadata.pop("sdk_revisions", None)
         if len(json.dumps({**metadata, "tensor_sha256": "0" * 64}).encode()) > 100_000:
             raise CellWriteError("Revision metadata exceeds the native manifest size limit")
-        return super().store(metadata, tensors)
+        return super().store(metadata, tensors, destination=destination)
 
     def decode(self, path):
         try:
@@ -94,6 +96,7 @@ class RevisionStore(Cells):
             if self.full_state_only:
                 if meta["state_schema_version"] != 2:
                     raise ValueError("MVP registries accept Full-State Cells only")
+            if self.portable_full_state:
                 if (type(meta["name"]) is not str or not 1 <= len(meta["name"].strip()) <= 120
                         or any(datetime.fromisoformat(meta[key]).tzinfo is None
                                for key in ("created_at", "updated_at"))):
@@ -104,7 +107,7 @@ class RevisionStore(Cells):
                     if parent == meta["cell_id"]:
                         raise ValueError("Cell cannot be its own parent")
                 expected = dict(model_fingerprint=model_fingerprint(meta["backbone"]),
-                                architecture_version=meta["backbone"].get("execution_profile"),
+                                architecture_version=architecture_version(meta["backbone"]),
                                 state_hash=state_hash(meta))
                 if any(key in meta and meta[key] != value for key, value in expected.items()):
                     raise ValueError("Cell identity or state fingerprint mismatch")
@@ -139,6 +142,9 @@ class CellManager:
         self._runtime = runtime
         self._store = store
         self._registry = {}
+        self._updates = store.root / ".minicells-update"
+        self._update_marker = self._updates / "pending.json"
+        self._recover_update()
         self._transaction = store.root / ".minicells-import.json"
         if self._transaction.exists():
             for cell_id in json.loads(self._transaction.read_text(encoding="utf-8")):
@@ -155,6 +161,59 @@ class CellManager:
             self._register(meta)
         self._check_capacity(0)
 
+    def _recover_update(self):
+        if self._update_marker.exists():
+            ids = json.loads(self._update_marker.read_text(encoding="utf-8"))
+            for cell_id in ids:
+                path = self._store.path(cell_id)
+                replacement = self._updates / (path.stem + ".restore")
+                replacement.unlink(missing_ok=True)
+                # Retain each backup until every old revision is restored.
+                os.link(self._updates / (path.stem + ".old"), replacement)
+                replacement.replace(path)
+            self._update_marker.unlink()
+        if self._updates.exists():
+            shutil.rmtree(self._updates)
+
+    def _commit_query(self, states, revisions, input_tokens):
+        now = datetime.now(timezone.utc).isoformat()
+        staged = []
+        try:
+            self._updates.mkdir()
+            for cell_id, state in states.items():
+                path = self._store.path(cell_id)
+                with zipfile.ZipFile(path) as archive:
+                    current = json.loads(archive.read("manifest.json"))
+                prior = self._get(cell_id)
+                if current != prior or current["revision"] != revisions[cell_id]:
+                    raise CellWriteError(f"Cell {cell_id} changed before query commit")
+                os.link(path, self._updates / (cell_id + ".old"))
+                destination = self._updates / path.name
+                meta = self._store.store(dict(prior, parent_revision=prior["revision"],
+                                              revision=prior["revision"] + 1, updated_at=now,
+                                              tokens_written=prior["tokens_written"] + input_tokens),
+                                         state, destination=destination)
+                staged.append((meta, destination, path))
+            with atomic_output(self._update_marker) as marker:
+                marker.write_text(json.dumps(list(states)), encoding="utf-8")
+            for _, source, destination in staged:
+                source.replace(destination)
+            # With this marker absent, reopen treats all replacements as committed.
+            self._update_marker.unlink()
+        except BaseException as exc:
+            try:
+                self._recover_update()
+            except (OSError, ValueError) as rollback:
+                self._runtime._transaction_failed = True
+                raise CellTransactionError("Query rollback pending. Close and reopen storage to recover.") from rollback
+            if isinstance(exc, (OSError, ValueError, RuntimeError, zipfile.BadZipFile)):
+                raise CellTransactionError(f"Could not commit any query updates: {exc}") from exc
+            raise
+
+        for meta, _, _ in staged:
+            self._register(meta)
+        shutil.rmtree(self._updates, ignore_errors=True)
+
     def _register(self, meta):
         self._registry[meta["cell_id"]] = meta
         return Cell.from_manifest(meta)
@@ -170,7 +229,7 @@ class CellManager:
         return self._store.read(cell_id)[1]
 
     def _check_capacity(self, additional):
-        if self._runtime._mvp and len(self._registry) + additional > self._runtime._max_cells:
+        if (self._runtime._mvp or self._runtime._public_sdk) and len(self._registry) + additional > self._runtime._max_cells:
             from .errors import CellLimitError
             raise CellLimitError("Cell registry would exceed max_cells")
 
@@ -179,11 +238,13 @@ class CellManager:
             if not isinstance(name, str) or not 1 <= len(name.strip()) <= 120:
                 raise ValueError("Cell name must contain 1–120 characters")
             self._check_capacity(1)
+            full_state_required = self._runtime._mvp or self._runtime._public_sdk
             if full_state is None:
-                full_state = self._runtime._mvp
-            if self._runtime._mvp and full_state is not True:
-                raise ValueError("MVP registries require Full-State Cells")
-            if type(full_state) is not bool or full_state and not self._runtime._preview:
+                full_state = full_state_required
+            if full_state_required and full_state is not True:
+                raise ValueError("This runtime creates Full-State v2 Cells")
+            if type(full_state) is not bool or (full_state and not
+                                                (self._runtime._preview or full_state_required)):
                 raise ValueError("Full-state Cells require the pinned Developer Preview")
             return self._register(self._store.create(name.strip(), full_state=full_state))
 
@@ -196,6 +257,8 @@ class CellManager:
             return [Cell.from_manifest(self._registry[key]) for key in sorted(self._registry)]
 
     def write(self, cell_id, text, **options):
+        if self._runtime._public_sdk:
+            return self._runtime.write(cell_id, text, **options)
         return self._write_with_prior(cell_id, text, **options)[1]
 
     def _write_with_prior(self, cell_id, text, *, chunk_size="auto", progress=None, cancelled=None,
@@ -208,11 +271,20 @@ class CellManager:
             chunk = self._runtime._chunk_size(chunk_size)
             if not isinstance(text, str) or not text.strip():
                 raise CellWriteError("Write requires nonempty text")
+            options = {}
+            if self._runtime._mvp or self._runtime._public_sdk:
+                options.update(new_document=True, expected_revision=old.revision)
+            if self._runtime._public_sdk:
+                if old.state_schema_version != 2:
+                    raise CellStateIncompleteError("Writing a legacy Cell requires a Full-State v2 bundle")
+                from .query import FusionReader, public_step
+
+                reader = FusionReader(self._runtime._backbone)
+                options["step"] = lambda ids, cache: public_step(self._runtime, reader, ids, [cache])
             try:
                 item = self._store.write(cell_id, text, chunk, progress or (lambda *_: None),
                                          cancelled or (lambda: False), resume=resume,
-                                         **(dict(new_document=True, expected_revision=old.revision)
-                                            if self._runtime._mvp else {}))
+                                         **options)
                 return old, self._register(item) if item is not None else None
             except (OSError, ValueError, RuntimeError, KeyError, zipfile.BadZipFile) as exc:
                 raise CellWriteError(f"Writing Cell {cell_id}: {exc}") from exc
@@ -280,12 +352,12 @@ class CellManager:
                         name = "cells/" + file.name
                         archive.write(file, name)
                         entry = dict(cell_id=cell_id, path=name, sha256=sha(file))
-                        if self._runtime._mvp:
+                        if self._runtime._mvp or self._runtime._public_sdk:
                             meta = self._get(cell_id)
                             entry.update(name=meta["name"], revision=meta["revision"], state_hash=state_hash(meta))
                         entries.append(entry)
                     manifest = dict(format=COLLECTION_FORMAT, format_version=1, cells=entries)
-                    if self._runtime._mvp:
+                    if self._runtime._mvp or self._runtime._public_sdk:
                         manifest["model_fingerprint"] = model_fingerprint(self._store.backbone.identity)
                     archive.writestr("manifest.json", json.dumps(manifest))
             except OSError as exc:
@@ -341,7 +413,7 @@ class CellManager:
                             raise ValueError("Unsupported collection format")
                         entries = manifest["cells"]
                         identity = manifest.get("model_fingerprint")
-                        if self._runtime._mvp and (identity is not None or not entries):
+                        if (self._runtime._mvp or self._runtime._public_sdk) and (identity is not None or not entries):
                             if identity != model_fingerprint(self._store.backbone.identity):
                                 raise IncompatibleModelError(f"Collection backbone differs: {path}")
                         if sorted(archive.namelist()) != sorted(["manifest.json", *(item["path"] for item in entries)]):

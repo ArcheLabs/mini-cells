@@ -1,23 +1,25 @@
 # Quickstart
 
+Use [the NVIDIA CUDA installation](installation.md). The default model is the
+registered MoM 340M.
+
 ```python
 from minicells import MiniCells
 
 with MiniCells.open(storage="./memory") as mc:
-    a = mc.cells.create("founder")
-    b = mc.cells.create("prize")
-    mc.cells.write(a.id, "The Green Belt Movement was founded by Wangari Maathai.")
-    mc.cells.write(b.id, "Wangari Maathai won the Nobel Peace Prize in 2004.")
-    result = mc.query("Who founded the Green Belt Movement?", max_new_tokens=16)
-    print(result.text, result.selected_cell_ids, result.cell_scores)
-    mc.cells.export_collection("project.cells.zip")
-
-with MiniCells.open(storage="./another-memory") as mc:
-    mc.cells.import_collection("project.cells.zip")
-    print(mc.query("Who founded the Green Belt Movement?", cells=[a.id]).text)
+    cell = mc.cells.create("project")
+    mc.cells.write(cell.id, "The Atlas runtime is written in Rust. Mira maintains it.")
+    update = mc.query(
+        "Mira now also maintains Orbit. Please acknowledge the update.",
+        cells=[cell.id],
+    )
+    assert update.update_committed
+    answer = mc.query("Who maintains Orbit?", cells=[cell.id], update=False)
+    print(answer.text, answer.finish_reason)
+    mc.cells.export(cell.id, "project.cell.zip")
 ```
 
-Keep the two storage directories separate. Imported Cells keep their IDs.
-Explicitly pass `cells=[]` for ordinary model inference. The frozen backbone is
-a base language model. Inspect generation text and scores for your workload.
-See [examples](../../apps/mom-native-cells/examples) for separate workflows.
+Pass cells="auto" or omit cells for ranked selection. Pass cells=[] for a
+backbone-only response. For later use, close the runtime and reopen the registry,
+or [import the exported Cell](cell-format.md) into another registry. See the
+[examples](../../examples) and [known limits](limitations.md).
