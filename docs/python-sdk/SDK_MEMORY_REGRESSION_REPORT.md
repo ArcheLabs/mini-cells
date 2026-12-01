@@ -1,6 +1,6 @@
 # SDK Memory Functional Regression — Gate B
 
-**Status: First T4 run blocked. Restore passed, Multi-Cell missed the historical thresholds, and Bridge was incomplete.**
+**Status: Gate B FAIL. Bridge and Restore passed. Multi-Cell missed the frozen historical thresholds.**
 
 The source data and expected outcomes are frozen in the baseline manifest.
 After Gate A passes, run the nine original Memory Bridge cases with original
@@ -85,3 +85,34 @@ immutable commit and SHA-256. A Bridge pass cannot erase the measured
 Multi-Cell failure.
 
 [Original Gate B artifacts](https://github.com/ArcheLabs/mini-cells/tree/900251c3824c7ed87a1012cfda5dee8bf8e476e6/artifacts/experiments/minicells-sdk-memory-regression-24430f560079)
+
+## Bridge retry and final Gate B decision
+
+The retry completed all nine original Bridge cases. No errors remained in the
+combined summary. All nine retry artifacts were verified against the published
+lengths and SHA-256 values. Restore and Multi-Cell outcomes were carried forward
+from the initial T4 run using the pinned evidence references.
+
+| Bridge path | Positive margins | Mean margin | Largest absolute change from history |
+| --- | ---: | ---: | ---: |
+| No memory | 2/9 | -0.3248 | 0.0069 |
+| Continuous cache | 9/9 | 3.3744 | 0.0123 |
+| Recurrent-only | 9/9 | 3.3366 | 0.0035 |
+| Full cache | 9/9 | 3.3744 | 0.0123 |
+
+The continuous and full-cache margins were identical in every case. With
+Bridge and Restore passed, the sole remaining Gate B failure is Multi-Cell
+non-regression. Gate C remains closed.
+
+Source review identified execution differences relevant to a paired follow-up.
+The historical Repair path uses Routed Relative Residual and a single encoded
+question-plus-answer-cue prefix. The current path uses Shared Read Output Norm
+with the public prompt encoding. Historical candidate scoring feeds the
+prefix and candidate prefix together. Current public scoring prefills the
+question and answer cue separately, then feeds candidate tokens individually.
+The measured result does not isolate the contribution of each difference.
+A focused follow-up can hold the Cells and token IDs fixed while comparing
+scorers, then hold the explicit Cell and candidates fixed while comparing the
+two input schedules for the Hugo case (historical margin +0.015625, current 0).
+
+[Bridge retry and combined decision](https://github.com/ArcheLabs/mini-cells/tree/00015d7fb2542732619e3d6ae725a1d911d4c8a5/artifacts/experiments/minicells-sdk-memory-regression-c4c9cc1354ec)
