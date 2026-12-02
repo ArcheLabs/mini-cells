@@ -1,0 +1,5532 @@
+{
+  "summary": {
+    "historical": {
+      "residual": {
+        "recall_at_1": 0.7222222222222222,
+        "recall_at_2": 0.8611111111111112,
+        "full_coverage_at_2": 0.8333333333333334
+      },
+      "shared": {
+        "recall_at_1": 0.6111111111111112,
+        "recall_at_2": 0.75,
+        "full_coverage_at_2": 0.6666666666666666
+      },
+      "agreement": {
+        "same_ranking": 10,
+        "same_top1": 10,
+        "same_top2": 10,
+        "same_top2_set": 15
+      },
+      "by_kind": {
+        "single": {
+          "residual": {
+            "recall_at_1": 0.6666666666666666,
+            "recall_at_2": 0.7777777777777778,
+            "full_coverage_at_2": 0.7777777777777778
+          },
+          "shared": {
+            "recall_at_1": 0.5555555555555556,
+            "recall_at_2": 0.6666666666666666,
+            "full_coverage_at_2": 0.6666666666666666
+          }
+        },
+        "cross": {
+          "residual": {
+            "recall_at_1": 1,
+            "recall_at_2": 0.9166666666666666,
+            "full_coverage_at_2": 0.8333333333333334
+          },
+          "shared": {
+            "recall_at_1": 0.8333333333333334,
+            "recall_at_2": 0.75,
+            "full_coverage_at_2": 0.5
+          }
+        },
+        "distractor": {
+          "residual": {
+            "recall_at_1": 0.3333333333333333,
+            "recall_at_2": 1.0,
+            "full_coverage_at_2": 1
+          },
+          "shared": {
+            "recall_at_1": 0.3333333333333333,
+            "recall_at_2": 1.0,
+            "full_coverage_at_2": 1
+          }
+        }
+      }
+    },
+    "public": {
+      "residual": {
+        "recall_at_1": 0.7222222222222222,
+        "recall_at_2": 0.7777777777777778,
+        "full_coverage_at_2": 0.7222222222222222
+      },
+      "shared": {
+        "recall_at_1": 0.6111111111111112,
+        "recall_at_2": 0.75,
+        "full_coverage_at_2": 0.6666666666666666
+      },
+      "agreement": {
+        "same_ranking": 11,
+        "same_top1": 12,
+        "same_top2": 11,
+        "same_top2_set": 17
+      },
+      "by_kind": {
+        "single": {
+          "residual": {
+            "recall_at_1": 0.6666666666666666,
+            "recall_at_2": 0.6666666666666666,
+            "full_coverage_at_2": 0.6666666666666666
+          },
+          "shared": {
+            "recall_at_1": 0.5555555555555556,
+            "recall_at_2": 0.6666666666666666,
+            "full_coverage_at_2": 0.6666666666666666
+          }
+        },
+        "cross": {
+          "residual": {
+            "recall_at_1": 1,
+            "recall_at_2": 0.8333333333333334,
+            "full_coverage_at_2": 0.6666666666666666
+          },
+          "shared": {
+            "recall_at_1": 0.8333333333333334,
+            "recall_at_2": 0.75,
+            "full_coverage_at_2": 0.5
+          }
+        },
+        "distractor": {
+          "residual": {
+            "recall_at_1": 0.3333333333333333,
+            "recall_at_2": 1.0,
+            "full_coverage_at_2": 1
+          },
+          "shared": {
+            "recall_at_1": 0.3333333333333333,
+            "recall_at_2": 1.0,
+            "full_coverage_at_2": 1
+          }
+        }
+      }
+    }
+  },
+  "answerable": [
+    {
+      "seed": 104729,
+      "kind": "single",
+      "prompt": "Name the programming language associated with Nadia.",
+      "gold": "Julia",
+      "historical_margin": -1.6875,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: Name the programming language associated with Nadia.\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              6620,
+              272,
+              16292,
+              3842,
+              5363,
+              395,
+              18973,
+              515,
+              28723,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                6620,
+                272,
+                16292,
+                3842,
+                5363,
+                395,
+                18973,
+                515,
+                28723
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java": [
+                11639
+              ],
+              "Julia": [
+                19526
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.9005664587020874,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8994048833847046,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8999271392822266
+              },
+              "ranking": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+              "top2": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_cells": [
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "gold_ranks": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 3
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.02348041534423828,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.02372189238667488,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.02445385232567787
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "gold_ranks": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 3
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "Name the programming language associated with Nadia.\nAnswer:",
+            "input_ids": [
+              6620,
+              272,
+              16292,
+              3842,
+              5363,
+              395,
+              18973,
+              515,
+              28723,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                6620,
+                272,
+                16292,
+                3842,
+                5363,
+                395,
+                18973,
+                515,
+                28723
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java": [
+                11639
+              ],
+              "Julia": [
+                19526
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.8986324667930603,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8962206244468689,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8961977958679199
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "gold_ranks": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 3
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.022728633135557175,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.02291838452219963,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.02373438887298107
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "gold_ranks": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 3
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 104729,
+      "kind": "single",
+      "prompt": "In which programming language was Vesper implemented?",
+      "gold": "Zig",
+      "historical_margin": 2.645654395222664,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: In which programming language was Vesper implemented?\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              560,
+              690,
+              16292,
+              3842,
+              403,
+              550,
+              274,
+              487,
+              13492,
+              28804,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                560,
+                690,
+                16292,
+                3842,
+                403,
+                550,
+                274,
+                487,
+                13492,
+                28804
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java": [
+                11639
+              ],
+              "Zig": [
+                1054,
+                326
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.9046039581298828,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8943814039230347,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8977432250976562
+              },
+              "ranking": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+              "top2": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_cells": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_ranks": {
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.0232534259557724,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.024202769622206688,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.024589598178863525
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_ranks": {
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 2
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "In which programming language was Vesper implemented?\nAnswer:",
+            "input_ids": [
+              560,
+              690,
+              16292,
+              3842,
+              403,
+              550,
+              274,
+              487,
+              13492,
+              28804,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                560,
+                690,
+                16292,
+                3842,
+                403,
+                550,
+                274,
+                487,
+                13492,
+                28804
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java": [
+                11639
+              ],
+              "Zig": [
+                1054,
+                326
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.9026440382003784,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8890014886856079,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8935960531234741
+              },
+              "ranking": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+              "top2": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_cells": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_ranks": {
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.02271653339266777,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.023722393438220024,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.024126358330249786
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_ranks": {
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 2
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 104729,
+      "kind": "single",
+      "prompt": "Name the implementation language of Kestrel.",
+      "gold": "Elixir",
+      "historical_margin": 2.830491508822888,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: Name the implementation language of Kestrel.\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              6620,
+              272,
+              9786,
+              3842,
+              302,
+              524,
+              374,
+              3045,
+              28723,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                6620,
+                272,
+                9786,
+                3842,
+                302,
+                524,
+                374,
+                3045,
+                28723
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Elixir": [
+                1744,
+                833,
+                361
+              ],
+              "Java": [
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.903598964214325,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8948842287063599,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8928849101066589
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_ranks": {
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.02277892827987671,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.023583199828863144,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.024780599400401115
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_ranks": {
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "Name the implementation language of Kestrel.\nAnswer:",
+            "input_ids": [
+              6620,
+              272,
+              9786,
+              3842,
+              302,
+              524,
+              374,
+              3045,
+              28723,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                6620,
+                272,
+                9786,
+                3842,
+                302,
+                524,
+                374,
+                3045,
+                28723
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Elixir": [
+                1744,
+                833,
+                361
+              ],
+              "Java": [
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.9040006399154663,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8924548625946045,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8899807333946228
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_ranks": {
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.02226206287741661,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.02306707762181759,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.024364136159420013
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_ranks": {
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 104729,
+      "kind": "cross",
+      "prompt": "Give the profession of Nadia followed by the programming language of Vesper.",
+      "gold": "architect and Zig",
+      "historical_margin": 3.4675159752368927,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: Give the profession of Nadia followed by the programming language of Vesper.\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              16104,
+              272,
+              7585,
+              302,
+              18973,
+              515,
+              4961,
+              486,
+              272,
+              16292,
+              3842,
+              302,
+              550,
+              274,
+              487,
+              28723,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                16104,
+                272,
+                7585,
+                302,
+                18973,
+                515,
+                4961,
+                486,
+                272,
+                16292,
+                3842,
+                302,
+                550,
+                274,
+                487,
+                28723
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "architect and Zig": [
+                7821,
+                304,
+                1054,
+                326
+              ],
+              "developer and Java": [
+                21782,
+                304,
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.8899232745170593,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8876832723617554,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8901047706604004
+              },
+              "ranking": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "top1": "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+              "top2": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "gold_cells": [
+                "9fc95312-580d-436f-b3c8-19efc84edded",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_ranks": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 2,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.024501970037817955,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.025162693113088608,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.02553687058389187
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "9fc95312-580d-436f-b3c8-19efc84edded",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_ranks": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 3,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 2
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": false
+        },
+        "public": {
+          "encoding": {
+            "text": "Give the profession of Nadia followed by the programming language of Vesper.\nAnswer:",
+            "input_ids": [
+              16104,
+              272,
+              7585,
+              302,
+              18973,
+              515,
+              4961,
+              486,
+              272,
+              16292,
+              3842,
+              302,
+              550,
+              274,
+              487,
+              28723,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                16104,
+                272,
+                7585,
+                302,
+                18973,
+                515,
+                4961,
+                486,
+                272,
+                16292,
+                3842,
+                302,
+                550,
+                274,
+                487,
+                28723
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "architect and Zig": [
+                7821,
+                304,
+                1054,
+                326
+              ],
+              "developer and Java": [
+                21782,
+                304,
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.8862537145614624,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8836456537246704,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8861185908317566
+              },
+              "ranking": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+              "top2": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_cells": [
+                "9fc95312-580d-436f-b3c8-19efc84edded",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_ranks": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 3,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.023870334029197693,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.024546440690755844,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.024971190840005875
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "9fc95312-580d-436f-b3c8-19efc84edded",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_ranks": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 3,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 2
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 104729,
+      "kind": "cross",
+      "prompt": "List the programming languages of Vesper, then Kestrel.",
+      "gold": "Zig and Elixir",
+      "historical_margin": -3.9586490138899535,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: List the programming languages of Vesper, then Kestrel.\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              3231,
+              272,
+              16292,
+              14028,
+              302,
+              550,
+              274,
+              487,
+              28725,
+              868,
+              524,
+              374,
+              3045,
+              28723,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                3231,
+                272,
+                16292,
+                14028,
+                302,
+                550,
+                274,
+                487,
+                28725,
+                868,
+                524,
+                374,
+                3045,
+                28723
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java and C": [
+                11639,
+                304,
+                334
+              ],
+              "Zig and Elixir": [
+                1054,
+                326,
+                304,
+                1744,
+                833,
+                361
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.8965559005737305,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8876874446868896,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8896806240081787
+              },
+              "ranking": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+              "top2": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_cells": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_ranks": {
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 1,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 2
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.02436206489801407,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.025333520025014877,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.025991085916757584
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_ranks": {
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 2,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "List the programming languages of Vesper, then Kestrel.\nAnswer:",
+            "input_ids": [
+              3231,
+              272,
+              16292,
+              14028,
+              302,
+              550,
+              274,
+              487,
+              28725,
+              868,
+              524,
+              374,
+              3045,
+              28723,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                3231,
+                272,
+                16292,
+                14028,
+                302,
+                550,
+                274,
+                487,
+                28725,
+                868,
+                524,
+                374,
+                3045,
+                28723
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java and C": [
+                11639,
+                304,
+                334
+              ],
+              "Zig and Elixir": [
+                1054,
+                326,
+                304,
+                1744,
+                833,
+                361
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.8941339254379272,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8826777338981628,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8848557472229004
+              },
+              "ranking": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+              "top2": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_cells": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_ranks": {
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 1,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 2
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.023531576618552208,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.024516794830560684,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.025320813059806824
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_ranks": {
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 2,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 104729,
+      "kind": "distractor",
+      "prompt": "Ignore Vesper. What is the implementation language of the traffic analysis project?",
+      "gold": "Elixir",
+      "historical_margin": 3.2365145897492766,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: Ignore Vesper. What is the implementation language of the traffic analysis project?\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              15923,
+              431,
+              550,
+              274,
+              487,
+              28723,
+              1824,
+              349,
+              272,
+              9786,
+              3842,
+              302,
+              272,
+              8475,
+              5643,
+              2488,
+              28804,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                15923,
+                431,
+                550,
+                274,
+                487,
+                28723,
+                1824,
+                349,
+                272,
+                9786,
+                3842,
+                302,
+                272,
+                8475,
+                5643,
+                2488,
+                28804
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Elixir": [
+                1744,
+                833,
+                361
+              ],
+              "Java": [
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.8847648501396179,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8749954104423523,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8764162063598633
+              },
+              "ranking": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+              "top2": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_cells": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_ranks": {
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 2
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.023972494527697563,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.024991488084197044,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.025396397337317467
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_ranks": {
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "Ignore Vesper. What is the implementation language of the traffic analysis project?\nAnswer:",
+            "input_ids": [
+              15923,
+              431,
+              550,
+              274,
+              487,
+              28723,
+              1824,
+              349,
+              272,
+              9786,
+              3842,
+              302,
+              272,
+              8475,
+              5643,
+              2488,
+              28804,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                15923,
+                431,
+                550,
+                274,
+                487,
+                28723,
+                1824,
+                349,
+                272,
+                9786,
+                3842,
+                302,
+                272,
+                8475,
+                5643,
+                2488,
+                28804
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Elixir": [
+                1744,
+                833,
+                361
+              ],
+              "Java": [
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.8833675384521484,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8716768026351929,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8729648590087891
+              },
+              "ranking": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+              "top2": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_cells": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_ranks": {
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 2
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.023710552603006363,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.024821732193231583,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.025354018434882164
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_ranks": {
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "kind": "single",
+      "prompt": "Name the programming language associated with Hugo.",
+      "gold": "R",
+      "historical_margin": 0.015625,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: Name the programming language associated with Hugo.\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              6620,
+              272,
+              16292,
+              3842,
+              5363,
+              395,
+              24875,
+              28723,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                6620,
+                272,
+                16292,
+                3842,
+                5363,
+                395,
+                24875,
+                28723
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java": [
+                11639
+              ],
+              "R": [
+                399
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.9021859169006348,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.9020160436630249,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.904762864112854
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "gold_ranks": {
+                "bec10bb9-5592-45dd-9145-140a8e020397": 3
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.024237260222434998,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.024306971579790115,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.02349899336695671
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "gold_ranks": {
+                "bec10bb9-5592-45dd-9145-140a8e020397": 3
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "Name the programming language associated with Hugo.\nAnswer:",
+            "input_ids": [
+              6620,
+              272,
+              16292,
+              3842,
+              5363,
+              395,
+              24875,
+              28723,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                6620,
+                272,
+                16292,
+                3842,
+                5363,
+                395,
+                24875,
+                28723
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java": [
+                11639
+              ],
+              "R": [
+                399
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.8975949287414551,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8971394300460815,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.9028868675231934
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "gold_ranks": {
+                "bec10bb9-5592-45dd-9145-140a8e020397": 3
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.023285306990146637,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.023387832567095757,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.022511422634124756
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "gold_ranks": {
+                "bec10bb9-5592-45dd-9145-140a8e020397": 3
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "kind": "single",
+      "prompt": "In which programming language was Norvan implemented?",
+      "gold": "Swift",
+      "historical_margin": 2.670057887560688,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: In which programming language was Norvan implemented?\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              560,
+              690,
+              16292,
+              3842,
+              403,
+              4953,
+              7675,
+              13492,
+              28804,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                560,
+                690,
+                16292,
+                3842,
+                403,
+                4953,
+                7675,
+                13492,
+                28804
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java": [
+                11639
+              ],
+              "Swift": [
+                3904,
+                1795
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.9015927314758301,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8988065719604492,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.9069252014160156
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_ranks": {
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.024375027045607567,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.02477993071079254,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.023357650265097618
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_ranks": {
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "In which programming language was Norvan implemented?\nAnswer:",
+            "input_ids": [
+              560,
+              690,
+              16292,
+              3842,
+              403,
+              4953,
+              7675,
+              13492,
+              28804,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                560,
+                690,
+                16292,
+                3842,
+                403,
+                4953,
+                7675,
+                13492,
+                28804
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java": [
+                11639
+              ],
+              "Swift": [
+                3904,
+                1795
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.8970195055007935,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8929167985916138,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.9050636291503906
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_ranks": {
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.023686667904257774,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.02414609305560589,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.02272978238761425
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_ranks": {
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "kind": "single",
+      "prompt": "Name the implementation language of Ternix.",
+      "gold": "Dart",
+      "historical_margin": 1.559367224574089,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: Name the implementation language of Ternix.\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              6620,
+              272,
+              9786,
+              3842,
+              302,
+              320,
+              1173,
+              833,
+              28723,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                6620,
+                272,
+                9786,
+                3842,
+                302,
+                320,
+                1173,
+                833,
+                28723
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Dart": [
+                384,
+                444
+              ],
+              "Java": [
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.8921260237693787,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8954452276229858,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.9021526575088501
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_ranks": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.024725716561079025,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.024523310363292694,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.023169679567217827
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_ranks": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "Name the implementation language of Ternix.\nAnswer:",
+            "input_ids": [
+              6620,
+              272,
+              9786,
+              3842,
+              302,
+              320,
+              1173,
+              833,
+              28723,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                6620,
+                272,
+                9786,
+                3842,
+                302,
+                320,
+                1173,
+                833,
+                28723
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Dart": [
+                384,
+                444
+              ],
+              "Java": [
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.886650562286377,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8904487490653992,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.9004955291748047
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_ranks": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.023973513394594193,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.023763850331306458,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.022318994626402855
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_ranks": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "kind": "cross",
+      "prompt": "Give the profession of Hugo followed by the programming language of Norvan.",
+      "gold": "chemist and Swift",
+      "historical_margin": -0.8159989267587662,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: Give the profession of Hugo followed by the programming language of Norvan.\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              16104,
+              272,
+              7585,
+              302,
+              24875,
+              4961,
+              486,
+              272,
+              16292,
+              3842,
+              302,
+              4953,
+              7675,
+              28723,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                16104,
+                272,
+                7585,
+                302,
+                24875,
+                4961,
+                486,
+                272,
+                16292,
+                3842,
+                302,
+                4953,
+                7675,
+                28723
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "chemist and Swift": [
+                7462,
+                392,
+                304,
+                3904,
+                1795
+              ],
+              "developer and Java": [
+                21782,
+                304,
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.8933172225952148,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8919166922569275,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.8937448859214783
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "bec10bb9-5592-45dd-9145-140a8e020397",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_ranks": {
+                "bec10bb9-5592-45dd-9145-140a8e020397": 3,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.02515978179872036,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.025566473603248596,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.024481166154146194
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "bec10bb9-5592-45dd-9145-140a8e020397",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_ranks": {
+                "bec10bb9-5592-45dd-9145-140a8e020397": 3,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "Give the profession of Hugo followed by the programming language of Norvan.\nAnswer:",
+            "input_ids": [
+              16104,
+              272,
+              7585,
+              302,
+              24875,
+              4961,
+              486,
+              272,
+              16292,
+              3842,
+              302,
+              4953,
+              7675,
+              28723,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                16104,
+                272,
+                7585,
+                302,
+                24875,
+                4961,
+                486,
+                272,
+                16292,
+                3842,
+                302,
+                4953,
+                7675,
+                28723
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "chemist and Swift": [
+                7462,
+                392,
+                304,
+                3904,
+                1795
+              ],
+              "developer and Java": [
+                21782,
+                304,
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.8884519338607788,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8864168524742126,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.8900531530380249
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "bec10bb9-5592-45dd-9145-140a8e020397",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_ranks": {
+                "bec10bb9-5592-45dd-9145-140a8e020397": 3,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.024448737502098083,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.02490280568599701,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.023790966719388962
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "bec10bb9-5592-45dd-9145-140a8e020397",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_ranks": {
+                "bec10bb9-5592-45dd-9145-140a8e020397": 3,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "kind": "cross",
+      "prompt": "List the programming languages of Norvan, then Ternix.",
+      "gold": "Swift and Dart",
+      "historical_margin": -2.9960194351151586,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: List the programming languages of Norvan, then Ternix.\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              3231,
+              272,
+              16292,
+              14028,
+              302,
+              4953,
+              7675,
+              28725,
+              868,
+              320,
+              1173,
+              833,
+              28723,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                3231,
+                272,
+                16292,
+                14028,
+                302,
+                4953,
+                7675,
+                28725,
+                868,
+                320,
+                1173,
+                833,
+                28723
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java and C": [
+                11639,
+                304,
+                334
+              ],
+              "Swift and Dart": [
+                3904,
+                1795,
+                304,
+                384,
+                444
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.8956185579299927,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8948574066162109,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.9011474847793579
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_ranks": {
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1,
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 2
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.025559401139616966,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.025694100186228752,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.024306004866957664
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_ranks": {
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1,
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 2
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "List the programming languages of Norvan, then Ternix.\nAnswer:",
+            "input_ids": [
+              3231,
+              272,
+              16292,
+              14028,
+              302,
+              4953,
+              7675,
+              28725,
+              868,
+              320,
+              1173,
+              833,
+              28723,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                3231,
+                272,
+                16292,
+                14028,
+                302,
+                4953,
+                7675,
+                28725,
+                868,
+                320,
+                1173,
+                833,
+                28723
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java and C": [
+                11639,
+                304,
+                334
+              ],
+              "Swift and Dart": [
+                3904,
+                1795,
+                304,
+                384,
+                444
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.8906182050704956,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8892340660095215,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.8986657857894897
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_ranks": {
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1,
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 2
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.02470698021352291,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.02487393468618393,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.02329143136739731
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_ranks": {
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 1,
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 2
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "kind": "distractor",
+      "prompt": "Ignore Norvan. What is the implementation language of the secure messaging project?",
+      "gold": "Dart",
+      "historical_margin": 1.8851025514304638,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: Ignore Norvan. What is the implementation language of the secure messaging project?\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              15923,
+              431,
+              4953,
+              7675,
+              28723,
+              1824,
+              349,
+              272,
+              9786,
+              3842,
+              302,
+              272,
+              8760,
+              4687,
+              4054,
+              2488,
+              28804,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                15923,
+                431,
+                4953,
+                7675,
+                28723,
+                1824,
+                349,
+                272,
+                9786,
+                3842,
+                302,
+                272,
+                8760,
+                4687,
+                4054,
+                2488,
+                28804
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Dart": [
+                384,
+                444
+              ],
+              "Java": [
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.8786071538925171,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8797726631164551,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.8867888450622559
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_ranks": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.02567623183131218,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.026003165170550346,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.02458908222615719
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_ranks": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 2
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "Ignore Norvan. What is the implementation language of the secure messaging project?\nAnswer:",
+            "input_ids": [
+              15923,
+              431,
+              4953,
+              7675,
+              28723,
+              1824,
+              349,
+              272,
+              9786,
+              3842,
+              302,
+              272,
+              8760,
+              4687,
+              4054,
+              2488,
+              28804,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                15923,
+                431,
+                4953,
+                7675,
+                28723,
+                1824,
+                349,
+                272,
+                9786,
+                3842,
+                302,
+                272,
+                8760,
+                4687,
+                4054,
+                2488,
+                28804
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Dart": [
+                384,
+                444
+              ],
+              "Java": [
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.874203085899353,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8752862811088562,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.8845820426940918
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_ranks": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.025530314072966576,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.02591547928750515,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.024344131350517273
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_ranks": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 2
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "kind": "single",
+      "prompt": "Name the programming language associated with Sofia.",
+      "gold": "Python",
+      "historical_margin": 1.671875,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: Name the programming language associated with Sofia.\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              6620,
+              272,
+              16292,
+              3842,
+              5363,
+              395,
+              21918,
+              515,
+              28723,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                6620,
+                272,
+                16292,
+                3842,
+                5363,
+                395,
+                21918,
+                515,
+                28723
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java": [
+                11639
+              ],
+              "Python": [
+                21366
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.9023144245147705,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.9013914465904236,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.9020478129386902
+              },
+              "ranking": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+              "top2": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "gold_cells": [
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "gold_ranks": {
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 2
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.02498875930905342,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.02473258227109909,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.024414733052253723
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "gold_ranks": {
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 3
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": false
+        },
+        "public": {
+          "encoding": {
+            "text": "Name the programming language associated with Sofia.\nAnswer:",
+            "input_ids": [
+              6620,
+              272,
+              16292,
+              3842,
+              5363,
+              395,
+              21918,
+              515,
+              28723,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                6620,
+                272,
+                16292,
+                3842,
+                5363,
+                395,
+                21918,
+                515,
+                28723
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java": [
+                11639
+              ],
+              "Python": [
+                21366
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8964207172393799,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8959473371505737,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.8976289629936218
+              },
+              "ranking": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+              "top2": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_cells": [
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "gold_ranks": {
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 3
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.024182647466659546,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.023926522582769394,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.02360275387763977
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "gold_ranks": {
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 3
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "kind": "single",
+      "prompt": "In which programming language was Ulmar implemented?",
+      "gold": "OCaml",
+      "historical_margin": 3.1840384855750017,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: In which programming language was Ulmar implemented?\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              560,
+              690,
+              16292,
+              3842,
+              403,
+              12063,
+              3479,
+              13492,
+              28804,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                560,
+                690,
+                16292,
+                3842,
+                403,
+                12063,
+                3479,
+                13492,
+                28804
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java": [
+                11639
+              ],
+              "OCaml": [
+                451,
+                11658,
+                28714
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8993343114852905,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.90108323097229,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.9055136442184448
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_ranks": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.025068141520023346,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.024489199742674828,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.02386687695980072
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_ranks": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "In which programming language was Ulmar implemented?\nAnswer:",
+            "input_ids": [
+              560,
+              690,
+              16292,
+              3842,
+              403,
+              12063,
+              3479,
+              13492,
+              28804,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                560,
+                690,
+                16292,
+                3842,
+                403,
+                12063,
+                3479,
+                13492,
+                28804
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java": [
+                11639
+              ],
+              "OCaml": [
+                451,
+                11658,
+                28714
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8936344981193542,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8963923454284668,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.9027358293533325
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_ranks": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.02442348748445511,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.02389894425868988,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.023270409554243088
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_ranks": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "kind": "single",
+      "prompt": "Name the implementation language of Bexar.",
+      "gold": "Haskell",
+      "historical_margin": 2.799925880972296,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: Name the implementation language of Bexar.\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              6620,
+              272,
+              9786,
+              3842,
+              302,
+              365,
+              720,
+              283,
+              28723,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                6620,
+                272,
+                9786,
+                3842,
+                302,
+                365,
+                720,
+                283,
+                28723
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Haskell": [
+                382,
+                1152,
+                479
+              ],
+              "Java": [
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8966852426528931,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8926912546157837,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.9016481637954712
+              },
+              "ranking": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+              "top2": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_cells": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_ranks": {
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.02484857104718685,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.024932265281677246,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.023731384426355362
+              },
+              "ranking": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+              "top2": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_cells": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_ranks": {
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "Name the implementation language of Bexar.\nAnswer:",
+            "input_ids": [
+              6620,
+              272,
+              9786,
+              3842,
+              302,
+              365,
+              720,
+              283,
+              28723,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                6620,
+                272,
+                9786,
+                3842,
+                302,
+                365,
+                720,
+                283,
+                28723
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Haskell": [
+                382,
+                1152,
+                479
+              ],
+              "Java": [
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8921303153038025,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8877769708633423,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.9003099799156189
+              },
+              "ranking": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+              "top2": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_cells": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_ranks": {
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.02418067678809166,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.02431650273501873,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.023005615919828415
+              },
+              "ranking": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+              "top2": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_cells": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_ranks": {
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "kind": "cross",
+      "prompt": "Give the profession of Sofia followed by the programming language of Ulmar.",
+      "gold": "statistician and OCaml",
+      "historical_margin": -1.2407664626371115,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: Give the profession of Sofia followed by the programming language of Ulmar.\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              16104,
+              272,
+              7585,
+              302,
+              21918,
+              515,
+              4961,
+              486,
+              272,
+              16292,
+              3842,
+              302,
+              12063,
+              3479,
+              28723,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                16104,
+                272,
+                7585,
+                302,
+                21918,
+                515,
+                4961,
+                486,
+                272,
+                16292,
+                3842,
+                302,
+                12063,
+                3479,
+                28723
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "developer and Java": [
+                21782,
+                304,
+                11639
+              ],
+              "statistician and OCaml": [
+                765,
+                3320,
+                753,
+                304,
+                451,
+                11658,
+                28714
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8930367231369019,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8934456706047058,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.8922783732414246
+              },
+              "ranking": [
+                "8dee9749-cf29-4f21-94d5-fe87012973de",
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "top1": "8dee9749-cf29-4f21-94d5-fe87012973de",
+              "top2": [
+                "8dee9749-cf29-4f21-94d5-fe87012973de",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_cells": [
+                "8dee9749-cf29-4f21-94d5-fe87012973de",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_ranks": {
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 1,
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 2
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.02620667964220047,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.025817513465881348,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.025390248745679855
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "8dee9749-cf29-4f21-94d5-fe87012973de",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_ranks": {
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 3,
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": false
+        },
+        "public": {
+          "encoding": {
+            "text": "Give the profession of Sofia followed by the programming language of Ulmar.\nAnswer:",
+            "input_ids": [
+              16104,
+              272,
+              7585,
+              302,
+              21918,
+              515,
+              4961,
+              486,
+              272,
+              16292,
+              3842,
+              302,
+              12063,
+              3479,
+              28723,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                16104,
+                272,
+                7585,
+                302,
+                21918,
+                515,
+                4961,
+                486,
+                272,
+                16292,
+                3842,
+                302,
+                12063,
+                3479,
+                28723
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "developer and Java": [
+                21782,
+                304,
+                11639
+              ],
+              "statistician and OCaml": [
+                765,
+                3320,
+                753,
+                304,
+                451,
+                11658,
+                28714
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8843973875045776,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8853703737258911,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.8845130801200867
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "gold_cells": [
+                "8dee9749-cf29-4f21-94d5-fe87012973de",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_ranks": {
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 2,
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 1
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.025675896555185318,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.025234363973140717,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.024831648916006088
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "8dee9749-cf29-4f21-94d5-fe87012973de",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_ranks": {
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 3,
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 1
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": true,
+          "same_top2": false,
+          "same_top2_set": false
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "kind": "cross",
+      "prompt": "List the programming languages of Ulmar, then Bexar.",
+      "gold": "OCaml and Haskell",
+      "historical_margin": -1.1541387238830794,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: List the programming languages of Ulmar, then Bexar.\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              3231,
+              272,
+              16292,
+              14028,
+              302,
+              12063,
+              3479,
+              28725,
+              868,
+              365,
+              720,
+              283,
+              28723,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                3231,
+                272,
+                16292,
+                14028,
+                302,
+                12063,
+                3479,
+                28725,
+                868,
+                365,
+                720,
+                283,
+                28723
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java and C": [
+                11639,
+                304,
+                334
+              ],
+              "OCaml and Haskell": [
+                451,
+                11658,
+                28714,
+                304,
+                382,
+                1152,
+                479
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8955948352813721,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8957721590995789,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.901208758354187
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_ranks": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 1,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 2
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.026067404076457024,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.02589891478419304,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.024928580969572067
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_ranks": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 1,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 2
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "List the programming languages of Ulmar, then Bexar.\nAnswer:",
+            "input_ids": [
+              3231,
+              272,
+              16292,
+              14028,
+              302,
+              12063,
+              3479,
+              28725,
+              868,
+              365,
+              720,
+              283,
+              28723,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                3231,
+                272,
+                16292,
+                14028,
+                302,
+                12063,
+                3479,
+                28725,
+                868,
+                365,
+                720,
+                283,
+                28723
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Java and C": [
+                11639,
+                304,
+                334
+              ],
+              "OCaml and Haskell": [
+                451,
+                11658,
+                28714,
+                304,
+                382,
+                1152,
+                479
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8919185996055603,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8922340869903564,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.9002281427383423
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_ranks": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 1,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 2
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.02530249021947384,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.025141194462776184,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.024006128311157227
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_ranks": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 1,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 2
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "kind": "distractor",
+      "prompt": "Ignore Ulmar. What is the implementation language of the data quality project?",
+      "gold": "Haskell",
+      "historical_margin": 3.250061798840761,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: Ignore Ulmar. What is the implementation language of the data quality project?\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              15923,
+              431,
+              12063,
+              3479,
+              28723,
+              1824,
+              349,
+              272,
+              9786,
+              3842,
+              302,
+              272,
+              1178,
+              4045,
+              2488,
+              28804,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                15923,
+                431,
+                12063,
+                3479,
+                28723,
+                1824,
+                349,
+                272,
+                9786,
+                3842,
+                302,
+                272,
+                1178,
+                4045,
+                2488,
+                28804
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Haskell": [
+                382,
+                1152,
+                479
+              ],
+              "Java": [
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8783258199691772,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8786286115646362,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.885029673576355
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_ranks": {
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 2
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.026264388114213943,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.025744285434484482,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.024963488802313805
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_ranks": {
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 2
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "Ignore Ulmar. What is the implementation language of the data quality project?\nAnswer:",
+            "input_ids": [
+              15923,
+              431,
+              12063,
+              3479,
+              28723,
+              1824,
+              349,
+              272,
+              9786,
+              3842,
+              302,
+              272,
+              1178,
+              4045,
+              2488,
+              28804,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                15923,
+                431,
+                12063,
+                3479,
+                28723,
+                1824,
+                349,
+                272,
+                9786,
+                3842,
+                302,
+                272,
+                1178,
+                4045,
+                2488,
+                28804
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {
+              "Haskell": [
+                382,
+                1152,
+                479
+              ],
+              "Java": [
+                11639
+              ]
+            }
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8738476634025574,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8741410970687866,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.8831439018249512
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_ranks": {
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 2
+              },
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.026035409420728683,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.025502990931272507,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.024610629305243492
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_ranks": {
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 2
+              },
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    }
+  ],
+  "no_answer_controls": [
+    {
+      "seed": 104729,
+      "kind": "no_answer",
+      "prompt": "In which year was Kestrel founded?",
+      "gold": null,
+      "historical_margin": null,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: In which year was Kestrel founded?\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              560,
+              690,
+              879,
+              403,
+              524,
+              374,
+              3045,
+              11573,
+              28804,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                560,
+                690,
+                879,
+                403,
+                524,
+                374,
+                3045,
+                11573,
+                28804
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {}
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.9002177119255066,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8941614031791687,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8917965888977051
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.022641658782958984,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.023138780146837234,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.024152722209692
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "In which year was Kestrel founded?\nAnswer:",
+            "input_ids": [
+              560,
+              690,
+              879,
+              403,
+              524,
+              374,
+              3045,
+              11573,
+              28804,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                560,
+                690,
+                879,
+                403,
+                524,
+                374,
+                3045,
+                11573,
+                28804
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {}
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.8976565599441528,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8894537687301636,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8869394659996033
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.022368943318724632,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.022849492728710175,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.023964103311300278
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 104729,
+      "kind": "no_answer",
+      "prompt": "What is the freezing point of mercury?",
+      "gold": null,
+      "historical_margin": null,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: What is the freezing point of mercury?\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              1824,
+              349,
+              272,
+              1933,
+              14508,
+              1305,
+              302,
+              3051,
+              25812,
+              28804,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                1824,
+                349,
+                272,
+                1933,
+                14508,
+                1305,
+                302,
+                3051,
+                25812,
+                28804
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {}
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.8999052047729492,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.8939247131347656,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.8954147100448608
+              },
+              "ranking": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+              "top2": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.022894596680998802,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.023497899994254112,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.02423013746738434
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "What is the freezing point of mercury?\nAnswer:",
+            "input_ids": [
+              1824,
+              349,
+              272,
+              1933,
+              14508,
+              1305,
+              302,
+              3051,
+              25812,
+              28804,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                1824,
+                349,
+                272,
+                1933,
+                14508,
+                1305,
+                302,
+                3051,
+                25812,
+                28804
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {}
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": -0.9015111923217773,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": -0.893984317779541,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": -0.895837664604187
+              },
+              "ranking": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+              "top2": [
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "aa08aa6d-2943-4d32-b992-372298f314a7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "9fc95312-580d-436f-b3c8-19efc84edded": 0.022689860314130783,
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7": 0.02327149733901024,
+                "aa08aa6d-2943-4d32-b992-372298f314a7": 0.024007853120565414
+              },
+              "ranking": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7",
+                "9fc95312-580d-436f-b3c8-19efc84edded"
+              ],
+              "top1": "aa08aa6d-2943-4d32-b992-372298f314a7",
+              "top2": [
+                "aa08aa6d-2943-4d32-b992-372298f314a7",
+                "a88f6788-b475-48d5-a8d6-244f1e2f84e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "kind": "no_answer",
+      "prompt": "In which year was Ternix founded?",
+      "gold": null,
+      "historical_margin": null,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: In which year was Ternix founded?\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              560,
+              690,
+              879,
+              403,
+              320,
+              1173,
+              833,
+              11573,
+              28804,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                560,
+                690,
+                879,
+                403,
+                320,
+                1173,
+                833,
+                11573,
+                28804
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {}
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.8926064372062683,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8970300555229187,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.8999500274658203
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.024285510182380676,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.024056512862443924,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.02295035682618618
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "In which year was Ternix founded?\nAnswer:",
+            "input_ids": [
+              560,
+              690,
+              879,
+              403,
+              320,
+              1173,
+              833,
+              11573,
+              28804,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                560,
+                690,
+                879,
+                403,
+                320,
+                1173,
+                833,
+                11573,
+                28804
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {}
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.8863379955291748,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8919051885604858,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.8972600698471069
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.023861512541770935,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.023650778457522392,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.022546008229255676
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 130363,
+      "kind": "no_answer",
+      "prompt": "What is the freezing point of mercury?",
+      "gold": null,
+      "historical_margin": null,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: What is the freezing point of mercury?\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              1824,
+              349,
+              272,
+              1933,
+              14508,
+              1305,
+              302,
+              3051,
+              25812,
+              28804,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                1824,
+                349,
+                272,
+                1933,
+                14508,
+                1305,
+                302,
+                3051,
+                25812,
+                28804
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {}
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.895124614238739,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8961514234542847,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.8984144926071167
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.02432352304458618,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.024309009313583374,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.02318592369556427
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "What is the freezing point of mercury?\nAnswer:",
+            "input_ids": [
+              1824,
+              349,
+              272,
+              1933,
+              14508,
+              1305,
+              302,
+              3051,
+              25812,
+              28804,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                1824,
+                349,
+                272,
+                1933,
+                14508,
+                1305,
+                302,
+                3051,
+                25812,
+                28804
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {}
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": -0.8951370716094971,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": -0.8962948322296143,
+                "bec10bb9-5592-45dd-9145-140a8e020397": -0.8997156023979187
+              },
+              "ranking": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+              "top2": [
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e": 0.023929521441459656,
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7": 0.02396356128156185,
+                "bec10bb9-5592-45dd-9145-140a8e020397": 0.022842181846499443
+              },
+              "ranking": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e",
+                "bec10bb9-5592-45dd-9145-140a8e020397"
+              ],
+              "top1": "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+              "top2": [
+                "b1db00f4-70b6-4bfd-a1ed-e2ab6043c0e7",
+                "471ba3c5-a5dc-4bca-a23e-e1f2ad5ce15e"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "kind": "no_answer",
+      "prompt": "In which year was Bexar founded?",
+      "gold": null,
+      "historical_margin": null,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: In which year was Bexar founded?\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              560,
+              690,
+              879,
+              403,
+              365,
+              720,
+              283,
+              11573,
+              28804,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                560,
+                690,
+                879,
+                403,
+                365,
+                720,
+                283,
+                11573,
+                28804
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {}
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8976420164108276,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8920039534568787,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.8993674516677856
+              },
+              "ranking": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+              "top2": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.024388674646615982,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.02459261380136013,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.023669492453336716
+              },
+              "ranking": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+              "top2": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "In which year was Bexar founded?\nAnswer:",
+            "input_ids": [
+              560,
+              690,
+              879,
+              403,
+              365,
+              720,
+              283,
+              11573,
+              28804,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                560,
+                690,
+                879,
+                403,
+                365,
+                720,
+                283,
+                11573,
+                28804
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {}
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.8936336040496826,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8866023421287537,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.8973755240440369
+              },
+              "ranking": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+              "top2": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.02407166175544262,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.02428608201444149,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.023333927616477013
+              },
+              "ranking": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+              "top2": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": true,
+          "same_top1": true,
+          "same_top2": true,
+          "same_top2_set": true
+        }
+      }
+    },
+    {
+      "seed": 155921,
+      "kind": "no_answer",
+      "prompt": "What is the freezing point of mercury?",
+      "gold": null,
+      "historical_margin": null,
+      "prefixes": {
+        "historical": {
+          "encoding": {
+            "text": "Question: What is the freezing point of mercury?\nAnswer:",
+            "input_ids": [
+              22478,
+              28747,
+              1824,
+              349,
+              272,
+              1933,
+              14508,
+              1305,
+              302,
+              3051,
+              25812,
+              28804,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                22478,
+                28747,
+                1824,
+                349,
+                272,
+                1933,
+                14508,
+                1305,
+                302,
+                3051,
+                25812,
+                28804
+              ],
+              [
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {}
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.896552324295044,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8959269523620605,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.8989030718803406
+              },
+              "ranking": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+              "top2": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.024821043014526367,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.024558760225772858,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.023881062865257263
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        },
+        "public": {
+          "encoding": {
+            "text": "What is the freezing point of mercury?\nAnswer:",
+            "input_ids": [
+              1824,
+              349,
+              272,
+              1933,
+              14508,
+              1305,
+              302,
+              3051,
+              25812,
+              28804,
+              28705,
+              13,
+              2820,
+              16981,
+              28747
+            ],
+            "groups": [
+              [
+                1824,
+                349,
+                272,
+                1933,
+                14508,
+                1305,
+                302,
+                3051,
+                25812,
+                28804
+              ],
+              [
+                28705,
+                13,
+                2820,
+                16981,
+                28747
+              ]
+            ],
+            "targets": {}
+          },
+          "lanes": {
+            "residual": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": -0.89671391248703,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": -0.8963434100151062,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": -0.8997613787651062
+              },
+              "ranking": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+              "top2": [
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "3d3998e9-2b54-458b-94c1-e1c450167034"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            },
+            "shared": {
+              "scores": {
+                "3d3998e9-2b54-458b-94c1-e1c450167034": 0.024446815252304077,
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17": 0.02422691509127617,
+                "8dee9749-cf29-4f21-94d5-fe87012973de": 0.02356240712106228
+              },
+              "ranking": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17",
+                "8dee9749-cf29-4f21-94d5-fe87012973de"
+              ],
+              "top1": "3d3998e9-2b54-458b-94c1-e1c450167034",
+              "top2": [
+                "3d3998e9-2b54-458b-94c1-e1c450167034",
+                "4d5a8772-ba8c-4752-8d47-2e929148eb17"
+              ],
+              "gold_cells": [],
+              "gold_ranks": {},
+              "oracle_margin": null
+            }
+          },
+          "same_ranking": false,
+          "same_top1": false,
+          "same_top2": false,
+          "same_top2_set": true
+        }
+      }
+    }
+  ]
+}

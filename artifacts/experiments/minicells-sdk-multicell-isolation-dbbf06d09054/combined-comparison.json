@@ -1,0 +1,152 @@
+{
+  "variants": {
+    "residual-historical-historical": {
+      "recall_at_1": 0.7222222222222222,
+      "recall_at_2": 0.8611111111111112,
+      "full_coverage_at_2": 0.8333333333333334,
+      "positive": {
+        "single": 8,
+        "cross": 1,
+        "distractor": 3
+      },
+      "auto_positive": 11
+    },
+    "residual-historical-public": {
+      "recall_at_1": 0.7222222222222222,
+      "recall_at_2": 0.8611111111111112,
+      "full_coverage_at_2": 0.8333333333333334,
+      "positive": {
+        "single": 8,
+        "cross": 1,
+        "distractor": 3
+      },
+      "auto_positive": 11
+    },
+    "residual-public-historical": {
+      "recall_at_1": 0.7222222222222222,
+      "recall_at_2": 0.7777777777777778,
+      "full_coverage_at_2": 0.7222222222222222,
+      "positive": {
+        "single": 7,
+        "cross": 1,
+        "distractor": 3
+      },
+      "auto_positive": 9
+    },
+    "residual-public-public": {
+      "recall_at_1": 0.7222222222222222,
+      "recall_at_2": 0.7777777777777778,
+      "full_coverage_at_2": 0.7222222222222222,
+      "positive": {
+        "single": 7,
+        "cross": 1,
+        "distractor": 3
+      },
+      "auto_positive": 9
+    },
+    "shared-historical-historical": {
+      "recall_at_1": 0.6111111111111112,
+      "recall_at_2": 0.75,
+      "full_coverage_at_2": 0.6666666666666666,
+      "positive": {
+        "single": 8,
+        "cross": 1,
+        "distractor": 3
+      },
+      "auto_positive": 11
+    },
+    "shared-historical-public": {
+      "recall_at_1": 0.6111111111111112,
+      "recall_at_2": 0.75,
+      "full_coverage_at_2": 0.6666666666666666,
+      "positive": {
+        "single": 8,
+        "cross": 1,
+        "distractor": 3
+      },
+      "auto_positive": 11
+    },
+    "shared-public-historical": {
+      "recall_at_1": 0.6111111111111112,
+      "recall_at_2": 0.75,
+      "full_coverage_at_2": 0.6666666666666666,
+      "positive": {
+        "single": 7,
+        "cross": 1,
+        "distractor": 3
+      },
+      "auto_positive": 9
+    },
+    "shared-public-public": {
+      "recall_at_1": 0.6111111111111112,
+      "recall_at_2": 0.75,
+      "full_coverage_at_2": 0.6666666666666666,
+      "positive": {
+        "single": 7,
+        "cross": 1,
+        "distractor": 3
+      },
+      "auto_positive": 9
+    }
+  },
+  "meets_frozen_floors": {
+    "residual-historical-historical": true,
+    "residual-historical-public": true,
+    "residual-public-historical": false,
+    "residual-public-public": false,
+    "shared-historical-historical": false,
+    "shared-historical-public": false,
+    "shared-public-historical": false,
+    "shared-public-public": false
+  },
+  "current_on_frozen_cells_matches_prior_counts": true,
+  "factorial_contrasts": {
+    "recall_at_1": {
+      "schedule": 0.0,
+      "prompt": 0.0,
+      "prompt*schedule": 0.0,
+      "scorer": -0.055555555555555525,
+      "scorer*schedule": 0.0,
+      "scorer*prompt": 0.0,
+      "scorer*prompt*schedule": 0.0
+    },
+    "recall_at_2": {
+      "schedule": 0.0,
+      "prompt": -0.020833333333333343,
+      "prompt*schedule": 0.0,
+      "scorer": -0.03472222222222221,
+      "scorer*schedule": 0.0,
+      "scorer*prompt": 0.020833333333333343,
+      "scorer*prompt*schedule": 0.0
+    },
+    "full_coverage_at_2": {
+      "schedule": 0.0,
+      "prompt": -0.02777777777777779,
+      "prompt*schedule": 0.0,
+      "scorer": -0.05555555555555562,
+      "scorer*schedule": 0.0,
+      "scorer*prompt": 0.02777777777777779,
+      "scorer*prompt*schedule": 0.0
+    },
+    "auto_positive": {
+      "schedule": 0.0,
+      "prompt": -1.0,
+      "prompt*schedule": 0.0,
+      "scorer": 0.0,
+      "scorer*schedule": 0.0,
+      "scorer*prompt": 0.0,
+      "scorer*prompt*schedule": 0.0
+    }
+  },
+  "hugo_explicit_margins": {
+    "residual-historical-historical": 0.015625,
+    "residual-historical-public": 0.015625,
+    "residual-public-historical": 0.0,
+    "residual-public-public": 0.0,
+    "shared-historical-historical": 0.015625,
+    "shared-historical-public": 0.015625,
+    "shared-public-historical": 0.0,
+    "shared-public-public": 0.0
+  },
+  "diagnosis": "CONTROLLED_EFFECTS_AVAILABLE_FOR_REVIEW"
+}
