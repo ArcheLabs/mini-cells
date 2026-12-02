@@ -47,8 +47,8 @@ def new_query_cache(runtime, reader, cell):
 
 
 @torch.inference_mode()
-def score_cells(runtime, reader, tokens, candidates, probe=None, *, shared_scores=None, audit=None):
-    if runtime._mvp:
+def score_cells(runtime, reader, tokens, candidates, probe=None, *, shared_scores=None, audit=None, joint_residual=False):
+    if runtime._mvp or joint_residual:
         if not candidates:
             return {}
         order = sorted(candidates)
@@ -132,13 +132,19 @@ def select_cells(runtime, scores):
 
 
 def resolve_selection(runtime, reader, tokens, mode, candidates, weights=None, probe=None, *,
-                      shared_scores=None):
+                      shared_scores=None, repair_tokens=None):
     phase = probe.phase if probe else lambda *_: nullcontext()
     scores, fallback, ranking = {}, None, []
+    shared_eligibility = {}
     scoring_started = time.perf_counter()
     if mode == "auto":
         with phase("scoring"):
-            if runtime._public_sdk:
+            if repair_tokens is not None:
+                eligible = [cell for cell in candidates if runtime.cells._get(cell)["tokens_written"]]
+                scores = score_cells(runtime, reader, repair_tokens, eligible, probe, joint_residual=True)
+                if runtime._selector_calibration is not None or runtime._threshold is not None:
+                    shared_eligibility = score_joint_shared(runtime, reader, tokens, eligible)
+            elif runtime._public_sdk:
                 scores = score_joint_shared(runtime, reader, tokens, candidates)
             elif shared_scores is None:
                 scores = score_cells(runtime, reader, tokens, candidates, probe)
@@ -156,10 +162,12 @@ def resolve_selection(runtime, reader, tokens, mode, candidates, weights=None, p
                     fallback = "no_written_cells"
                 elif scores:
                     threshold = runtime._selector_calibration
-                    if threshold is not None and scores[ranking[0]] < threshold:
+                    eligibility = shared_eligibility if repair_tokens is not None else scores
+                    if threshold is not None and max(eligibility.values()) < threshold:
                         selected = []
                     elif threshold is None and runtime._threshold is not None:
-                        selected = [cell for cell in selected if scores[cell] >= runtime._threshold]
+                        selected = [cell for cell in ranking
+                                    if eligibility[cell] >= runtime._threshold][:runtime._top_k]
                     if not selected:
                         fallback = "selector_rejected"
             elif runtime._mvp:
@@ -286,10 +294,47 @@ def candidate_scores(backbone, tokens, candidates, make_step):
     return token_logp
 
 
+
+def public_candidate_scores(backbone, user_tokens, cue_tokens, candidates, make_step, chunk):
+    token_logp = {}
+    for label, ids in candidates.items():
+        step, _ = make_step()
+        for group in (user_tokens, cue_tokens):
+            for start in range(0, len(group), chunk):
+                hidden = step(group[start:start + chunk])
+        pieces = []
+        for index, target in enumerate(ids):
+            if index:
+                hidden = step([ids[index - 1]])
+            logits = backbone.model.lm_head(hidden[:, -1]).float()
+            if not bool(torch.isfinite(logits).all()):
+                raise FloatingPointError("Nonfinite candidate logits")
+            pieces.append(float(logits.log_softmax(-1)[0, target]))
+        token_logp[label] = pieces
+    return token_logp
+
+
 def prompt_tokens(backbone, prompt):
     if not isinstance(prompt, str) or not prompt.strip():
         raise ValueError("Query prompt must be nonempty text")
     return backbone.tokenizer.encode(f"Question: {prompt}\nAnswer:", add_special_tokens=False)
+
+
+
+def repair_profile(runtime):
+    return runtime._public_sdk and runtime._preview
+
+
+def candidate_prefill(backbone, prompt, user_tokens, cue_tokens, *, repair):
+    if not repair:
+        return user_tokens, cue_tokens, "\nAnswer:", cue_tokens
+    text = f"Question: {prompt}\nAnswer:"
+    prefix = prompt_tokens(backbone, prompt)
+    cut = (len(prefix) - len(cue_tokens) if prefix[-len(cue_tokens):] == cue_tokens
+           else len(backbone.tokenizer.encode(f"Question: {prompt}", add_special_tokens=False)))
+    if not 0 < cut < len(prefix):
+        raise ValueError("Candidate scoring requires a valid historical prompt boundary")
+    return prefix[:cut], prefix[cut:], text, prefix
 
 
 def generate_public(runtime, reader, selected, weights, user_tokens, tail_tokens, budget, temperature, update):
@@ -332,7 +377,8 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
     mode, candidates = runtime._candidate_ids(cells)
     backbone = runtime._backbone
     public = runtime._public_sdk
-    if public and token_ids is None and candidate_answers is None:
+    repair = repair_profile(runtime)
+    if public and token_ids is None:
         user_tokens = backbone.tokenizer.encode(prompt, add_special_tokens=False)
         tail_tokens = backbone.tokenizer.encode("\nAnswer:", add_special_tokens=False)
         if not user_tokens or not tail_tokens:
@@ -346,17 +392,27 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
         raise ValueError("Query and generation must fit within 2048 tokens")
     encoded = None
     if candidate_answers is not None:
-        if (not runtime._mvp or not isinstance(candidate_answers, (list, tuple))
+        if public and token_ids is not None:
+            raise ValueError("Public candidate scoring requires the natural-language input")
+        if (not (runtime._mvp or public) or not isinstance(candidate_answers, (list, tuple))
                 or not candidate_answers or any(not isinstance(a, str) or not a.strip() for a in candidate_answers)
                 or len(set(candidate_answers)) != len(candidate_answers)):
-            raise ValueError("Candidate scoring requires distinct, nonempty answer strings on the MVP")
+            raise ValueError("Candidate scoring requires distinct, nonempty answer strings on a supported SDK runtime")
         encoded = {}
-        prompt_text = f"Question: {prompt}\nAnswer:"
+        if public:
+            candidate_first, candidate_tail, prompt_text, prefix = candidate_prefill(
+                backbone, prompt, user_tokens, tail_tokens, repair=repair)
+            context_size = len(candidate_first) + len(candidate_tail)
+        else:
+            prompt_text = f"Question: {prompt}\nAnswer:"
+            prefix = tokens
+            context_size = len(tokens)
         for answer in candidate_answers:
             full = backbone.tokenizer.encode(prompt_text + " " + answer.strip(), add_special_tokens=False)
-            if full[:len(tokens)] != tokens or len(full) <= len(tokens) or len(full) > 2048:
+            suffix = full[len(prefix):]
+            if full[:len(prefix)] != prefix or not suffix or context_size + len(suffix) > 2048:
                 raise ValueError("Candidate tokens must preserve the prompt boundary and fit the context")
-            encoded[answer] = full[len(tokens):]
+            encoded[answer] = suffix
     reader = FusionReader(backbone)
     cuda = torch.device(backbone.device).type == "cuda"
     if cuda:
@@ -381,8 +437,13 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
         before = {path: identity(path) for path in paths}
     native_retrieval = None
     if retrieval is None:
+        ranking_tokens = (prompt_tokens(backbone, prompt)
+                          if repair and mode == "auto" and token_ids is None else None)
+        if ranking_tokens is not None and len(ranking_tokens) + max_new_tokens > 2048:
+            raise ValueError("Selector query and generation must fit within 2048 tokens")
         selected, scores, ranking, fallback, weights, scoring, selection = resolve_selection(
-            runtime, reader, tokens, mode, candidates, weights, probe, shared_scores=shared_scores)
+            runtime, reader, tokens, mode, candidates, weights, probe, shared_scores=shared_scores,
+            repair_tokens=ranking_tokens)
     else:
         from .native_memory import retrieve
 
@@ -406,8 +467,14 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
     pending_states = {}
     eos_terminated = False
     if encoded is not None:
-        token_logp = candidate_scores(backbone, tokens, encoded,
-                                     lambda: working_step(runtime, reader, selected, weights, timing=timing))
+        def make_step():
+            return working_step(runtime, reader, selected, weights, timing=timing)
+
+        if public:
+            token_logp = public_candidate_scores(backbone, candidate_first, candidate_tail, encoded, make_step,
+                                                  runtime._write_chunk)
+        else:
+            token_logp = candidate_scores(backbone, tokens, encoded, make_step)
         text, answer = "", []
     elif public and token_ids is None:
         text, answer, eos_terminated, pending_states = generate_public(
@@ -489,9 +556,12 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
                                                   for cell in candidates},
                               update_committed=bool(pending_states))
         diagnostics.update(selector_status=runtime._selector_status if mode == "auto" else "explicit",
-                           selector_version=SHARED_SELECTOR,
-                           scoring_method="shared_read_output_norm",
-                           input_tokens=len(user_tokens) if token_ids is None and encoded is None else len(tokens),
+                           selector_version="routed-relative-residual-historical-prompt-v1" if repair else SHARED_SELECTOR,
+                           scoring_method=SCORE if repair else "shared_read_output_norm",
+                           selector_eligibility_scorer=("shared_read_output_norm"
+                                                        if repair and (runtime._selector_calibration is not None
+                                                                       or runtime._threshold is not None) else None),
+                           input_tokens=len(user_tokens) if token_ids is None else len(tokens),
                            generation_tokens=len(answer), generation_seconds=generation,
                            output_token_ids=answer + ([backbone.tokenizer.eos_token_id] if eos_terminated else []),
                            update_seconds=time.perf_counter() - update_started if pending_states else 0.0,
@@ -508,6 +578,9 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
         diagnostics.update(eos_terminated=eos_terminated, generation_budget_exhausted=len(answer) == max_new_tokens)
     if token_logp is not None:
         diagnostics["candidate_scoring_seconds"] = generation
+        if public:
+            diagnostics.update(candidate_prefill_groups=[candidate_first, candidate_tail],
+                               candidate_target_ids=encoded)
         return CandidateResult(text, mode, candidates, selected, scores, fallback, time.perf_counter() - started,
                                0, diagnostics, {label: sum(values) for label, values in token_logp.items()}, token_logp)
     return QueryResult(text, mode, candidates, selected, scores, fallback,
