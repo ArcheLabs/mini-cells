@@ -4,7 +4,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from minicells import MiniCells
+from minicells_native import MiniCells
 
 
 def main():
@@ -12,9 +12,9 @@ def main():
         root = Path(sys.argv[1])
         with MiniCells.open(storage=root / "receiver") as mc:
             cell = mc.cells.import_cell(root / "people.zip")
-            print(mc.query("Where was Alice born?", cells=[cell.id], max_new_tokens=16).text)
-            mc.cells.append(cell.id, "Alice works in Edinburgh.")
-            print(mc.query("Where does Alice work?", cells=[cell.id], max_new_tokens=16).text)
+            print(mc.query("Where was Alice born?", cells=[cell.id], update=False, max_new_tokens=16).text)
+            mc.cells.write(cell.id, "Alice works in Edinburgh.")
+            print(mc.query("Where does Alice work?", cells=[cell.id], update=False, max_new_tokens=16).text)
         return
     with TemporaryDirectory() as directory:
         root = Path(directory)

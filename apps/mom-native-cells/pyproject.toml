@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "minicells-native-sdk"
-version = "0.1.0"
+version = "0.1.1a1"
 description = "MiniCells Developer Preview for native MoM neural state management"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE", "FLA-LICENSE.txt"]
 dependencies = [
-    "torch",
+    "torch>=2.5",
     "transformers==4.51.3",
     "flash-linear-attention==0.2.2",
     "huggingface-hub==0.36.2",

@@ -1,7 +1,7 @@
 """Open a local runtime, append a fact and query it."""
 from tempfile import TemporaryDirectory
 
-from minicells import MiniCells
+from minicells_native import MiniCells
 
 
 def main():
