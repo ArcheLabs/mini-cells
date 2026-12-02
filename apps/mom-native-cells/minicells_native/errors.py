@@ -53,8 +53,22 @@ class CellWriteError(MiniCellsError):
     pass
 
 
+class CellStateIncompleteError(CellWriteError):
+    pass
+
+
+class CellTransactionError(CellWriteError):
+    pass
+
+
+class GenerationError(MiniCellsError):
+    pass
+
+
 class StorageBusyError(MiniCellsError):
     pass
 
 
 __all__ = ['MiniCellsError', 'ModelLoadError', 'CellNotFoundError', 'CellAlreadyExistsError', 'CellLimitError', 'CellImportError', 'CellExportError', 'CellArchiveCorruptedError', 'IncompatibleModelError', 'InvalidCellSelectionError', 'UnsupportedChunkSizeError', 'RuntimeClosedError', 'CellWriteError', 'StorageBusyError']
+
+__all__ += ["CellStateIncompleteError", "CellTransactionError", "GenerationError"]

@@ -22,6 +22,11 @@ def model_fingerprint(identity):
     return hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+
+def architecture_version(identity):
+    return identity.get("execution_profile") or "mom-gated-deltanet-upstream-v1"
+
+
 def state_hash(meta):
     if "structure_sha256" not in meta:
         return meta["tensor_sha256"]
@@ -39,7 +44,7 @@ class Cells:
             raise ValueError("Invalid Cell ID")
         return self.root / (cell_id + ".zip")
 
-    def store(self, metadata, tensors):
+    def store(self, metadata, tensors, *, destination=None):
         full = isinstance(tensors, FullState)
         structure = tensors.structure_bytes() if full else None
         data = save(tensors.tensors if full else tensors)
@@ -48,9 +53,9 @@ class Cells:
                 raise ValueError("Full-state Cell exceeds its schema size limit")
             metadata = {**metadata, "structure_sha256": hashlib.sha256(structure).hexdigest()}
         metadata = {**metadata, "tensor_sha256": hashlib.sha256(data).hexdigest()}
-        if getattr(self, "full_state_only", False):
+        if full and getattr(self, "portable_full_state", getattr(self, "full_state_only", False)):
             metadata["model_fingerprint"] = model_fingerprint(metadata["backbone"])
-            metadata["architecture_version"] = metadata["backbone"].get("execution_profile")
+            metadata["architecture_version"] = architecture_version(metadata["backbone"])
             metadata["state_hash"] = state_hash(metadata)
         manifest = json.dumps(metadata)
         if len(manifest.encode()) > 100_000:
@@ -65,7 +70,7 @@ class Cells:
                     bundle.writestr("cache_state.safetensors", data)
                 else:
                     bundle.writestr("recurrent_states.safetensors", data)
-            path.replace(self.path(metadata["cell_id"]))
+            path.replace(destination if destination is not None else self.path(metadata["cell_id"]))
         finally:
             path.unlink(missing_ok=True)
         return metadata
@@ -103,7 +108,7 @@ class Cells:
                 if hashlib.sha256(structure).hexdigest() != meta["structure_sha256"]:
                     raise ValueError("Cell structure checksum mismatch")
                 state = FullState(json.loads(structure), tensors)
-                state.validate(self.backbone, portable=getattr(self, "full_state_only", False))
+                state.validate(self.backbone, portable=getattr(self, "portable_full_state", getattr(self, "full_state_only", False)))
                 # MoM advances the Cache cursor by packed routed length.
                 if bool(state.structure["layer_count"]) != bool(meta["tokens_written"]):
                     raise ValueError("Cell Cache coverage conflicts with its write count")
@@ -209,7 +214,7 @@ class Cells:
         return self.backbone.cache_type.from_legacy_cache(layers, seen_tokens=receipt["position"]), receipt["offset"]
 
     def write(self, cell_id, text, chunk_size, progress, cancelled, resume=False, *, new_document=False,
-              expected_revision=None):
+              expected_revision=None, step=None):
         meta, tensors = self.read(cell_id)
         if expected_revision is not None and expected_revision != meta["revision"]:
             raise ValueError(f"Stale Cell revision: expected {expected_revision}, found {meta['revision']}")
@@ -221,11 +226,11 @@ class Cells:
                         text=hashlib.sha256(text.encode()).hexdigest(),
                         state=meta["tensor_sha256"], backbone=self.backbone.identity)
         full_state = meta["format_version"] == 2
+        if new_document and not full_state:
+            raise ValueError("Writes require a Full-State v2 Cell")
         if new_document:
             identity.update(document_boundary="reset_conv_and_cursor", structure=meta["structure_sha256"])
         prior = self.load_stream(stream_path, identity) if resume and stream_path.exists() else None
-        if new_document and not isinstance(tensors, FullState):
-            raise ValueError("MVP writes require a Full-State Cell")
         if prior:
             cache, offset = prior
         else:
@@ -238,7 +243,10 @@ class Cells:
             if cancelled():
                 return None
             end = min(start + chunk_size, len(tokens))
-            self.backbone.step(tokens[start:end], [cache], [1.0])
+            if step is None:
+                self.backbone.step(tokens[start:end], [cache], [1.0])
+            else:
+                step(tokens[start:end], cache)
             if resume:
                 self.save_stream(stream_path, identity, cache, end, full_state=full_state)
             progress(end, len(tokens))

@@ -2,6 +2,7 @@
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 
 from .errors import ModelLoadError
@@ -9,12 +10,14 @@ from .errors import ModelLoadError
 UPSTREAM = "https://github.com/OpenSparseLLMs/MoM.git"
 
 
-def load_backbone(model, device, dtype, cache_dir=None, source=None, tokenizer=None):
+def load_backbone(model, device, dtype, cache_dir=None, source=None, tokenizer=None, *, public_sdk=False):
     import torch
 
     from .backend import Backbone, MOM
-    from .model_registry import MODELS, snapshot_model
+    from .model_registry import MODEL, MODELS, snapshot_model, validate_340m_snapshot
 
+    if public_sdk and sys.platform != "linux":
+        raise ModelLoadError("MiniCells.open() requires Linux with NVIDIA CUDA")
     if device not in ("cuda", "cuda:0") or not torch.cuda.is_available():
         raise ModelLoadError("The current MoM runtime requires a CUDA-enabled PyTorch and CUDA GPU.")
     types = {"auto": "float16", "fp16": "float16", "bf16": "bfloat16", "fp32": "float32"}
@@ -40,6 +43,8 @@ def load_backbone(model, device, dtype, cache_dir=None, source=None, tokenizer=N
             tokenizer = snapshot if spec.tokenizer_in_snapshot else snapshot_download(
                 spec.tokenizer, revision=spec.tokenizer_revision,
                 allow_patterns=["*.json", "tokenizer.model"], cache_dir=cache / "hub")
+        if public_sdk and spec.id == MODEL:
+            validate_340m_snapshot(Path(snapshot), Path(tokenizer))
         if source is None:
             source = cache / MOM
             with FileLock(str(source) + ".lock", timeout=180):

@@ -7,11 +7,13 @@ import time
 
 import torch
 
+from .errors import CellStateIncompleteError, GenerationError, InvalidCellSelectionError
+from .full_state import FullState
 from .generation import generate
 from .multicell_fusion import FusionConfig, FusionReader
 from .sdk import CandidateResult, QueryResult
 from .residual_diagnostic import JointResidual
-from .selection import SCORE, ranking as rank_cells, select_ranked
+from .selection import SCORE, SHARED_SELECTOR, ranking as rank_cells, select_ranked
 
 SELECTIVE = FusionConfig("hierarchical_equal")
 
@@ -39,7 +41,7 @@ class SharedNorm:
 
 def new_query_cache(runtime, reader, cell):
     state = runtime.cells._state(cell)
-    if runtime._mvp:
+    if runtime._mvp or (runtime._public_sdk and isinstance(state, FullState)):
         return state.restore(runtime._backbone, conv=False, cursor=False)
     return reader.start([state])[0]
 
@@ -101,6 +103,27 @@ def score_cells(runtime, reader, tokens, candidates, probe=None, *, shared_score
     return scores
 
 
+
+def score_joint_shared(runtime, reader, tokens, candidates):
+    order = [cell for cell in candidates if runtime.cells._get(cell)["tokens_written"]]
+    if not order:
+        return {}
+    caches = [new_query_cache(runtime, reader, cell) for cell in order]
+    totals = dict.fromkeys(order, 0.0)
+    for start in range(0, len(tokens), 64):
+        chunk = tokens[start:start + 64]
+        norms = [SharedNorm() for _ in caches]
+        diagnostics = SimpleNamespace(timing=True, removed_unit=None,
+                                      measure=lambda *_: nullcontext(),
+                                      shared_norm_by_cell=lambda slot, output: norms[slot].shared_norm(output))
+        hidden = reader.step(chunk, caches, SELECTIVE, diagnostics=diagnostics, preview=runtime._preview)
+        if not bool(torch.isfinite(hidden).all()):
+            raise FloatingPointError("Nonfinite joint scoring hidden state")
+        for slot, cell in enumerate(order):
+            totals[cell] += len(chunk) * norms[slot].score()
+    return {cell: value / len(tokens) for cell, value in totals.items()}
+
+
 def select_cells(runtime, scores):
     ranking = rank_cells(scores)
     selected = [cell for cell in ranking if runtime._threshold is None
@@ -115,7 +138,9 @@ def resolve_selection(runtime, reader, tokens, mode, candidates, weights=None, p
     scoring_started = time.perf_counter()
     if mode == "auto":
         with phase("scoring"):
-            if shared_scores is None:
+            if runtime._public_sdk:
+                scores = score_joint_shared(runtime, reader, tokens, candidates)
+            elif shared_scores is None:
                 scores = score_cells(runtime, reader, tokens, candidates, probe)
             else:
                 scores = score_cells(runtime, reader, tokens, candidates, probe, shared_scores=shared_scores)
@@ -124,7 +149,20 @@ def resolve_selection(runtime, reader, tokens, mode, candidates, weights=None, p
     selection_started = time.perf_counter()
     if mode == "auto":
         with phase("selector"):
-            if runtime._mvp:
+            if runtime._public_sdk:
+                ranking = rank_cells(scores)
+                selected = ranking[:runtime._top_k]
+                if not scores and candidates:
+                    fallback = "no_written_cells"
+                elif scores:
+                    threshold = runtime._selector_calibration
+                    if threshold is not None and scores[ranking[0]] < threshold:
+                        selected = []
+                    elif threshold is None and runtime._threshold is not None:
+                        selected = [cell for cell in selected if scores[cell] >= runtime._threshold]
+                    if not selected:
+                        fallback = "selector_rejected"
+            elif runtime._mvp:
                 eligible = {key: value for key, value in scores.items()
                             if runtime.cells._get(key)["tokens_written"]}
                 ranking = rank_cells(scores)
@@ -143,6 +181,8 @@ def resolve_selection(runtime, reader, tokens, mode, candidates, weights=None, p
             if any(type(weight) not in (int, float) or not math.isfinite(weight) or weight < 0
                    for weight in weights):
                 raise ValueError("Invalid manual fusion weights")
+            if runtime._public_sdk and any(weight == 0 for weight in weights):
+                raise InvalidCellSelectionError("Explicit fusion weights must be positive")
             try:
                 total = math.fsum(weights) if runtime._mvp else sum(weights)
             except OverflowError as exc:
@@ -188,11 +228,15 @@ class FusionTiming:
         return self.cpu_seconds + sum(start.elapsed_time(end) for start, end in self.events) / 1000.0
 
 
+def public_step(runtime, reader, tokens, caches, config=SELECTIVE, diagnostics=None):
+    return reader.step(tokens, caches, config, diagnostics=diagnostics, preview=runtime._preview)
+
+
 def working_step(runtime, reader, selected, weights=None, probe=None, *, timing=None):
     backbone = runtime._backbone
     phase = probe.phase if probe else lambda *_: nullcontext()
     with phase("selected_cell_load"):
-        if runtime._mvp and selected:
+        if (runtime._mvp or runtime._public_sdk) and selected:
             fused_order = sorted(selected)
             caches = [new_query_cache(runtime, reader, cell) for cell in fused_order]
             provided = (dict(zip(selected, weights, strict=True)) if weights is not None
@@ -203,13 +247,13 @@ def working_step(runtime, reader, selected, weights=None, probe=None, *, timing=
                       if selected else [backbone.stream({})])
     if probe:
         probe.executed = list(selected)
-    if runtime._mvp and selected:
+    if (runtime._mvp or runtime._public_sdk) and selected:
         config = SELECTIVE if weights is None else FusionConfig("hierarchical_equal", cell_weights=tuple(normalized))
         diagnostics = None if timing is None or len(caches) < 2 else SimpleNamespace(
             timing=True, removed_unit=None, measure=lambda *_: timing.measure())
 
         def step(ids):
-            return reader.step(ids, caches, config, diagnostics=diagnostics, preview=True)
+            return public_step(runtime, reader, ids, caches, config, diagnostics)
     elif selected and weights is None and not runtime._preview:
         def step(ids):
             with phase("fusion_forward"):
@@ -248,9 +292,35 @@ def prompt_tokens(backbone, prompt):
     return backbone.tokenizer.encode(f"Question: {prompt}\nAnswer:", add_special_tokens=False)
 
 
+def generate_public(runtime, reader, selected, weights, user_tokens, tail_tokens, budget, temperature, update):
+    step, caches = working_step(runtime, reader, selected, weights)
+    snapshots = {}
+    eos = False
+
+    def observe(_logits, token):
+        nonlocal eos
+        eos = token == runtime._backbone.tokenizer.eos_token_id
+
+    try:
+        chunk = runtime._write_chunk
+        for start in range(0, len(user_tokens), chunk):
+            step(user_tokens[start:start + chunk])
+        if update and selected:
+            snapshots = {cell: FullState.capture(runtime._backbone, cache)
+                         for cell, cache in zip(sorted(selected), caches, strict=True)}
+        last = ((len(tail_tokens) - 1) // chunk) * chunk
+        for start in range(0, last, chunk):
+            step(tail_tokens[start:start + chunk])
+        text, answer = generate(runtime._backbone, tail_tokens[last:], step, budget, temperature,
+                                observe=observe, finite_check=True)
+    except (RuntimeError, ValueError, FloatingPointError) as exc:
+        raise GenerationError(f"Query execution failed before Cell commit: {exc}") from exc
+    return text, answer, eos, snapshots
+
+
 @torch.inference_mode()
 def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None, *, token_ids=None,
-              probe=None, diagnostic_residual=False, candidate_answers=None, retrieval=None):
+              probe=None, diagnostic_residual=False, candidate_answers=None, retrieval=None, update=False):
     started = time.perf_counter()
     phase = probe.phase if probe else lambda *_: nullcontext()
     if not isinstance(prompt, str) or not prompt.strip():
@@ -261,7 +331,17 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
         raise ValueError("temperature must be between 0 and 2")
     mode, candidates = runtime._candidate_ids(cells)
     backbone = runtime._backbone
-    tokens = prompt_tokens(backbone, prompt) if token_ids is None else token_ids
+    public = runtime._public_sdk
+    if public and token_ids is None and candidate_answers is None:
+        user_tokens = backbone.tokenizer.encode(prompt, add_special_tokens=False)
+        tail_tokens = backbone.tokenizer.encode("\nAnswer:", add_special_tokens=False)
+        if not user_tokens or not tail_tokens:
+            raise ValueError("Query input and answer cue must tokenize to nonempty sequences")
+        tokens = user_tokens + tail_tokens
+    else:
+        if update:
+            raise ValueError("Updates require the public natural-language query path")
+        tokens = prompt_tokens(backbone, prompt) if token_ids is None else token_ids
     if not tokens or len(tokens) + max_new_tokens > 2048:
         raise ValueError("Query and generation must fit within 2048 tokens")
     encoded = None
@@ -290,8 +370,8 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
         raise ValueError("Joint scoring diagnostics require the MVP Read All pass")
     shared_scores = {} if diagnostic_residual else None
     # An exclusive registry operation pins these revisions across both passes.
-    snapshots = {cell: runtime.cells._get(cell)["revision"] for cell in candidates} if mvp else {}
-    if mvp:
+    snapshots = {cell: runtime.cells._get(cell)["revision"] for cell in candidates} if mvp or public else {}
+    if mvp or public:
         paths = [runtime.cells._store.path(cell) for cell in candidates]
 
         def identity(path):
@@ -315,17 +395,23 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
         scoring = native_retrieval["first_hop_seconds"] + native_retrieval["second_hop_seconds"]
         selection = 0.0
         fallback = ("no_written_cells" if candidates else "no_registered_cells") if not selected else None
+    if update and any(runtime.cells._get(cell)["state_schema_version"] != 2 for cell in selected):
+        raise CellStateIncompleteError("Updating a legacy Cell requires a Full-State v2 bundle")
     timing = FusionTiming(backbone.device) if mvp else None
 
     generation_started = time.perf_counter()
     if probe:
         probe.selected = list(selected)
     token_logp = None
+    pending_states = {}
     eos_terminated = False
     if encoded is not None:
         token_logp = candidate_scores(backbone, tokens, encoded,
                                      lambda: working_step(runtime, reader, selected, weights, timing=timing))
         text, answer = "", []
+    elif public and token_ids is None:
+        text, answer, eos_terminated, pending_states = generate_public(
+            runtime, reader, selected, weights, user_tokens, tail_tokens, max_new_tokens, temperature, update)
     else:
         step, caches = working_step(runtime, reader, selected, weights, probe, timing=timing)
         # Keep the same working caches across chunks and generation. The prefill path
@@ -354,7 +440,7 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
                     eos_terminated = token == backbone.tokenizer.eos_token_id
 
                 text, answer = generate(backbone, tail, step, max_new_tokens, temperature, finite_check=mvp,
-                                        observe=observe_eos if mvp else None)
+                                        observe=observe_eos)
     generation = time.perf_counter() - generation_started
     peak = torch.cuda.max_memory_allocated(backbone.device) if cuda else None
     diagnostics = dict(scoring_seconds=scoring, selection_seconds=selection,
@@ -365,9 +451,10 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
                                     else SELECTIVE.mode if weights is None else "legacy_weighted"),
                        unscored_cell_ids=[cell for cell in candidates if cell not in scores]
                        if mode == "auto" else [])
-    if mvp:
+    if mvp or public:
         if any(identity(path) != stamp for path, stamp in before.items()):
-            raise RuntimeError("Persistent Cell revision changed during a read-only query")
+            raise RuntimeError("Persistent Cell revision changed during query execution")
+    if mvp:
         normalized = (dict(zip(selected, weights, strict=True)) if weights is not None and selected
                       else dict.fromkeys(selected, 1 / len(selected)) if selected else {})
         diagnostics.update(
@@ -388,6 +475,30 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
         )
         if diagnostic_residual:
             diagnostics.update(routed_relative_residual_norm=scores, shared_read_output_norm=shared_scores)
+    result_updates = {}
+    if public:
+        update_started = time.perf_counter()
+        if pending_states:
+            runtime.cells._commit_query(pending_states, snapshots, len(user_tokens))
+        after = {cell: runtime.cells._get(cell)["revision"] for cell in candidates}
+        from .cells import state_hash
+
+        result_updates.update(updated_cell_ids=[cell for cell in selected if cell in pending_states],
+                              cell_revisions_before=snapshots, cell_revisions_after=after,
+                              state_hashes_after={cell: state_hash(runtime.cells._get(cell))
+                                                  for cell in candidates},
+                              update_committed=bool(pending_states))
+        diagnostics.update(selector_status=runtime._selector_status if mode == "auto" else "explicit",
+                           selector_version=SHARED_SELECTOR,
+                           scoring_method="shared_read_output_norm",
+                           input_tokens=len(user_tokens) if token_ids is None and encoded is None else len(tokens),
+                           generation_tokens=len(answer), generation_seconds=generation,
+                           output_token_ids=answer + ([backbone.tokenizer.eos_token_id] if eos_terminated else []),
+                           update_seconds=time.perf_counter() - update_started if pending_states else 0.0,
+                           fusion_mode=("hierarchical_weighted" if weights is not None else SELECTIVE.mode)
+                           if selected else "backbone_only",
+                           calibrated_abstain_threshold=runtime._selector_calibration,
+                           eos_terminated=eos_terminated, generation_budget_exhausted=encoded is None and not eos_terminated)
     if native_retrieval is not None:
         diagnostics.update(native_retrieval=native_retrieval, scoring_method="shared_read_output_norm",
                            selection_status="native_experimental",
@@ -400,4 +511,5 @@ def run_query(runtime, prompt, cells, max_new_tokens, temperature, weights=None,
         return CandidateResult(text, mode, candidates, selected, scores, fallback, time.perf_counter() - started,
                                0, diagnostics, {label: sum(values) for label, values in token_logp.items()}, token_logp)
     return QueryResult(text, mode, candidates, selected, scores, fallback,
-                       time.perf_counter() - started, len(answer), diagnostics)
+                       time.perf_counter() - started, len(answer), diagnostics,
+                       finish_reason="eos" if eos_terminated else "length", **result_updates)
