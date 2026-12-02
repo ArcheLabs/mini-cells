@@ -1,0 +1,40 @@
+[
+  {
+    "issue": "Prefill/decode, ShortConvolution and expert packing scheduling differences",
+    "evidence": "MINICELLS-ROOT-CAUSE-001 phases A.1 through A.4",
+    "lanes": [
+      "base",
+      "text_oracle",
+      "cell_oracle",
+      "cell_restored",
+      "cell_oracle_2cell",
+      "cell_auto_2cell"
+    ],
+    "possible_effect": "Output tokens, log probability and state continuation",
+    "treatment": "Use one pinned SDK/runtime, preserve comparison evidence"
+  },
+  {
+    "issue": "Little or no EOS, question echoes and continuing text",
+    "evidence": "NAG002 and NAG003-FAST",
+    "lanes": [
+      "base",
+      "text_oracle",
+      "cell_oracle",
+      "cell_restored",
+      "cell_oracle_2cell",
+      "cell_auto_2cell"
+    ],
+    "possible_effect": "Complete-output exact match and answer boundaries",
+    "treatment": "Preserve raw traces, review extraction. EOS is diagnostic."
+  },
+  {
+    "issue": "Candidate log probabilities can drift despite matching generated tokens across restart",
+    "evidence": "NAG003-FAST, eight restored queries",
+    "lanes": [
+      "cell_oracle",
+      "cell_restored"
+    ],
+    "possible_effect": "Candidate probability deltas",
+    "treatment": "Compare recorded restored and original states, tokens and log probabilities"
+  }
+]
