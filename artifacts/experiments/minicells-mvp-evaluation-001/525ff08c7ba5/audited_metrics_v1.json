@@ -1,0 +1,158 @@
+{
+  "format": "minicells.mce001.fast-audit.v1",
+  "original_run_id": "525ff08c7ba5",
+  "original_artifact_commit": "a2d911d7dd5ff4b908bb0ef12c3e19d3db38ee37",
+  "scientific_status": "DEVELOPMENT_ONLY",
+  "review_type": "user_supplied_semantic_review",
+  "independent_second_review": "PENDING",
+  "source_file_sha256": {
+    "case_records.jsonl": "89a428262a16680b8fe67281d0948ad8c94b07d7a9a00face6e787581cbc849b",
+    "extraction_audit.jsonl": "2ff9913d8f8498dd3a66cf0600c088e94838dc41658da032df34b606a4a4d9ae",
+    "metrics.json": "111a71a428af345e4eb93c587ae239526fffe17f4b18fcb62219a1170b4d98b5"
+  },
+  "sample": {
+    "reviewed": 16,
+    "correct": 6,
+    "wrong": 9,
+    "ambiguous": 1,
+    "confirmed_extractor_false_negatives": 2,
+    "confirmed_extractor_false_positives": 0,
+    "containment_trigger": {
+      "n": 8,
+      "confirmed_extractor_misses": 2,
+      "non_supporting_containment": 6
+    },
+    "random_control": {
+      "n": 8,
+      "extractor_agrees": 8
+    }
+  },
+  "automated_extraction": {
+    "base": {
+      "n": 16,
+      "correct": 0
+    },
+    "text_oracle": {
+      "n": 16,
+      "correct": 8
+    },
+    "cell_oracle": {
+      "n": 16,
+      "correct": 5
+    },
+    "cell_restored": {
+      "n": 8,
+      "correct": 3
+    },
+    "cell_oracle_2cell": {
+      "n": 16,
+      "correct": 8
+    },
+    "cell_auto_2cell": {
+      "n": 16,
+      "correct": 5
+    }
+  },
+  "audited_overlay": {
+    "status": "COMPLETE",
+    "required": 16,
+    "reviewed": 16,
+    "overrides": 2,
+    "lanes": {
+      "base": {
+        "n": 16,
+        "extraction_correct": 0
+      },
+      "text_oracle": {
+        "n": 16,
+        "extraction_correct": 0.5
+      },
+      "cell_oracle": {
+        "n": 16,
+        "extraction_correct": 0.3125
+      },
+      "cell_restored": {
+        "n": 8,
+        "extraction_correct": 0.375
+      },
+      "cell_oracle_2cell": {
+        "n": 16,
+        "extraction_correct": 0.5625
+      },
+      "cell_auto_2cell": {
+        "n": 16,
+        "extraction_correct": 0.375,
+        "routing_accuracy": 0.6875,
+        "conditional_answer_accuracy": 0.5454545454545454,
+        "end_to_end_answer_accuracy": 0.375
+      }
+    },
+    "paired": {
+      "text_oracle_minus_base": {
+        "n": 16,
+        "facts": 16,
+        "delta": 0.5,
+        "ci95": [
+          0.25,
+          0.75
+        ]
+      },
+      "cell_oracle_minus_base": {
+        "n": 16,
+        "facts": 16,
+        "delta": 0.3125,
+        "ci95": [
+          0.125,
+          0.5625
+        ]
+      },
+      "cell_oracle_minus_text_oracle": {
+        "n": 16,
+        "facts": 16,
+        "delta": -0.1875,
+        "ci95": [
+          -0.5,
+          0.125
+        ]
+      },
+      "cell_restored_minus_cell_oracle": {
+        "n": 8,
+        "facts": 8,
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "cell_auto_2cell_minus_cell_oracle_2cell": {
+        "n": 16,
+        "facts": 16,
+        "delta": -0.1875,
+        "ci95": [
+          -0.375,
+          0
+        ]
+      }
+    }
+  },
+  "full_preparation": {
+    "source_commit": "d222faf7d75a30f99ac39ea41950f03a36016ec4",
+    "entry_commit": "e54bf434ae9a76cd12c9696051d3628921c7604f",
+    "fixture": {
+      "dataset_sha256": "21ebff4c768bafd9141c4ed1003b216a9dbe1e88d5d74fd65510bdae6a8457bb",
+      "document_sha256": {
+        "cell-a": "8aa0bc8a4c2c708e0c260305abab75741671e71efd1babc0765fdd2528d5dd0c",
+        "cell-b": "3e5b048ed1546e394b6ff8c5e30a4d3a90f6dd8424606d00d34a10175ac82e57",
+        "single": "e4ddd658e7256ebd44d2a361c174fc28e834d239c1875735e0fdaf55bb92cebb"
+      },
+      "facts": 24,
+      "mode": "full",
+      "questions": 84,
+      "seed": 1341331,
+      "version": "mce001-fixture-v1"
+    },
+    "routing_threshold": 0.9,
+    "expected_lane_observations": 396,
+    "run_status": "NOT_STARTED"
+  }
+}
