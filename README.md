@@ -1,112 +1,136 @@
-[English] | [中文](README.zh-CN.md)
+English | [中文](README.zh-CN.md)
 
 # MiniCells
 
-MiniCells explores whether pretrained language models can be transformed into
-Cellular Language Models through independently manageable neural Cells.
+MiniCells explores how to build independently managed neural Cells from a
+model's native state. Cells let model state be written, read, persisted,
+selected, and transferred independently, providing a foundation for new
+approaches to model memory and state evolution. Our long-term goal is to
+enable collaborative continual learning through test-time training (TTT).
 
-**HybridCLM is the current bridge:** a pretrained MoE remains the mature
-computational substrate while trainable, reversible Cell mutations are attached
-inside the model. The long-term objective is progressive dependency withdrawal
-from the original model toward a standalone CLM. HybridCLM may also become a
-modular post-training mechanism if controlled comparisons show a genuine
-advantage over established PEFT methods.
+## Native MoM SDK
 
-This repository ships the public HybridCLM toolkit and preserves the historical
-MiniCells research record. It does not claim that MoE → standalone CLM,
-continual learning, catastrophic-forgetting control, or HybridCLM superiority
-to LoRA has been solved.
+**Current experimental product · Experimental Developer Preview / Alpha**
 
-## Engineering Evidence · Formal Validation Pending
+At the MVP stage, MiniCells uses a base model to test core Cell capabilities.
+The Native MoM SDK works with the MoM model's native recurrent state. It
+supports natural-language writes and queries, explicit or automatic Cell
+selection, Cell state export and import, cross-process restore, and multi-Cell
+routing.
 
-PCU Hybrid Reattachment 001 v3 currently records:
+### Core capabilities
 
-- same-cellular zero-state equivalence passed;
-- Cell OFF ranking 6.25%, Cell ON ranking 82.03%;
-- causal hybrid consumption and exact restoration supported;
-- the alpha=1 locality threshold failed;
-- a coarse amplitude sweep found no pre-registered jointly passing point;
-- formal validation has not run.
+- **Native Cell State** — Create independent Cells from the model's native recurrent state and manage their state.
+- **Natural Language I/O** — Write information to a Cell as text and query selected Cells in natural language.
+- **Multi-Cell Access** — Explicitly select one or more Cells, or use the automatic selection path.
+- **Persistence & Restore** — Export and import Cell state, then restore and continue using it in a new process.
 
-These are engineering boundaries, not a formal HybridCLM result.
+### Standalone package
 
-## Public API
+- Distribution — `minicells-native-sdk==0.1.1a1`
+- Python import — `minicells_native`
+- Example model — `linear-moe-hub/MoM-Gated-Deltanet-1.3B`
+- Inference precision — FP16
 
-```python
-from minicells import CellMutation, CellPlacement, HybridCLM
+## Quick Start
 
-hybrid = HybridCLM.from_pretrained(
-    "ibm-granite/granite-3.1-1b-a400m-base",
-    revision="<immutable-hub-commit>",
-)
-hybrid.cellularize(CellPlacement(layer=7, experts="all"))
-mutation = CellMutation.from_pretrained("<mutation-artifact>")
-hybrid.attach(mutation)
-hybrid.set_alpha(mutation, 0.75)
+This Alpha is distributed as a standalone wheel. Obtain the wheel and install
+it in a dedicated Python environment.
+
+### Runtime requirements
+
+- Linux
+- Python 3.11+
+- NVIDIA GPU
+- CUDA-enabled PyTorch and a compatible Triton installation
+
+### Installation
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+
+python -m pip install /path/to/minicells_native_sdk-0.1.1a1-py3-none-any.whl
+python -m pip check
 ```
 
-Install the optional Granite/Hugging Face integration with
-`pip install "mini-cells[hybrid]"`. v0.1 supports explicit placement,
-inspection, safe safetensors mutation artifacts, attach/detach, alpha scaling,
-zero-state diagnostics, and rollback reporting. Only the tested Granite MoE
-backend is supported; unknown architectures fail closed.
-
-## Native MoM Python SDK 0.1 release candidate
-
-Use a Linux NVIDIA CUDA environment with the dependencies in the
-[installation guide](docs/python-sdk/installation.md). Install the candidate
-wheel with the `mom` extra and open the public runtime as follows.
+### Minimal example
 
 ```python
-from minicells import MiniCells
+from minicells_native import MiniCells
 
-with MiniCells.open(storage="./my-memory") as mc:
-    cell = mc.cells.create("project-notes")
-    mc.cells.write(cell.id, "The Atlas runtime uses Rust and is maintained by Mira.")
-    reply = mc.query("What language does the Atlas runtime use?", cells=[cell.id], update=False)
-    print(reply.text, reply.finish_reason)
+MODEL = "linear-moe-hub/MoM-Gated-Deltanet-1.3B"
+
+with MiniCells.open(
+    model=MODEL,
+    dtype="fp16",
+    storage="./memory",
+) as mc:
+    cell = mc.create_cell("project")
+
+    saved = mc.write(
+        cell.id,
+        "The observatory is located in Kyoto.",
+    )
+
+    result = mc.query(
+        "Where is the observatory?",
+        [saved.id],
+        update=False,
+    )
+
+    print(result.text)
+    mc.export_cell(saved.id, "./project-cell.zip")
 ```
 
-Normal queries update their selected Cells using the user input. Pass
-`update=False` for read-only work. Automatic addressing uses experimental
-Top-K when uncalibrated. Review the
-[quickstart](docs/python-sdk/quickstart.md),
-[capability limits](docs/python-sdk/limitations.md), and
-[release gates](docs/python-sdk/SDK_RELEASE_CHECKLIST.md).
+Use `update=False` to make a query read-only and leave the committed Cell
+state intact.
 
-## Repository map
+See the [Experimental Release Guide](docs/python-sdk/experimental-release.md)
+for installation, model setup, state export and import, and cross-process
+restore. The [standalone SDK README](apps/mom-native-cells/README.md) and
+[engineering smoke example](apps/mom-native-cells/examples/release_smoke.py)
+provide further details.
 
-- [`src/minicells/hybrid/`](src/minicells/hybrid/): public HybridCLM API.
-- [`docs/hybrid-clm/`](docs/hybrid-clm/): API, artifact, placement, safety, and status docs.
-- [`research/projects/`](research/README.md): four research projects, each containing its experiment units and historical context.
-- [`research/governance/`](research/governance/README.md): shared registry, protocols, audits, and research indexes.
-- [`shared/`](shared/): cross-project Python and Kaggle tools.
-- [`scripts/`](scripts/README.md): repository-level maintenance and release entrypoints.
-- [`research/governance/archive/github-workflows/`](research/governance/archive/github-workflows/): archived one-shot research workflows (not active Actions).
-- [`artifacts/`](artifacts/): repository-wide release assets and public engineering evidence; experiment results live with their project.
-- [`tests/`](tests/): unit, integration, research, and public fixtures.
-- [`docs/integrations/minijam.md`](docs/integrations/minijam.md): MiniCells/MiniJAM ownership boundary.
+## Capabilities & Limitations
 
-## Research status and non-goals
+### Verified engineering capabilities
 
-Automatic optimal placement, generic MoE support, standalone conversion, new
-router training, formal HybridCLM execution, LoRA superiority, production JAM
-execution, and a general continual-learning solution are explicitly out of
-scope for this prerelease.
+- Create and manage independent Cell state.
+- Write text to a Cell and query it in natural language.
+- Select Cells explicitly and exercise the automatic selection path.
+- Read from multiple Cells jointly.
+- Export and import Cell state, then restore it in a new process and continue writing.
 
-## License
+The engineering smoke test validates SDK execution, state management, and
+restore behavior. Natural-language answer quality is assessed separately.
 
-See [LICENSE](LICENSE).
+### Known limitations
 
-## Research navigation
+- **Natural-language answer quality has yet to pass evaluation.** The MCE-002A blind review returned `QUALITY_FAIL`. Answers may be incorrect, incomplete, off-topic, or repetitive. The base model's capabilities are the primary limitation here. See the [MCE-002A audit report](artifacts/experiments/minicells-mce002a-cd52320073b9-codex-review-v1/mce002a-audit-report.md).
+- **Automatic selection is experimental.** The execution path is available, and selection quality still needs independent evaluation.
+- **Cross-Cell reasoning remains unproven.** The SDK supports joint reads across Cells. The ability to combine their contents through reasoning has yet to be demonstrated.
+- **Long-term continual learning remains unproven.** Reliable online continual learning is still a research goal.
+- **Model support is limited.** This Developer Preview targets the designated MoM 1.3B checkpoint. Support for other architectures remains outside the preview's scope.
+- **State transfer has compatibility requirements.** A Cell archive is tied to a model identity and Cell schema. Use a compatible model and SDK environment when restoring it.
+- **Interfaces may change.** This Alpha Developer Preview is intended for experimentation. The API and archive format may change before production use.
 
-Start from the [research project index](research/README.md). Current research
-definitions, notebooks, and results are kept with their owning project and
-experiment; the shared registry is an index rather than a separate experiment
-home.
+## Repository Map
 
-## Native MoM Python SDK
+- [`apps/mom-native-cells/`](apps/mom-native-cells/) — Native MoM SDK implementation and standalone package.
+- [`apps/mom-native-cells/examples/`](apps/mom-native-cells/examples/) — SDK examples and the engineering smoke test.
+- [`docs/python-sdk/experimental-release.md`](docs/python-sdk/experimental-release.md) — Installation, quick start, and Alpha usage guidance.
+- [`research/projects/`](research/README.md) — Research project index and experiment records.
+- [`research/governance/`](research/governance/README.md) — Research registry, protocols, and governance records.
+- [`shared/`](shared/) — Tools shared across research projects.
+- [`artifacts/`](artifacts/) — Archived experiment artifacts, reports, and engineering evidence.
+- [`tests/`](tests/) — Automated tests and fixtures.
 
-The [Native MoM SDK developer preview](apps/mom-native-cells/README.md)
-uses a pinned MoM 1.3B checkpoint and an FP16 recurrent runtime on one Tesla T4.
-See the [SDK documentation](docs/python-sdk/python-api.md) for the public API.
+## Research & License
+
+The [research project index](research/README.md) is the starting point for
+exploring each research direction. Each project maintains its own protocols,
+experiment records, and results. This README describes the current primary
+product and the scope of its capabilities.
+
+See [LICENSE](LICENSE) for the project license.
