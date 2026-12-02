@@ -1,0 +1,6565 @@
+{
+  "cell_id": "7c2fb389-3c81-4a24-bb40-2413e140cfa6",
+  "revision": 1,
+  "state_hash": "f1f81af03c17ce6bbbd2d8cb80a0698f465b7183e36b6b10087d9e823ff568e5",
+  "bundle_sha256": "4a79e273e5bcb7b209496dcd8e210d3483a5953f0baae3b2b6b9474aed3c133a",
+  "model_revision": "5c8be94196cb1827e820077680ac2ee46ac949bc",
+  "tokenizer_revision": "5c8be94196cb1827e820077680ac2ee46ac949bc",
+  "schema": 2,
+  "tensor_shapes": {
+    "0.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "17.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "3.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "10.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "5.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "17.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "4.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "20.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "4.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "7.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "14.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "9.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "20.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "22.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "11.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "19.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "22.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "0.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "23.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "8.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "9.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "5.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "13.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "1.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "14.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "5.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "10.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "23.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "21.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "0.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "3.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "19.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "1.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "4.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "8.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "16.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "20.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "18.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "6.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "15.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "22.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "19.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "6.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "11.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "21.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "23.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "6.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "19.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "16.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "19.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "9.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "13.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "3.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "12.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "16.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "18.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "20.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "2.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "3.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "7.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "6.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "16.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "8.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "16.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "14.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "10.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "12.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "21.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "13.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "14.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "18.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "21.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "22.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "6.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "21.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "20.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "11.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "19.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "18.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "22.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "10.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "9.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "14.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "0.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "13.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "7.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "10.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "1.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "15.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "6.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "13.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "20.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "2.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "22.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "3.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "9.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "7.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "7.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "1.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "23.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "1.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "22.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "14.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "15.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "8.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "16.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "2.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "2.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "5.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "0.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "12.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "17.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "4.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "14.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "2.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "1.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "22.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "21.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "2.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "10.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "12.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "10.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "20.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "19.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "7.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "7.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "1.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "20.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "11.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "17.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "5.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "9.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "21.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "7.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "15.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "3.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "0.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "6.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "22.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "10.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "3.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "0.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "13.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "2.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "15.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "9.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "0.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "16.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "4.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "4.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "17.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "5.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "3.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "14.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "18.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "4.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "5.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "15.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "8.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "16.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "5.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "8.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "10.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "11.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "6.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "8.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "13.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "7.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "15.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "8.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "12.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "12.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "15.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "21.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "11.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "14.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "21.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "6.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "14.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "16.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "23.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "20.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "5.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "23.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "19.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "17.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "23.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "18.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "4.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "22.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "11.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "8.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "0.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "18.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "19.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "3.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "19.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "20.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "12.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "17.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "10.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "18.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "14.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "16.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "16.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "12.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "3.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "7.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "18.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "13.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "2.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "1.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "13.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "12.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "2.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "1.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "11.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "5.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "11.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "4.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "1.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "17.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "6.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "11.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "12.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "9.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "2.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "8.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "9.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "19.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "3.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "17.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "15.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "17.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "13.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "22.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "23.conv_state.2.1": [
+      1,
+      1024,
+      4
+    ],
+    "8.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "15.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "5.conv_state.2.0": [
+      4,
+      1024,
+      4
+    ],
+    "17.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "23.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "12.conv_state.0.1": [
+      1,
+      1024,
+      4
+    ],
+    "10.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "23.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "18.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "9.conv_state.0.0": [
+      4,
+      1024,
+      4
+    ],
+    "21.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "18.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "0.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "13.recurrent_state.2": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "6.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "11.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "15.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "20.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "23.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "9.conv_state.1.0": [
+      4,
+      1024,
+      4
+    ],
+    "2.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "4.conv_state.1.1": [
+      1,
+      1024,
+      4
+    ],
+    "0.recurrent_state.1": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "4.recurrent_state.4": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "7.recurrent_state.0": [
+      1,
+      4,
+      256,
+      256
+    ],
+    "1.recurrent_state.3": [
+      1,
+      4,
+      256,
+      256
+    ]
+  },
+  "cache_structure": {
+    "layer_count": 24,
+    "layers": [
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "0.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "0.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "0.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "0.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "0.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "0.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "0.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "0.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "0.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "0.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "0.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "1.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "1.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "1.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "1.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "1.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "1.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "1.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "1.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "1.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "1.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "1.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "2.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "2.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "2.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "2.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "2.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "2.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "2.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "2.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "2.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "2.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "2.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "3.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "3.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "3.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "3.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "3.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "3.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "3.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "3.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "3.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "3.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "3.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "4.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "4.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "4.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "4.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "4.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "4.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "4.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "4.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "4.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "4.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "4.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "5.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "5.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "5.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "5.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "5.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "5.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "5.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "5.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "5.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "5.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "5.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "6.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "6.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "6.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "6.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "6.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "6.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "6.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "6.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "6.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "6.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "6.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "7.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "7.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "7.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "7.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "7.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "7.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "7.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "7.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "7.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "7.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "7.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "8.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "8.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "8.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "8.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "8.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "8.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "8.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "8.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "8.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "8.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "8.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "9.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "9.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "9.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "9.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "9.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "9.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "9.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "9.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "9.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "9.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "9.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "10.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "10.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "10.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "10.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "10.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "10.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "10.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "10.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "10.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "10.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "10.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "11.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "11.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "11.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "11.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "11.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "11.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "11.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "11.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "11.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "11.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "11.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "12.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "12.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "12.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "12.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "12.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "12.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "12.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "12.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "12.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "12.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "12.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "13.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "13.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "13.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "13.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "13.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "13.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "13.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "13.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "13.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "13.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "13.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "14.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "14.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "14.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "14.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "14.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "14.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "14.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "14.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "14.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "14.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "14.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "15.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "15.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "15.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "15.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "15.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "15.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "15.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "15.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "15.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "15.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "15.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "16.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "16.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "16.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "16.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "16.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "16.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "16.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "16.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "16.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "16.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "16.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "17.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "17.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "17.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "17.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "17.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "17.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "17.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "17.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "17.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "17.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "17.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "18.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "18.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "18.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "18.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "18.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "18.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "18.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "18.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "18.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "18.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "18.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "19.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "19.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "19.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "19.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "19.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "19.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "19.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "19.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "19.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "19.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "19.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "20.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "20.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "20.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "20.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "20.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "20.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "20.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "20.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "20.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "20.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "20.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "21.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "21.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "21.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "21.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "21.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "21.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "21.recurrent_state.0"
+            },
+            null,
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "21.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "21.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "21.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "22.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "22.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "22.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "22.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "22.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "22.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "22.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "22.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "22.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "22.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "22.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      },
+      {
+        "attn_state": null,
+        "conv_state": {
+          "items": [
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "23.conv_state.0.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "23.conv_state.0.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "23.conv_state.1.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "23.conv_state.1.1"
+                }
+              ],
+              "kind": "list"
+            },
+            {
+              "items": [
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    4,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "23.conv_state.2.0"
+                },
+                {
+                  "dtype": "torch.float16",
+                  "layout": "torch.strided",
+                  "shape": [
+                    1,
+                    1024,
+                    4
+                  ],
+                  "stride": [
+                    4096,
+                    4,
+                    1
+                  ],
+                  "tensor": "23.conv_state.2.1"
+                }
+              ],
+              "kind": "list"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "ffn_state": null,
+        "recurrent_state": {
+          "items": [
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "23.recurrent_state.0"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "23.recurrent_state.1"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "23.recurrent_state.2"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "23.recurrent_state.3"
+            },
+            {
+              "dtype": "torch.float32",
+              "layout": "torch.strided",
+              "shape": [
+                1,
+                4,
+                256,
+                256
+              ],
+              "stride": [
+                262144,
+                65536,
+                256,
+                1
+              ],
+              "tensor": "23.recurrent_state.4"
+            }
+          ],
+          "kind": "list"
+        }
+      }
+    ],
+    "memory_bank_count": 5,
+    "per_layer_seen_tokens": [
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34
+    ],
+    "sequence_length": 34,
+    "window_size": null
+  },
+  "write_text": "Memory:\n[Cell: minijam]\n[Record: 0]\nThe test gateway alias for the current study is veka-27.",
+  "write_ids": [
+    19153,
+    28747,
+    13,
+    28792,
+    7740,
+    28747,
+    1187,
+    1230,
+    314,
+    28793,
+    13,
+    28792,
+    7079,
+    28747,
+    28705,
+    28734,
+    28793,
+    13,
+    1014,
+    1369,
+    9862,
+    1128,
+    18960,
+    354,
+    272,
+    1868,
+    3881,
+    349,
+    1773,
+    2117,
+    28733,
+    28750,
+    28787,
+    28723
+  ],
+  "before_export": {
+    "prompt": "What is the current test gateway alias?",
+    "target_ids": {
+      "veka-27": [
+        1773,
+        2117,
+        28733,
+        28750,
+        28787
+      ],
+      "nalo-27": [
+        307,
+        8344,
+        28733,
+        28750,
+        28787
+      ]
+    },
+    "selected": [
+      "7c2fb389-3c81-4a24-bb40-2413e140cfa6"
+    ],
+    "ranking": [],
+    "cell_scores": {},
+    "fallback": null,
+    "text": "veka-27\n\nA: The test gateway alias is the name of the gateway that you are",
+    "finish": "length",
+    "output_ids": [
+      1773,
+      2117,
+      28733,
+      28750,
+      28787,
+      13,
+      13,
+      28741,
+      28747,
+      415,
+      1369,
+      9862,
+      1128,
+      18960,
+      349,
+      272,
+      1141,
+      302,
+      272,
+      9862,
+      1128,
+      369,
+      368,
+      460
+    ],
+    "execution": {
+      "cells": [
+        "7c2fb389-3c81-4a24-bb40-2413e140cfa6"
+      ],
+      "feeds": [
+        [
+          1824,
+          349,
+          272,
+          1868,
+          1369,
+          9862,
+          1128,
+          18960,
+          28804
+        ],
+        [
+          28705,
+          13,
+          2820,
+          16981,
+          28747
+        ],
+        [
+          1773
+        ],
+        [
+          2117
+        ],
+        [
+          28733
+        ],
+        [
+          28750
+        ],
+        [
+          28787
+        ],
+        [
+          13
+        ],
+        [
+          13
+        ],
+        [
+          28741
+        ],
+        [
+          28747
+        ],
+        [
+          415
+        ],
+        [
+          1369
+        ],
+        [
+          9862
+        ],
+        [
+          1128
+        ],
+        [
+          18960
+        ],
+        [
+          349
+        ],
+        [
+          272
+        ],
+        [
+          1141
+        ],
+        [
+          302
+        ],
+        [
+          272
+        ],
+        [
+          9862
+        ],
+        [
+          1128
+        ],
+        [
+          369
+        ],
+        [
+          368
+        ]
+      ]
+    },
+    "candidate_logp": {
+      "veka-27": -1.4947925917804241,
+      "nalo-27": -20.61179769039154
+    },
+    "token_logp": {
+      "veka-27": [
+        -1.15518319606781,
+        -0.06147594749927521,
+        -0.108666330575943,
+        -0.10713407397270203,
+        -0.06233304366469383
+      ],
+      "nalo-27": [
+        -6.5614333152771,
+        -10.821386337280273,
+        -1.3602241277694702,
+        -1.0128310918807983,
+        -0.8559228181838989
+      ]
+    },
+    "margin": 19.117005098611116
+  },
+  "pid": 334
+}

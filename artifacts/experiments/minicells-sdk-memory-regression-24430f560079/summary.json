@@ -1,0 +1,49 @@
+{
+  "results": {
+    "restore": {
+      "bundle_integrity": true,
+      "before_revision": 1,
+      "after_revision": 2,
+      "passed": true
+    },
+    "multicell": {
+      "retrieval": {
+        "recall_at_1": 0.6111111111111112,
+        "recall_at_2": 0.75,
+        "full_coverage_at_2": 0.6666666666666666
+      },
+      "historical_retrieval": {
+        "recall_at_1": 0.7222222222222222,
+        "recall_at_2": 0.8611111111111112,
+        "full_coverage_at_2": 0.8333333333333334
+      },
+      "scorer": "public joint Shared Read Output Norm",
+      "historical_scorer": "Routed Relative Residual",
+      "lane_valid": true,
+      "candidate_results": {
+        "single": {
+          "count": 9,
+          "historical_oracle_positive": 8,
+          "explicit_positive": 7,
+          "auto_positive": 5
+        },
+        "cross": {
+          "count": 6,
+          "historical_oracle_positive": 1,
+          "explicit_positive": 1,
+          "auto_positive": 1
+        },
+        "distractor": {
+          "count": 3,
+          "historical_oracle_positive": 3,
+          "explicit_positive": 3,
+          "auto_positive": 3
+        }
+      },
+      "passed": false
+    }
+  },
+  "errors": {
+    "bridge": "OSError: [Errno 18] Invalid cross-device link: '/tmp/minicells-sdk-closure-pxkkstbx/work/bridge-registry/tmppuxc6hjk' -> '/kaggle/working/minicells-sdk-memory-regression-24430f560079/bridge.stream'"
+  }
+}
